@@ -13,6 +13,20 @@ export type ChangelogEntry = {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: '2026-12-05',
+    version: '3.16',
+    title: 'The Everworks edition',
+    summary:
+      'A second game project, Everworks, is registered as a Games project in development, with its full design specification and eleven unstarted milestones on its own page.',
+    changes: [
+      'Everworks is registered at /projects/everworks under the existing Games category and the In development status. Its name is marked provisional.',
+      'The page records the complete design: the single-currency rule, production, objects and resources, the four upgrade approaches, three expansion directions, research, offline progression, four categories of random events, challenges, failure and recovery, and the interface-only presentation.',
+      'Technical decisions are recorded too: Godot 4.7.2, GDScript only, the Steam editor, the planned folder structure, Windows and Linux first with Android, macOS, iOS and iPadOS later, and performance targets measured from exported builds.',
+      'Eleven milestones are listed and every one is unmarked. No Godot project has been created, so there is no build, screenshot or download, and the page says so.',
+      'The roadmap now lists Everworks as In development, and the project has its own share card.',
+    ],
+  },
+  {
     date: '2026-11-24',
     version: '3.15',
     title: 'The Places Left Behind documentation edition',

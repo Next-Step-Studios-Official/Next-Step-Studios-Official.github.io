@@ -43,6 +43,18 @@ export const ROADMAP: RoadmapItem[] = [
     link: { href: '/projects/places-left-behind', label: 'The game project' },
   },
   {
+    title: 'Everworks',
+    status: 'In development',
+    summary:
+      'An original 2D, interface-driven incremental management and simulation game, being built in Godot 4.7.2 with GDScript. It is registered and documented; no build exists yet.',
+    points: [
+      'The project is registered as a Games project and marked In Development. Its design specification and eleven milestones live on the project page.',
+      'No Godot project has been created yet. There is no build, screenshot or release, and nothing is available to download.',
+      'The first milestone is the game concept and design foundation; the next is creating and configuring the Godot project.',
+    ],
+    link: { href: '/projects/everworks', label: 'The game project' },
+  },
+  {
     title: 'Bot status feed',
     status: 'In development',
     summary:
