@@ -3,9 +3,9 @@ title: Everworks
 tagline: A 2D incremental management game where the interface is the game.
 status: In development
 category: Games
-summary: An original 2D, interface-driven incremental management and simulation game, being built in Godot 4.7.2 with GDScript. The project is registered and documented; no build exists yet.
+summary: An original 2D, interface-driven incremental management and simulation game, being built in Godot 4.7.2 with GDScript. A free testing build for Windows, Linux, macOS and Android is published on itch.io; the finished game is planned to be paid.
 order: 6
-updated: 2026-12-05
+updated: 2026-12-08
 ---
 
 ## What Everworks is
@@ -46,22 +46,31 @@ decisions, researches technologies, unlocks upgrades and expands the operation.
 | **Development environment** | Godot Engine installed through Steam |
 | **Approach** | AI-assisted development; the project owner is learning Godot and GDScript |
 | **Currency** | Exactly one |
-| **Initial platforms** | Windows, Linux |
-| **Later platforms** | Android, macOS, iPhone, iPad |
+| **Initial platforms** | Windows, Linux, macOS, Android |
+| **Later platforms** | iPhone, iPad |
+| **Testing build** | 7 December 2026 — free, unsigned, published on itch.io |
 
-## Project status: registered, not built
+## Project status: an early testing build exists
 
-Everworks has been **registered as a project and its design has been written down**. Nothing
-has been implemented.
+Everworks is no longer only a design document. A Godot 4.7.2 project exists, and a first
+testing build was exported for Windows, Linux, macOS and Android on **7 December 2026**.
 
-- No Godot project has been created yet.
-- There is no build, prototype or playable version.
-- There are no screenshots, because there is no interface to capture.
-- There are no assets, audio or storefront.
-- No milestone has been completed.
+- The build is playable: facilities produce, the Market sells, upgrades and research cost
+  currency, and achievements and statistics track the run.
+- It is **very early**. This is a testing build published for feedback, not a beta, a demo
+  or a release candidate.
+- It is **free**. The finished game, or at least parts of it, is planned to be paid.
+- Every platform build is **unsigned**, so Windows and macOS warn before they will run it.
+  The download section above has the exact steps for each platform.
+- The build **does not save**. Debug exports are session-only by design; release builds will
+  persist progress and statistics.
+- Random events, challenges, offline progression and audio content are **not in this build**
+  yet. The sections below describe the design; where something is not in the build, this
+  page says so rather than implying it works.
 
-Everything on this page describes the intended design, not finished functionality. Planned
-work is never described here as already existing.
+Screenshots taken from the build itself are on the
+[itch.io page](https://pandagamerteen8.itch.io/everworks), and the source is in the
+[Everworks repository](https://github.com/Pandagamerteen08/everworks).
 
 ## Design pillars
 
@@ -335,8 +344,8 @@ Additional folders are introduced only when the project genuinely needs them.
 
 ## Platforms and input
 
-Initial development targets **Windows and Linux**. Future targets are **Android, macOS, iPhone
-and iPad**.
+The testing build covers **Windows, Linux, macOS and Android**. **iPhone and iPad** remain
+future targets, and need the appropriate Apple development and signing environment.
 
 The project is architected for cross-platform compatibility from the start:
 
@@ -386,19 +395,27 @@ Every system is not built at once. The first goal is a small, functional, playab
 
 ## Milestones
 
-None of these has been started. No milestone is marked complete.
+A milestone is ticked only when the thing it describes exists. The first five do; the rest
+do not.
 
-- [ ] **1. Game concept and design foundation** — this page records the design.
-- [ ] **2. Godot project setup** — create and configure the Godot 4.7.2 project.
-- [ ] **3. Initial UI prototype** — the first interface showing a production system.
-- [ ] **4. Production system** — automatic and manual production for one machine.
-- [ ] **5. Currency and upgrades** — the single currency plus one individual upgrade.
-- [ ] **6. Research and progression** — basic research and an upgrade tree.
+- [x] **1. Game concept and design foundation** — this page records the design.
+- [x] **2. Godot project setup** — the Godot 4.7.2 project, export presets and menu and
+      game scenes exist.
+- [x] **3. Initial UI prototype** — the interface exists and is playable, with the main
+      menu, settings, credits screen and the game screen itself.
+- [x] **4. Production system** — facilities produce on a timer, and the player can sell
+      the output and watch the rates change.
+- [x] **5. Currency and upgrades** — one currency, facility upgrades with rising costs,
+      and the Market that converts stock into it.
+- [ ] **6. Research and progression** — research is playable; the upgrade tree is not
+      built yet.
 - [ ] **7. Random events and challenges** — the first event and challenge systems.
-- [ ] **8. Saving and offline progression** — local saves and elapsed-time progress.
+- [ ] **8. Saving and offline progression** — debug exports are session-only; the save
+      file and offline calculation are not finished.
 - [ ] **9. Visual and audio development** — effects, animation and sound.
 - [ ] **10. Performance testing** — measurements from exported builds.
-- [ ] **11. Cross-platform preparation** — responsive layouts and platform exports.
+- [ ] **11. Cross-platform preparation** — Windows, Linux, macOS and Android exports exist;
+      the layouts are not yet fully responsive at every interface scale and window size.
 
 A milestone is ticked only when the thing it describes actually exists.
 

@@ -39,6 +39,8 @@ export type DownloadItem = {
   formats?: DownloadFormat[];
   /** Marks an entry that is listed but not downloadable yet. */
   planned?: boolean;
+  /** Links off-site (a storefront), so the browser must not force a download. */
+  external?: boolean;
 };
 
 export const CATEGORY_LABELS: Record<DownloadCategory, string> = {

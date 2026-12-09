@@ -1,0 +1,459 @@
+---
+/**
+ * The Everworks testing build: where to get it and how to get it running on each
+ * platform. All four builds are unsigned, so every platform needs a paragraph of
+ * its own — that is the point of this block, not decoration.
+ */
+const ITCH_URL = 'https://pandagamerteen8.itch.io/everworks';
+const REPO_URL = 'https://github.com/Pandagamerteen08/everworks';
+---
+
+<section class="section section--flush" id="testing-build">
+  <div class="container">
+    <div class="panel panel--pad ew-hero">
+      <div class="ew-hero-copy">
+        <p class="eyebrow">Testing build · 7 December 2026</p>
+        <h2 class="ew-title">Try the first playable build</h2>
+        <p class="ew-lede">
+          Everworks is playable, and very early. This is the first build published for
+          testing: one loop of facilities, production, trading, upgrades and research, with
+          feedback worth more than polish right now.
+        </p>
+        <ul class="ew-facts">
+          <li>
+            <strong>Free.</strong> The testing builds cost nothing. The finished game is
+            planned to be paid.
+          </li>
+          <li>
+            <strong>Unsigned.</strong> There is no code-signing certificate on any platform,
+            so Windows and macOS will warn you. Every step past the warning is written out
+            below.
+          </li>
+          <li>
+            <strong>No saving yet.</strong> It is a debug export, so it starts fresh every
+            launch: 100 currency, 10 Wood, 10 Sand.
+          </li>
+        </ul>
+        <div class="ew-actions">
+          <a class="btn btn-primary" href={ITCH_URL} rel="noopener">
+            Download on itch.io <span class="btn-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="text-link" href={REPO_URL} rel="noopener">Source on GitHub ↗</a>
+        </div>
+        <p class="ew-note">
+          itch.io is the only place these builds are published for now. Steam and Epic Games
+          are intended later; neither is available yet, and this page will say so when they
+          are.
+        </p>
+      </div>
+    </div>
+
+    <div class="ew-guides">
+      <details class="panel ew-guide" open>
+        <summary>
+          <span class="ew-guide-name">Windows</span>
+          <span class="ew-guide-meta">Windows 10 or 11, 64-bit · D3D12</span>
+        </summary>
+        <div class="ew-guide-body">
+          <p class="ew-files">
+            Files: <code>Everworks.exe</code> <code>Everworks.pck</code>
+            <code>Everworks.console.exe</code>
+          </p>
+          <ol class="ew-steps">
+            <li>
+              Download the Windows ZIP from the itch.io page and <strong>extract it</strong>
+              (right-click → Extract All). Do not run the game from inside the ZIP preview.
+            </li>
+            <li>
+              Keep the extracted files together and double-click <code>Everworks.exe</code>.
+              <code>Everworks.pck</code> is the game data; without it beside the executable,
+              nothing starts.
+            </li>
+            <li>
+              Windows SmartScreen will say <em>“Windows protected your PC”</em>. Choose
+              <strong>More info</strong>, then <strong>Run anyway</strong>. That warning is
+              the missing signature, not a problem with the file.
+            </li>
+            <li>
+              If the download was marked by the browser, right-click
+              <code>Everworks.exe</code> → <strong>Properties</strong> → tick
+              <strong>Unblock</strong> at the bottom → <strong>Apply</strong>.
+            </li>
+            <li>
+              <code>Everworks.console.exe</code> is the same game with a console window for
+              logs. You do not need it.
+            </li>
+          </ol>
+          <p class="ew-trouble">
+            <strong>Nothing happens at all?</strong> Check that the folder was extracted
+            rather than opened inside the ZIP, and that the antivirus did not quarantine the
+            executable. The game uses Godot's Forward+ renderer, which is Direct3D 12 on
+            Windows, so a graphics driver from the last few years is required.
+          </p>
+        </div>
+      </details>
+
+      <details class="panel ew-guide">
+        <summary>
+          <span class="ew-guide-name">Linux</span>
+          <span class="ew-guide-meta">64-bit x86 · Vulkan drivers</span>
+        </summary>
+        <div class="ew-guide-body">
+          <p class="ew-files">
+            Files: <code>Everworks.x86_64</code> <code>Everworks.pck</code>
+            <code>Everworks.sh</code>
+          </p>
+          <ol class="ew-steps">
+            <li>
+              Download the Linux build and extract it. All three files belong in the same
+              folder.
+            </li>
+            <li>
+              Open a terminal in that folder, make the launcher and the binary executable,
+              then run the launcher:
+              <code class="ew-block">cd ~/Downloads/Everworks</code>
+              <code class="ew-block">chmod +x Everworks.sh Everworks.x86_64</code>
+              <code class="ew-block">./Everworks.sh</code>
+            </li>
+            <li>
+              <code>Everworks.sh</code> only starts <code>Everworks.x86_64</code> from the
+              same folder, so <code>./Everworks.x86_64</code> works on its own too.
+            </li>
+            <li>
+              The build needs a Vulkan driver. On Debian or Ubuntu:
+              <code class="ew-block">sudo apt install mesa-vulkan-drivers</code>
+            </li>
+            <li>
+              Under Wayland the game runs through XWayland; no extra flag is needed.
+            </li>
+          </ol>
+          <p class="ew-trouble">
+            <strong>“error while loading shared libraries”?</strong> A graphics or X11
+            library is missing. Install your distribution's Mesa and Vulkan packages. The
+            binary is 64-bit x86 only — it will not run on ARM.
+          </p>
+        </div>
+      </details>
+
+      <details class="panel ew-guide">
+        <summary>
+          <span class="ew-guide-name">macOS</span>
+          <span class="ew-guide-meta">macOS 13+ Apple silicon · macOS 11+ Intel</span>
+        </summary>
+        <div class="ew-guide-body">
+          <p class="ew-files">Files: <code>Everworks.zip</code> containing <code>Everworks.app</code></p>
+          <ol class="ew-steps">
+            <li>
+              Download the ZIP and double-click it to unzip. You get
+              <code>Everworks.app</code>. Drag it into <strong>Applications</strong> if you
+              want to keep it.
+            </li>
+            <li>
+              <strong>Do not double-click it first.</strong> The app is ad-hoc signed, not
+              notarized, so macOS will say it “cannot be opened because the developer cannot
+              be verified”.
+            </li>
+            <li>
+              <strong>Right-click (or Control-click) the app → Open</strong>, then confirm
+              <strong>Open</strong> in the dialog. macOS remembers the choice afterwards.
+            </li>
+            <li>
+              If that still refuses: <strong>System Settings → Privacy &amp; Security</strong>,
+              scroll to <strong>Security</strong>, find the message about Everworks and click
+              <strong>Open Anyway</strong>, then authenticate.
+            </li>
+            <li>
+              Terminal alternative, which clears the quarantine flag for this app only:
+              <code class="ew-block">xattr -dr com.apple.quarantine "/Applications/Everworks.app"</code>
+              <code class="ew-block">open "/Applications/Everworks.app"</code>
+            </li>
+            <li>
+              <code>Everworks.command</code> in the ZIP is a helper that starts the app from
+              Terminal if double-clicking will not. It is not needed for a normal launch.
+            </li>
+          </ol>
+          <p class="ew-trouble">
+            <strong>“Everworks is damaged and can’t be opened”?</strong> That is the same
+            missing notarization, not a corrupted download. The <code>xattr</code> command
+            above is the fix. The app is universal, so one download covers Apple silicon and
+            Intel.
+          </p>
+        </div>
+      </details>
+
+      <details class="panel ew-guide">
+        <summary>
+          <span class="ew-guide-name">Android</span>
+          <span class="ew-guide-meta">Android 7.0+ · 64-bit ARM</span>
+        </summary>
+        <div class="ew-guide-body">
+          <p class="ew-files">
+            Files: <code>Everworks.apk</code> (the <code>.idsig</code> beside it is not for
+            normal installs)
+          </p>
+          <ol class="ew-steps">
+            <li>
+              Open the itch.io page on the phone and download the APK, or transfer
+              <code>Everworks.apk</code> to the device.
+            </li>
+            <li>
+              Android blocks the install until you allow it: when prompted, open
+              <strong>Settings</strong> and enable <strong>Install unknown apps</strong> for
+              the browser or file manager you used.
+            </li>
+            <li>
+              Open the file from <strong>Downloads</strong> or the notification, tap
+              <strong>Install</strong>, then <strong>Open</strong>.
+            </li>
+            <li>
+              Play Protect may warn that the app is unknown. Choose
+              <strong>More details → Install anyway</strong>. The APK is debug-signed, which
+              is normal for a testing build and is exactly why the warning appears.
+            </li>
+            <li>
+              <code>Everworks.apk.idsig</code> is an incremental-install signature used by
+              <code>adb install --incremental</code>. A normal phone install ignores it.
+            </li>
+          </ol>
+          <p class="ew-trouble">
+            <strong>Which Android version?</strong> The APK's manifest allows Android 7.0
+            (API 24) and newer on 64-bit ARM devices. The game uses Godot's Forward+ renderer,
+            which needs Vulkan, and Godot itself lists Android 9.0 or newer for that renderer
+            — so Android 9+ is the sensible floor.
+          </p>
+        </div>
+      </details>
+    </div>
+
+    <div class="split ew-footnotes">
+      <div class="panel panel--pad">
+        <p class="label">What this build actually contains</p>
+        <p class="ew-footnote">
+          Facilities and production, the single currency, the Market, facility upgrades,
+          research, recipes, achievements, statistics and the full settings and pause
+          screens. Random events, challenges and offline progression are designed but not in
+          this build, and there is no audio content yet.
+        </p>
+      </div>
+      <div class="panel panel--pad">
+        <p class="label">Feedback is the point</p>
+        <p class="ew-footnote">
+          Anything broken, anything confusing on first launch, and anything you expected to
+          be able to do but could not. Comment on the
+          <a class="text-link" href={ITCH_URL} rel="noopener">itch.io page</a>, open an issue
+          on <a class="text-link" href={REPO_URL} rel="noopener">GitHub</a>, or
+          <a class="text-link" href="/contact">contact the studio</a>.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ew-hero {
+    border-color: rgba(143, 182, 255, 0.24);
+    background:
+      linear-gradient(110deg, rgba(77, 141, 255, 0.07), rgba(167, 139, 250, 0.04)),
+      var(--color-surface);
+  }
+
+  .ew-hero-copy {
+    max-width: 76ch;
+  }
+
+  .ew-title {
+    margin: 0.55rem 0 0;
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+    letter-spacing: -0.03em;
+  }
+
+  .ew-lede {
+    margin-top: 0.7rem;
+    color: var(--color-ink-dim);
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .ew-facts {
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.45rem;
+    color: var(--color-muted);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+
+  .ew-facts li {
+    position: relative;
+    padding-left: 1.1rem;
+  }
+
+  .ew-facts li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--color-accent);
+  }
+
+  .ew-facts strong {
+    color: var(--color-ink);
+  }
+
+  .ew-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    margin-top: 1.35rem;
+  }
+
+  .ew-note {
+    margin-top: 0.9rem;
+    color: var(--color-muted);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    max-width: 66ch;
+  }
+
+  .ew-guides {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  .ew-guide {
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .ew-guide > summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.35rem 1rem;
+    padding: 1rem 1.15rem;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .ew-guide > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .ew-guide > summary::after {
+    content: '+';
+    margin-left: auto;
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 1rem;
+  }
+
+  .ew-guide[open] > summary::after {
+    content: '−';
+  }
+
+  .ew-guide-name {
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .ew-guide-meta {
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .ew-guide-body {
+    padding: 0 1.15rem 1.15rem;
+    border-top: 1px solid var(--color-line-soft);
+  }
+
+  .ew-files {
+    margin: 0.85rem 0 0;
+    color: var(--color-muted);
+    font-size: 0.8125rem;
+  }
+
+  .ew-files code,
+  .ew-steps code {
+    padding: 0.1rem 0.3rem;
+    border: 1px solid var(--color-line-soft);
+    border-radius: 0.25rem;
+    background: var(--color-bg-soft, rgba(255, 255, 255, 0.03));
+    color: var(--color-ink);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+  }
+
+  .ew-steps {
+    margin: 0.85rem 0 0;
+    padding-left: 1.15rem;
+    display: grid;
+    gap: 0.55rem;
+    color: var(--color-ink-dim);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  .ew-steps li::marker {
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+  }
+
+  .ew-steps strong {
+    color: var(--color-ink);
+  }
+
+  .ew-steps .ew-block {
+    display: block;
+    margin: 0.35rem 0;
+    overflow-x: auto;
+    white-space: pre;
+  }
+
+  .ew-trouble {
+    margin: 0.9rem 0 0;
+    padding: 0.7rem 0.85rem;
+    border-left: 2px solid rgba(143, 182, 255, 0.4);
+    background: rgba(77, 141, 255, 0.05);
+    color: var(--color-muted);
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+
+  .ew-trouble strong {
+    color: var(--color-ink);
+  }
+
+  .ew-footnotes {
+    margin-top: 1.5rem;
+  }
+
+  .ew-footnote {
+    margin-top: 0.55rem;
+    color: var(--color-muted);
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+
+  @media (max-width: 640px) {
+    .ew-guide > summary {
+      padding: 0.9rem 1rem;
+    }
+
+    .ew-guide-body {
+      padding: 0 1rem 1rem;
+    }
+
+    .ew-steps {
+      padding-left: 1rem;
+    }
+  }
+</style>

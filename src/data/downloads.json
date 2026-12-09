@@ -1,5 +1,45 @@
 [
   {
+    "slug": "everworks-windows",
+    "title": "Everworks — Windows testing build",
+    "summary": "7 December 2026 testing build of the 2D incremental management game. Unsigned, so SmartScreen warns once, and it does not save yet. The install steps are on the Everworks page.",
+    "category": "games",
+    "platforms": ["windows"],
+    "kinds": ["installer"],
+    "href": "https://pandagamerteen8.itch.io/everworks",
+    "external": true
+  },
+  {
+    "slug": "everworks-linux",
+    "title": "Everworks — Linux testing build",
+    "summary": "7 December 2026 testing build, 64-bit x86 with Vulkan drivers. Extract it, make the launcher executable and run Everworks.sh. The install steps are on the Everworks page.",
+    "category": "games",
+    "platforms": ["linux"],
+    "kinds": ["archive"],
+    "href": "https://pandagamerteen8.itch.io/everworks",
+    "external": true
+  },
+  {
+    "slug": "everworks-macos",
+    "title": "Everworks — macOS testing build",
+    "summary": "7 December 2026 testing build for Apple silicon on macOS 13+ and Intel on macOS 11+. Not notarized, so right-click the app and choose Open. The install steps are on the Everworks page.",
+    "category": "games",
+    "platforms": ["macos"],
+    "kinds": ["archive"],
+    "href": "https://pandagamerteen8.itch.io/everworks",
+    "external": true
+  },
+  {
+    "slug": "everworks-android",
+    "title": "Everworks — Android testing build",
+    "summary": "7 December 2026 APK for Android 7.0+ on 64-bit ARM, debug-signed. Allow installs from your browser, then open the APK. The install steps are on the Everworks page.",
+    "category": "games",
+    "platforms": ["android"],
+    "kinds": ["installer"],
+    "href": "https://pandagamerteen8.itch.io/everworks",
+    "external": true
+  },
+  {
     "slug": "policy-set",
     "title": "Complete policy set",
     "summary": "Every public document — the Discord bot set and the website set — in one ZIP, each as Markdown with its version header, plus a combined file and a README.",

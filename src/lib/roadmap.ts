@@ -46,11 +46,12 @@ export const ROADMAP: RoadmapItem[] = [
     title: 'Everworks',
     status: 'In development',
     summary:
-      'An original 2D, interface-driven incremental management and simulation game, being built in Godot 4.7.2 with GDScript. It is registered and documented; no build exists yet.',
+      'An original 2D, interface-driven incremental management and simulation game, built in Godot 4.7.2 with GDScript. A free testing build for Windows, Linux, macOS and Android is published on itch.io; the finished game is planned to be paid.',
     points: [
-      'The project is registered as a Games project and marked In Development. Its design specification and eleven milestones live on the project page.',
-      'No Godot project has been created yet. There is no build, screenshot or release, and nothing is available to download.',
-      'The first milestone is the game concept and design foundation; the next is creating and configuring the Godot project.',
+      'The 7 December 2026 testing build covers facilities and production, the single currency, the Market, upgrades, research, recipes, achievements and statistics.',
+      'It is very early and nothing is signed, so Windows and macOS warn before they run it. The project page has every step past the warning for all four platforms.',
+      'The build does not save: debug exports are session-only. Random events, challenges, offline progression and audio are still to come.',
+      'Steam and Epic Games are intended later. itch.io is the only place to download it for now.',
     ],
     link: { href: '/projects/everworks', label: 'The game project' },
   },

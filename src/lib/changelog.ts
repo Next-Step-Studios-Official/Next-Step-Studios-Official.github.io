@@ -13,6 +13,20 @@ export type ChangelogEntry = {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: '2026-12-08',
+    version: '3.17',
+    title: 'The Everworks testing build edition',
+    summary:
+      'Everworks gains its first public testing build: a download that points at itch.io, a guide for every platform it runs on, and a project page that no longer claims nothing exists.',
+    changes: [
+      'The Everworks page now opens with the 7 December 2026 testing build: what it is, that it is free, that every build is unsigned, and that it does not save yet.',
+      'Windows, Linux, macOS and Android each get a step-by-step guide, from extracting the archive to SmartScreen, Gatekeeper and the Android install prompt, including the chmod lines for Linux and the xattr command for macOS.',
+      'All four builds are published on itch.io and the site links there instead of hosting executables. The download hub lists Windows, Linux, macOS and Android entries and marks those links as external, so a click opens the storefront rather than forcing a file download.',
+      'The project page no longer says the project is unbuilt. Its status section describes the build, five milestones are ticked, and the platforms line now names Windows, Linux, macOS and Android with iPhone and iPad still ahead.',
+      'The roadmap entry and the downloads copy say where builds live, and the Builds category on the hub is no longer empty.',
+    ],
+  },
+  {
     date: '2026-12-05',
     version: '3.16',
     title: 'The Everworks edition',

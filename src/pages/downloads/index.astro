@@ -41,7 +41,7 @@ const kinds = ['installer', 'archive', 'document', 'source', 'media'] as const;
         <div class="meta-bar">
           <span>{catalogue.length} items</span>
           <span>{categories.length} categories</span>
-          <span>From GitHub Releases where a build exists</span>
+          <span>GitHub Releases and itch.io where a build exists</span>
           <span>No sign-in</span>
         </div>
       </div>
@@ -66,7 +66,8 @@ const kinds = ['installer', 'archive', 'document', 'source', 'media'] as const;
             <span class="status status--planned">Builds & media</span>
             <p class="notice-body">
               No game, app, tool or media builds are published yet. When one is ready it appears
-              here from a GitHub Release — the site does not host executables of its own. The
+              here — on GitHub Releases or on a storefront such as itch.io — and the site does
+              not host executables of its own. The
               <a class="text-link" href="/roadmap">roadmap</a> shows what is planned.
             </p>
           </div>
@@ -172,8 +173,15 @@ const kinds = ['installer', 'archive', 'document', 'source', 'media'] as const;
                 {item.size && <> · {item.size}</>}
               </p>
               <div class="dl-card-actions">
-                <a class="btn btn-primary" href={item.href} download={!item.releaseUrl} data-astro-prefetch="false" aria-label={`Download ${item.title}`}>
-                  Download <span class="btn-arrow" aria-hidden="true">↓</span>
+                <a
+                  class="btn btn-primary"
+                  href={item.href}
+                  download={item.external ? undefined : !item.releaseUrl}
+                  rel={item.external ? 'noopener' : undefined}
+                  data-astro-prefetch="false"
+                  aria-label={`Download ${item.title}`}
+                >
+                  Download <span class="btn-arrow" aria-hidden="true">{item.external ? '↗' : '↓'}</span>
                 </a>
                 {item.releaseUrl && (
                   <a class="text-link" href={item.releaseUrl} rel="noopener" aria-label={`Release page for ${item.title}`}>Release page ↗</a>
@@ -236,9 +244,9 @@ const kinds = ['installer', 'archive', 'document', 'source', 'media'] as const;
         <div class="panel panel--pad">
           <p class="label">Where builds come from</p>
           <p class="dl-note">
-            Games, apps and tools are published as GitHub Releases, not as files in this
-            repository. The page records the release's name, version and size, and links
-            straight to it, so the download stays with the source.
+            Games and apps are published on GitHub Releases or on a storefront such as
+            itch.io, never as files in this repository. The page links straight to wherever
+            the build lives, so the download and its updates stay in one place.
           </p>
         </div>
         <div class="panel panel--pad">
