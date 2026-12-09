@@ -29,6 +29,10 @@ const pdf = await PDFDocument.create();
 pdf.setTitle('Next Step Bot command cheatsheet');
 pdf.setAuthor('Candler Shaw');
 pdf.setCreator('Next Step Studios');
+// A fixed timestamp keeps the bytes identical between builds.
+const stamp = new Date('2026-01-01T00:00:00Z');
+pdf.setCreationDate(stamp);
+pdf.setModificationDate(stamp);
 const regular = await pdf.embedFont(StandardFonts.Helvetica);
 const bold = await pdf.embedFont(StandardFonts.HelveticaBold);
 const mono = await pdf.embedFont(StandardFonts.Courier);

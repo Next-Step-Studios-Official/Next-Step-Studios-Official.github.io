@@ -16,6 +16,11 @@ const OUT = path.resolve('public/downloads');
 const COPYRIGHT =
   'Copyright © 2026 Candler Shaw. All rights reserved. Developed under the name Next Step Studios.';
 
+// pdf-lib stamps the current time into every PDF it saves. That makes the
+// bytes change on every build even when nothing else did. A fixed date, taken
+// from the document's own `updated` field, keeps the output reproducible.
+const FALLBACK_DATE = new Date('2026-01-01T00:00:00Z');
+
 const PAGE = { width: 595.28, height: 841.89 };
 const MARGIN = { top: 66, bottom: 62, left: 58, right: 58 };
 const CONTENT_WIDTH = PAGE.width - MARGIN.left - MARGIN.right;
@@ -133,6 +138,11 @@ async function buildPdf(document, outputPath) {
   pdf.setSubject(`${document.docStatus} · version ${document.version}`);
   pdf.setCreator('Next Step Studios website build');
   pdf.setProducer('pdf-lib');
+
+  const stamp = document.updated ? new Date(`${document.updated}T00:00:00Z`) : FALLBACK_DATE;
+  const safeStamp = Number.isNaN(stamp.getTime()) ? FALLBACK_DATE : stamp;
+  pdf.setCreationDate(safeStamp);
+  pdf.setModificationDate(safeStamp);
 
   let page = pdf.addPage([PAGE.width, PAGE.height]);
   let y = PAGE.height - MARGIN.top;
@@ -344,6 +354,7 @@ for (const file of files) {
     docStatus: data.docStatus ?? 'Draft',
     appliesTo: data.appliesTo ?? scopeLabel,
     summary: data.summary ?? '',
+    updated: data.updated ?? '',
     blocks: toBlocks(body),
   };
 
