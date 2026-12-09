@@ -1,345 +1,373 @@
-# Editing the Next Step Studios website
+# EDITING.md — the complete guide to the Next Step Studios website
 
-> **Temporary internal working manual.** This file is for making changes to the
-> repository; it is not part of the public website. `README.md` is the public-facing
-> description of the site. This manual may be removed or replaced before the repository
-> is presented publicly.
+> **Internal working manual.** This file is for changing the website. It is not part
+> of the public site. `README.md` describes the site to visitors.
 
-This is the practical manual. It assumes you are using **Visual Studio Code (VS Code)**
-on Windows and that the project is at:
+This guide is written for one person: the studio operator, working on Windows, in
+Visual Studio Code. It assumes you do not know Astro, TypeScript or Git. Every term
+is explained the first time it appears.
+
+You do not need to read this file from start to end. Use the table of contents, find
+the job you want, and follow the steps.
+
+---
+
+## The one rule
+
+**Edit the source file. Never edit the generated copy.**
+
+The website is built from source files. A build then writes a second copy into
+`dist/`. That second copy is thrown away and rebuilt every time. If you edit it, your
+work disappears.
+
+| Edit this | Never edit this |
+| --- | --- |
+| `src/` | `dist/` |
+| `public/` (for files you add yourself) | `public/downloads/*.pdf` |
+| `scripts/` | `public/og/` |
+| `EDITING.md` | `public/brand/` (generated files) |
+| | `src/data/brand-assets.json` |
+| | `src/data/releases.json` |
+
+If a file is generated, this guide says so, and names the command that regenerates
+it.
+
+---
+
+## The two paths you need
+
+Everything in this guide is relative to this folder:
 
 ```text
 D:\NextStepStudios\next-step-studios-website
 ```
 
-Every path below is relative to that folder unless it starts with `D:\`.
+That folder is the project. It is also the Git repository. GitHub holds the same
+files. When you commit and push, GitHub gets your changes, and the public site
+rebuilds itself.
 
-**Full paths for the pages changed in these passes and this guide:**
+The public site is:
 
-| What you are editing | Full path on this computer |
+```text
+https://next-step-studios-official.github.io
+```
+
+---
+
+## How this guide is organized
+
+| Part | What it is for | Read it when |
+| --- | --- | --- |
+| **Part 0 — Start here** | The basics: folders, the edit loop, the words used | First time only |
+| **Part 1 — Common jobs** | One section per job, step by step | Every time you change something |
+| **Part 2 — The full directory** | Every page and every file, with its full path | When you need to find a file |
+| **Part 3 — Advanced setup** | Contact form, secrets, admin inbox, assistant, brand files | Only when you touch those |
+| **Part 4 — Fixing problems** | What to do when something breaks | When something breaks |
+| **Part 5 — Reference** | Status values, naming rules, checklists | Quick lookups |
+
+---
+
+## Table of contents
+
+**Part 0 — Start here**
+
+- [0.1 What this website is](#01-what-this-website-is)
+- [0.2 The three folders that matter](#02-the-three-folders-that-matter)
+- [0.3 The 60-second loop](#03-the-60-second-loop)
+- [0.4 Words used in this guide](#04-words-used-in-this-guide)
+- [0.5 The ten rules](#05-the-ten-rules)
+
+**Part 1 — Common jobs**
+
+- [1. Change text on a page](#1-change-text-on-a-page)
+- [2. Add a new page](#2-add-a-new-page)
+- [3. Change the menu or the footer](#3-change-the-menu-or-the-footer)
+- [4. Add or edit a project](#4-add-or-edit-a-project)
+- [5. Add or edit a devlog entry](#5-add-or-edit-a-devlog-entry)
+- [6. Add or edit a policy document](#6-add-or-edit-a-policy-document)
+- [7. Add or edit a download](#7-add-or-edit-a-download)
+- [8. Change the studio facts, email or links](#8-change-the-studio-facts-email-or-links)
+- [9. Replace an image](#9-replace-an-image)
+- [10. Change colours, fonts or spacing](#10-change-colours-fonts-or-spacing)
+- [11. Edit the roadmap, changelog, FAQ or glossary](#11-edit-the-roadmap-changelog-faq-or-glossary)
+- [12. Edit the team list](#12-edit-the-team-list)
+- [13. Edit the bot commands and modules](#13-edit-the-bot-commands-and-modules)
+- [14. Edit the NOVA OS page](#14-edit-the-nova-os-page)
+- [15. Publish a change](#15-publish-a-change)
+
+**Part 2 — The full directory**
+
+- [2.1 Every page at a glance](#21-every-page-at-a-glance)
+- [2.2 The home page](#22-the-home-page)
+- [2.3 Projects pages](#23-projects-pages)
+- [2.4 Devlog pages](#24-devlog-pages)
+- [2.5 Policy pages](#25-policy-pages)
+- [2.6 Places Left Behind documentation pages](#26-places-left-behind-documentation-pages)
+- [2.7 Downloads pages](#27-downloads-pages)
+- [2.8 Bot pages](#28-bot-pages)
+- [2.9 Studio pages](#29-studio-pages)
+- [2.10 Reference pages](#210-reference-pages)
+- [2.11 System pages](#211-system-pages)
+- [2.12 Content folders](#212-content-folders)
+- [2.13 Shared modules in src/lib](#213-shared-modules-in-srclib)
+- [2.14 Components](#214-components)
+- [2.15 Styles](#215-styles)
+- [2.16 Data files](#216-data-files)
+- [2.17 Public folders](#217-public-folders)
+- [2.18 Scripts and commands](#218-scripts-and-commands)
+- [2.19 Server and configuration](#219-server-and-configuration)
+
+**Part 3 — Advanced setup**
+
+- [3.1 The contact form and the contact service](#31-the-contact-form-and-the-contact-service)
+- [3.2 .env and secrets](#32-env-and-secrets)
+- [3.3 The admin inbox](#33-the-admin-inbox)
+- [3.4 The Step assistant](#34-the-step-assistant)
+- [3.5 Regenerate the brand, banners and share cards](#35-regenerate-the-brand-banners-and-share-cards)
+- [3.6 GitHub Releases](#36-github-releases)
+- [3.7 The live status feed](#37-the-live-status-feed)
+- [3.8 Future accounts and the game launcher](#38-future-accounts-and-the-game-launcher)
+
+**Part 4 — Fixing problems**
+
+- [4.1 The build fails](#41-the-build-fails)
+- [4.2 A page is a 404](#42-a-page-is-a-404)
+- [4.3 An image is broken](#43-an-image-is-broken)
+- [4.4 The layout jumps when an image loads](#44-the-layout-jumps-when-an-image-loads)
+- [4.5 The favicon did not change](#45-the-favicon-did-not-change)
+- [4.6 The contact form fails](#46-the-contact-form-fails)
+- [4.7 The dashboard will not load](#47-the-dashboard-will-not-load)
+- [4.8 A change appears on one page but not another](#48-a-change-appears-on-one-page-but-not-another)
+- [4.9 Git and GitHub problems](#49-git-and-github-problems)
+- [4.10 Error table](#410-error-table)
+
+**Part 5 — Reference**
+
+- [5.1 Status values](#51-status-values)
+- [5.2 Categories and scopes](#52-categories-and-scopes)
+- [5.3 File naming rules](#53-file-naming-rules)
+- [5.4 Commit messages](#54-commit-messages)
+- [5.5 Before you publish](#55-before-you-publish)
+- [5.6 Every full path in one list](#56-every-full-path-in-one-list)
+
+---
+
+# Part 0 — Start here
+
+## 0.1 What this website is
+
+The website is a **static site**. That means:
+
+- Every page is turned into plain HTML, CSS and a little JavaScript **before** anyone
+  visits it.
+- There is no server that builds a page when a visitor asks for one.
+- There is no database and no visitor account.
+- The files are hosted by **GitHub Pages**, a free static file host.
+
+The tool that builds the pages is **Astro**. Astro reads the files in `src/`, follows
+the rules in them, and writes finished pages into `dist/`.
+
+Two things are separate from the website:
+
+| Thing | What it is | Where it runs |
+| --- | --- | --- |
+| Contact form service | A small program that stores messages from the contact form | A Cloudflare Worker, outside this repository's build |
+| Step assistant | A local question matcher that runs in the visitor's browser | Inside the page, no server |
+
+Everything else is a file in this folder.
+
+## 0.2 The three folders that matter
+
+You will spend almost all your time in three folders.
+
+| Folder | What is in it | Do you edit it? |
+| --- | --- | --- |
+| `src/` | The source of every page, the shared code, the styles and the content | Yes, all the time |
+| `public/` | Files served exactly as they are: images, fonts, PDFs, favicons | Yes, when adding a file |
+| `scripts/` | Programs that generate PDFs, brand files, share cards and checks | Rarely |
+
+Three more folders exist, and you should leave them alone:
+
+| Folder | What it is | Why not to edit it |
+| --- | --- | --- |
+| `dist/` | The finished site, written by the build | It is deleted and rebuilt every time |
+| `node_modules/` | Downloaded libraries | It is not your code |
+| `.astro/` | Astro's cache | It is rebuilt automatically |
+
+### Inside `src/`
+
+| Folder | What is in it |
 | --- | --- |
-| This guide | `D:\NextStepStudios\next-step-studios-website\EDITING.md` |
-| Policy hub, including search, scope and status filters | `D:\NextStepStudios\next-step-studios-website\src\pages\policies\index.astro` |
-| Downloads catalogue and its filters | `D:\NextStepStudios\next-step-studios-website\src\pages\downloads\index.astro` |
-| Projects list, filters and sort | `D:\NextStepStudios\next-step-studios-website\src\pages\projects\index.astro` |
-| Search page, result list and type filters | `D:\NextStepStudios\next-step-studios-website\src\pages\search.astro` |
-| Changelog page | `D:\NextStepStudios\next-step-studios-website\src\pages\changelog.astro` |
-| Official links page | `D:\NextStepStudios\next-step-studios-website\src\pages\links.astro` |
-| Team page | `D:\NextStepStudios\next-step-studios-website\src\pages\team.astro` |
-| Shared filter note style | `D:\NextStepStudios\next-step-studios-website\src\styles\global.css` |
-| Shared touch-target styles | `D:\NextStepStudios\next-step-studios-website\src\styles\pages.css` |
-| Theme tokens and light overrides | `D:\NextStepStudios\next-step-studios-website\src\styles\theme.css` |
-| Header and theme toggle | `D:\NextStepStudios\next-step-studios-website\src\components\Header.astro` |
-| Breadcrumb navigation used by detail pages | `D:\NextStepStudios\next-step-studios-website\src\components\Breadcrumbs.astro` |
-| Project picture gallery | `D:\NextStepStudios\next-step-studios-website\src\components\ProjectGallery.astro` |
-| Places Left Behind page and its gallery guide | `D:\NextStepStudios\next-step-studios-website\PLACES_LEFT_BEHIND_EDITING.md` |
-| A policy document page | `D:\NextStepStudios\next-step-studios-website\src\pages\policies\[scope]\[slug].astro` |
-| Policy version history | `D:\NextStepStudios\next-step-studios-website\src\pages\policies\versions\[slug].astro` |
-| A project page | `D:\NextStepStudios\next-step-studios-website\src\pages\projects\[slug].astro` |
-| A bot module page | `D:\NextStepStudios\next-step-studios-website\src\pages\modules\[id].astro` |
-| A devlog entry | `D:\NextStepStudios\next-step-studios-website\src\pages\devlog\[slug].astro` |
-| Changelog entries | `D:\NextStepStudios\next-step-studios-website\src\lib\changelog.ts` |
+| `src/pages/` | One file per page. The file name becomes the address. |
+| `src/content/` | Markdown files: projects, devlog entries, policies, game documents |
+| `src/components/` | Reusable pieces of a page: header, footer, cards, gallery |
+| `src/layouts/` | The page shell that wraps every page (`Base.astro`) |
+| `src/lib/` | Shared lists and helpers: links, commands, modules, team, roadmap |
+| `src/styles/` | The CSS files |
+| `src/data/` | Small JSON files: downloads, releases, categories |
+| `src/assets/` | Images that Astro processes and optimises |
 
-The square brackets in `[scope]`, `[slug]` and `[id]` are part of the real folder and
-file names. Type them exactly.
+## 0.3 The 60-second loop
 
-> **GitHub only receives files inside the website folder.** The Discord bot and the
-> original logo live elsewhere on the D: drive. Section 10 lists their full paths, what
-> is already correct and what, if anything, still needs to be changed.
+This is the whole job, every time.
 
-You do **not** need to understand Astro or TypeScript to make the changes here. You do
-need to copy punctuation exactly: quotes, commas, braces and angle brackets all matter.
-If a change makes the build fail, undo that one change and compare it with the example.
-
-> **The most important rule:** edit the source file, never the generated copy.
-> `dist/`, `public/downloads/*.pdf`, `public/og/` and `src/data/brand-assets.json` are
-> build outputs. Change the script or the source file that produces them, then rebuild.
-
----
-
-## Contents
-
-1. [Open the project and start a preview](#1-open-the-project-and-start-a-preview)
-2. [How to edit safely](#2-how-to-edit-safely)
-3. [Change the studio facts and contact email](#3-change-the-studio-facts-and-contact-email)
-4. [Change text on a page](#4-change-text-on-a-page)
-5. [Add a new page](#5-add-a-new-page)
-6. [Change navigation](#6-change-navigation)
-7. [Replace images](#7-replace-images)
-8. [Change the logo and favicon](#8-change-the-logo-and-favicon)
-9. [Add or remove official and social links](#9-add-or-remove-official-and-social-links)
-10. [Files on this computer and the Discord bot](#10-files-on-this-computer-and-the-discord-bot)
-11. [Edit or add policies](#11-edit-or-add-policies)
-12. [Edit projects, modules and commands](#12-edit-projects-modules-and-commands)
-13. [Edit the team list](#13-edit-the-team-list)
-14. [Edit the devlog, roadmap, changelog, FAQ and glossary](#14-edit-the-devlog-roadmap-changelog-faq-and-glossary)
-15. [Edit downloads and releases](#15-edit-downloads-and-releases)
-16. [The admin panel (contact inbox)](#16-the-admin-panel-contact-inbox)
-17. [`.env` and secrets](#17-env-and-secrets)
-18. [Run the contact service locally](#18-run-the-contact-service-locally)
-19. [Test, build and publish](#19-test-build-and-publish)
-20. [Troubleshooting](#20-troubleshooting)
-21. [File map and commands](#21-file-map-and-commands)
-22. [Future accounts and the game launcher](#22-future-accounts-and-the-game-launcher)
-23. [Step, the local assistant](#23-step-the-local-assistant)
-
----
-
-## 1. Open the project and start a preview
-
-### Open the folder in VS Code
-
-1. Open **Visual Studio Code**.
-2. Choose **File → Open Folder…**.
-3. Select `D:\NextStepStudios\next-step-studios-website`.
-4. Click **Select Folder**. The Explorer on the left should show `src`, `public`,
-   `scripts`, `server`, `package.json`, `README.md` and `EDITING.md`.
-
-### Open a terminal inside VS Code
-
-1. Choose **Terminal → New Terminal** (or press `` Ctrl+` ``).
-2. The terminal opens at the project folder. Check it:
-
-   ```powershell
-   pwd
-   ```
-
-   It should print `D:\NextStepStudios\next-step-studios-website`.
-
-3. Install the dependencies once (and again after `package.json` changes):
-
-   ```powershell
-   npm install
-   ```
-
-4. Start the local preview:
+1. **Open the project.** In VS Code: **File → Open Folder…** →
+   `D:\NextStepStudios\next-step-studios-website`.
+2. **Start the preview.** Open a terminal (**Terminal → New Terminal**) and run:
 
    ```powershell
    npm run dev
    ```
 
-5. Open <http://localhost:4321> in your browser. Leave this terminal running while you
-   edit. Astro reloads the page when a source file is saved.
-6. To stop it, click the terminal and press `Ctrl+C`, then confirm with `Y` if asked.
+   Leave it running. It prints `http://localhost:4321/`.
+3. **Open the page.** Go to `http://localhost:4321` in your browser.
+4. **Find the file.** Press `Ctrl+P`, type part of the file name, press `Enter`.
+5. **Change the text.** Change only the words between the tags or quotes.
+6. **Save.** Press `Ctrl+S`. The browser updates by itself.
+7. **Look at the page.** If it is right, go on.
+8. **Build.** In a second terminal:
 
-If `npm` is not recognised, install the current Node.js LTS from
-<https://nodejs.org/en/download>, close VS Code, reopen it, and try again. This project
-needs Node **20.12 or newer**.
-
-### Build before publishing
-
-The development preview can hide a broken link or an invalid content entry. Before
-publishing, always run:
-
-```powershell
-npm run build
-```
-
-A successful build ends with Astro reporting the pages and exits without a red error.
-The output is in `dist/`. To look at the built site:
-
-```powershell
-npm run preview
-```
-
-Then open the address Astro prints (usually <http://localhost:4321>). Stop it with
-`Ctrl+C`.
-
----
-
-## 2. How to edit safely
-
-### The basic loop
-
-1. In VS Code, press `Ctrl+P`, type part of a filename, and press `Enter` to open it.
-2. Press `Ctrl+F` to find text inside that file. Press `Ctrl+H` to replace text.
-3. Press `Ctrl+Shift+F` to search the whole project. This is the fastest way to find a
-   sentence that appears on several pages.
-4. Change only the text between the quote marks, tags or braces. Do not rename variables
-   unless this guide says to.
-5. Save with `Ctrl+S`.
-6. Look at <http://localhost:4321>. The page should refresh automatically.
-7. When the page is right, run `npm run build`.
-
-### If something goes wrong
-
-- Press `Ctrl+Z` to undo the last edit.
-- If the terminal shows a red error, read the **first** error line. It usually names the
-  file and the line number.
-- `npm run build` is the final check. A build that says “Complete!” has checked every
-  content entry, route and local asset reference.
-- Do not delete a file to “fix” a build error unless this guide tells you to. Most errors
-  are a missing comma, a missing quote or a mistyped path.
-
-### What not to commit
-
-Never commit `.env`, `node_modules/`, `dist/`, `.astro/`, `server-data/` or any private
-key. `.gitignore` already excludes them. Check with **Source Control** in VS Code before
-committing.
-
----
-
-## 3. Change the studio facts and contact email
-
-**File:** `src/lib/site.ts`
-**Open in VS Code:** yes.
-
-This file holds the values used across the site.
-
-1. Open `src/lib/site.ts`.
-2. Find the `SITE` object near the top.
-3. Change only the value after the colon:
-
-   ```ts
-   export const SITE = {
-     name: 'Next Step Studios',
-     operator: 'Candler Shaw',
-     url: 'https://next-step-studios-official.github.io',
-     contactEmail: 'nextstepstudiosofficial.contact@gmail.com',
-     docsRepoUrl: 'https://github.com/Next-Step-Studios-Official/bot-documentation',
-   } as const;
+   ```powershell
+   npm run build
    ```
 
-   - `name` — the public studio name.
-   - `operator` — the person who runs the studio. This appears on About, the footer and
-     the Press & brand page.
-   - `contactEmail` — the public email address. It appears on Contact, the footer and the
-     policy pages.
-   - `url` — the canonical site address. The deploy workflow normally overrides it with
-     `SITE_URL`; change it only if you are deliberately changing the canonical domain.
-   - `docsRepoUrl` — the GitHub mirror of the policy documents, not the primary policy
-     page.
+   A good build ends with `Complete!` and no red text.
+9. **Publish.** Commit and push. See [section 15](#15-publish-a-change).
 
-4. Save. The dev preview updates.
-5. **Restart needed?** No for the preview. **Rebuild?** Yes, before publishing.
-6. **Verify:** open `/about`, `/contact` and `/policies`; the new value should appear in
-   each place.
+If the preview shows a blank page or an error, read the terminal. The first red line
+names the file and the line number.
 
-> The contact email is also used as the default `NOTIFY_EMAIL` fallback in the contact
-> service. If you change it, change it here first, then set the Worker's `NOTIFY_EMAIL`
-> explicitly if the new address is not the Resend account address.
+## 0.4 Words used in this guide
+
+You do not need to memorise these. Come back when a word is unclear.
+
+| Word | What it means here |
+| --- | --- |
+| **Astro** | The program that builds the pages. It reads `src/` and writes `dist/`. |
+| **Build** | The step that turns source files into the finished site. |
+| **`dist/`** | The finished site. Generated. Never edit. |
+| **Route** | The address of a page, for example `/projects`. |
+| **Page file** | A file in `src/pages/`. Its name sets its route. |
+| **Component** | A reusable piece of a page, such as the header. A file ending in `.astro`. |
+| **Layout** | The shell around a page: `<head>`, header, footer, scripts. Here it is `Base.astro`. |
+| **Frontmatter** | The block between two `---` lines at the top of a Markdown file. It holds settings such as the title and status. |
+| **Markdown** | Plain text with simple symbols: `##` for a heading, `-` for a list, `**bold**`. |
+| **Content collection** | A folder of Markdown files that Astro reads as data. Here: projects, devlog, policies, game documents. |
+| **Schema** | The rules for frontmatter. If a value is not allowed, the build fails. |
+| **Token** | A named colour or size in CSS, for example `--color-ink`. |
+| **CSS** | The file that sets how things look. |
+| **TypeScript** | JavaScript with types. Files ending in `.ts`. |
+| **npm** | The tool that runs the project's commands. |
+| **Git** | The tool that records versions of the files. |
+| **Commit** | One saved record of your changes, with a message. |
+| **Push** | Sending your commits to GitHub. |
+| **Deploy** | GitHub building and publishing the site after a push. |
+| **Generated file** | A file written by a script. Editing it is pointless. |
+| **`public/`** | Files copied to the site exactly as they are. |
+| **Slug** | The last part of an address, for example `privacy` in `/policies/bot/privacy`. |
+
+## 0.5 The ten rules
+
+1. **Edit the source, not `dist/`.**
+2. **Change words, not code.** Keep tags, quotes, commas and braces exactly as they
+   are.
+3. **One change at a time.** Save, look, then continue.
+4. **Run `npm run build` before you publish.** The preview can hide a broken link.
+5. **Never commit `.env`, `node_modules/`, `dist/`, `.astro/` or `server-data/`.**
+6. **Never invent a fact.** If something is not built, write “planned”.
+7. **Do not type a number that is calculated.** Add or remove the item instead.
+8. **Do not rename a file unless this guide says to.** The name is often the address.
+9. **If the build fails, fix the cause.** Do not delete a file to make the error go
+   away.
+10. **When in doubt, undo with `Ctrl+Z` and compare with the example in this guide.**
 
 ---
 
-## 4. Change text on a page
+# Part 1 — Common jobs
 
-Every page is an `.astro` file in `src/pages/`. Most text is ordinary text between HTML
-tags, so you can edit it directly.
+Each section below is one job. Every section has the same shape:
 
-### Find the right file
+- **What this changes** — the result you will see.
+- **The file** — the exact full path.
+- **Steps** — what to do, in order.
+- **Check it** — how to confirm it worked.
+- **Common mistake** — the usual way this goes wrong.
 
-| Page | File | Open in VS Code |
-| --- | --- | --- |
-| Home | `src/pages/index.astro` | yes |
-| About | `src/pages/about.astro` | yes |
-| Team | `src/pages/team.astro` | yes |
-| Projects index | `src/pages/projects/index.astro` | yes |
-| One project | `src/pages/projects/[slug].astro` | yes |
-| Devlog index | `src/pages/devlog/index.astro` | yes |
-| One devlog entry | `src/content/devlog/*.md` | yes |
-| Commands | `src/pages/commands.astro` | yes |
-| Modules index | `src/pages/modules/index.astro` | yes |
-| One module | `src/pages/modules/[id].astro` | yes |
-| Policies index | `src/pages/policies/index.astro` | yes |
-| One policy | `src/content/policies/bot/*.md` or `src/content/policies/website/*.md` | yes |
-| Downloads | `src/pages/downloads/index.astro` | yes |
-| Links | `src/pages/links.astro` | yes |
-| Contact | `src/pages/contact.astro` | yes |
-| FAQ | `src/pages/faq.astro` | yes |
-| Glossary | `src/pages/glossary.astro` | yes |
-| Roadmap | `src/pages/roadmap.astro` | yes |
-| Changelog | `src/pages/changelog.astro` | yes |
-| Status | `src/pages/status.astro` | yes |
-| Stack | `src/pages/stack.astro` | yes |
-| Trust centre | `src/pages/trust.astro` | yes |
-| Press & brand | `src/pages/press.astro` | yes |
-| Now | `src/pages/now.astro` | yes |
-| Website privacy | `src/content/policies/website/privacy.md` | yes |
-| Search | `src/pages/search.astro` | yes |
-| 404 | `src/pages/404.astro` | yes |
-| Sitemap page | `src/pages/sitemap/index.astro` | yes |
+---
 
-### Change a headline or paragraph
+## 1. Change text on a page
 
-1. Open the page file.
-2. Find the visible text, for example:
+**What this changes:** a heading, a paragraph, a button label or a page title.
+
+**The file:** the page file for that address. Find it in
+[2.1 Every page at a glance](#21-every-page-at-a-glance).
+
+Example: the About page is
+`D:\NextStepStudios\next-step-studios-website\src\pages\about.astro`.
+
+### Steps
+
+1. Open the file with `Ctrl+P`.
+2. Find the text with `Ctrl+F`.
+3. Change only the words between the tags:
 
    ```astro
-   <h1 class="display display--page">Every official link, in one place.</h1>
+   <h1 class="display display--page">A small studio, described accurately.</h1>
    ```
 
-3. Change only the words between `>` and `</h1>`. Keep the tags exactly as they are.
+   Change the sentence. Keep `<h1 class="display display--page">` and `</h1>`.
 4. For a paragraph, change the words between `<p ...>` and `</p>`. If the paragraph
    contains a link, keep the `<a>` tags and change the words around them.
-5. Save and check the preview.
-6. **Restart needed?** No. **Rebuild?** Yes, before publishing.
-7. **Verify:** open the route, check the new wording, and check the page's browser tab
-   title (the `title` prop near the top of the file).
+5. Save with `Ctrl+S`.
+6. Look at the page in the preview.
 
-### Change the page title or description
+### Change the browser tab title and the search description
 
-Near the top of each page there is a `<Base ...>` block:
+Near the top of every page file there is a block like this:
 
 ```astro
 <Base
-  title="Official links"
-  description="Every official Next Step Studios link in one place — the website, social media, the Discord community, the GitHub organization and the policy documents."
-  path="/links"
+  title="About"
+  description="The studio, the operator and how it works."
+  path="/about"
 >
 ```
 
-- `title` is the browser-tab title; the layout appends “— Next Step Studios”.
-- `description` is the search/social description. Keep it one clear sentence.
-- `path` must match the route. Do not change it unless you are deliberately moving the
-  page and adding a redirect.
+- `title` — the browser tab. The layout adds “— Next Step Studios”.
+- `description` — the sentence search engines and link previews show. Keep it to one
+  clear sentence.
+- `path` — the address. **Do not change it** unless you are deliberately moving the
+  page.
 
-Change the text inside the quotes, save, and check the browser tab and page source.
+### Check it
 
-### Change a number that is calculated
+- The page shows the new words.
+- The browser tab shows the new title.
+- `npm run build` passes.
 
-Several counts are derived, not typed:
+### Common mistake
 
-- The team count comes from `src/lib/contributors.ts`.
-- The command count comes from `src/lib/commands.ts`.
-- The policy count on the home page is calculated from the policy collection.
-- The number of command groups on the home page comes from `COMMAND_GROUPS`.
-
-Do not replace those numbers with a fixed number. Add or remove the underlying item, and
-the page follows.
-
-### Home page specifics
-
-**File:** `src/pages/index.astro`
-**Open in VS Code:** yes.
-
-The home page has these editable areas:
-
-- `<Base title=... description=... path="/">` — metadata at the top.
-- The hero `<h1>` and lede paragraph — near the first `<section>`.
-- The hero image — `public/images/hero.webp`, with `width="1392" height="752"` in the
-  markup.
-- The “current project” panel — reads the featured project from
-  `src/content/projects/*.md`.
-- The “Latest from the devlog” section — reads the three newest devlog entries.
-- The “Policies” panel — the count and the list come from the policy collection.
-- The closing contact panel — email and Discord invite.
-
-Change the words in place; do not edit the generated counts.
+Changing text inside a `{...}` block, or inside a `class="..."`. Those are code, not
+words. If the build fails after a text change, undo and look for a quote or brace you
+moved.
 
 ---
 
-## 5. Add a new page
+## 2. Add a new page
 
-You need three things: a page file, a route, and (if it belongs in the menu) a navigation
-entry.
+**What this changes:** a new address on the site, for example `/support-hours`.
 
-### Step 1 — create the page
+**The file you create:**
+`D:\NextStepStudios\next-step-studios-website\src\pages\support-hours.astro`
+
+The file name becomes the address. `support-hours.astro` gives `/support-hours`.
+
+### Steps
 
 1. In VS Code, right-click `src/pages` in the Explorer.
 2. Choose **New File**.
-3. Name it with a lowercase word and `.astro`, for example `support-hours.astro`.
-   The filename becomes the URL: `/support-hours`.
-4. Paste this starter, replacing the title, description, heading and paragraph:
+3. Name it in lowercase, with hyphens, ending in `.astro`.
+4. Paste this starter and change the marked parts:
 
    ```astro
    ---
@@ -376,900 +404,312 @@ entry.
    ```
 
 5. Save.
-6. **Restart needed?** No. **Rebuild?** Yes.
-7. **Verify:** open <http://localhost:4321/support-hours>. If it is a 404, check that the
-   file is directly inside `src/pages/` and the filename ends in `.astro`.
+6. Open `http://localhost:4321/support-hours`.
 
-### Step 2 — add it to navigation
+### Add it to the menu
 
-See [Change navigation](#6-change-navigation). If the page is a one-off, you can link to
-it from an existing page instead; it will still be built and appear in the sitemap.
+A new page is not in the menu by itself. See
+[section 3](#3-change-the-menu-or-the-footer).
 
-### Step 3 — check the sitemap
+### Check it
 
-The sitemap is generated from the routes. Open `/sitemap` after a rebuild to confirm the
-new page is listed.
+- The address opens.
+- `npm run build` passes.
+- The page appears on `/sitemap` after a rebuild.
+
+### Common mistake
+
+Saving the file in the wrong folder. It must be directly inside `src/pages/`, not in
+a subfolder, unless you want the subfolder in the address.
 
 ---
 
-## 6. Change navigation
+## 3. Change the menu or the footer
 
-**File:** `src/components/Header.astro`
-**Open in VS Code:** yes.
+**What this changes:** the links in the top bar, the dropdown menus, the mobile menu
+and the footer.
 
-The header has three lists near the top:
+### The header
 
-- `navLinks` — the always-visible items on desktop: Home, Projects, Devlog, Commands.
-- `navMenus` — the two dropdowns, **Studio** and **Community**.
-- `navTail` — the final items: Policies and Contact.
+**The file:**
+`D:\NextStepStudios\next-step-studios-website\src\components\Header.astro`
+
+Near the top there are three lists:
+
+| List | What it controls |
+| --- | --- |
+| `navLinks` | The always-visible items: Home, Projects, Devlog, Commands |
+| `navMenus` | The two dropdowns: **Studio** and **Community** |
+| `navTail` | The last items: Policies, Contact |
 
 Each entry looks like this:
 
 ```ts
-{ href: '/about', label: 'About' }
+{ href: '/about', label: 'About' },
 ```
 
-### Add an item to an existing dropdown
+### Add an item to a dropdown
 
-1. Open `src/components/Header.astro`.
-2. Find the `navMenus` block. Under `id: 'studio'` or `id: 'community'`, find `links: [`.
-3. Add one line before the closing `]`:
+1. Open `Header.astro`.
+2. Find `navMenus`.
+3. Find the group: `id: 'studio'` or `id: 'community'`.
+4. Add one line before the closing `]`:
 
    ```ts
    { href: '/support-hours', label: 'Support hours' },
    ```
 
-4. Keep the comma at the end of the line.
-5. Save.
-6. **Restart needed?** No. **Rebuild?** Yes.
-7. **Verify:** the desktop dropdown and the mobile drawer (the ☰ button) both show the
-   new item; click it.
+5. Keep the comma at the end.
+6. Save.
+
+The mobile menu is built from the same lists, so it updates too.
 
 ### Add an always-visible item
 
-Add the same line to `navLinks` or `navTail`. Keep the list short: the desktop header has
-limited space, and the mobile drawer is the fallback. A new top-level item is best added
-to a dropdown unless it is a primary destination.
+Add the same line to `navLinks` or `navTail`. Keep the list short. The desktop bar has
+limited space. A new top-level item is best placed in a dropdown unless it is a main
+destination.
 
 ### Remove an item
 
-Delete the whole `{ href: ..., label: ... },` line. Do not delete the page file unless you
-also want the route gone.
+Delete the whole `{ href: ..., label: ... },` line. Do not delete the page file unless
+you also want the address gone.
 
-### Footer navigation
+### The footer
 
-**File:** `src/components/Footer.astro`
+**The file:**
+`D:\NextStepStudios\next-step-studios-website\src\components\Footer.astro`
 
-The footer has `studioLinks`, `referenceLinks` and `policyLinks`. Add or remove entries
-the same way. The footer is not generated from the header, so a page can appear in one
-and not the other; keep them intentional.
+The footer has its own lists: `studioLinks`, `referenceLinks` and `policyLinks`. Add or
+remove entries the same way. The footer is not generated from the header, so a page can
+appear in one and not the other. Keep that intentional.
 
-### Theme toggle
+### Check it
 
-The sun/moon button sits in the header and is defined in `src/components/Header.astro`.
-It carries both a screen-reader label and a hover tooltip; the small script updates both
-when the theme changes. Keep the wording in step if you rename it.
+- The desktop dropdown shows the item.
+- The ☰ menu on a narrow window shows the item.
+- The link opens the right page.
 
-**Full path:** `D:\NextStepStudios\next-step-studios-website\src\components\Header.astro`
+### Common mistake
 
-### Breadcrumbs on detail pages
-
-A breadcrumb is the small path above a page title: **Home / Projects / Project name**.
-The last item is the current page. The shared component is:
-
-**Full path:** `D:\NextStepStudios\next-step-studios-website\src\components\Breadcrumbs.astro`
-
-Each detail page passes its own list, for example:
-
-```astro
-<Breadcrumbs
-  items={[
-    { label: 'Home', href: '/' },
-    { label: 'Projects', href: '/projects' },
-    { label: title },
-  ]}
-/>
-```
-
-The last item has no `href` and is marked as the current page. To change a label, edit the
-list in that page; to change the separator, spacing or type size, edit the component once.
+Forgetting the comma, or adding the item to the wrong group. Both are easy to see: the
+build fails, or the item appears under the wrong heading.
 
 ---
 
-## 7. Replace images
+## 4. Add or edit a project
 
-Keep the same filenames and directories unless there is a strong reason to move them.
-The markup already expects these paths and dimensions.
+**What this changes:** a card on `/projects`, the project's own page, and the featured
+project on the home page.
 
-### The home hero
+**The folder:**
+`D:\NextStepStudios\next-step-studios-website\src\content\projects\`
 
-**File:** `public/images/hero.webp`
-**Markup:** `src/pages/index.astro`
-**Open in VS Code:** yes, for the markup.
+One Markdown file per project. The file name is the address:
+`everworks.md` gives `/projects/everworks`.
 
-1. Export the replacement as **WebP**, **1392 × 752** pixels, sRGB.
-2. In VS Code's Explorer, right-click `public/images/hero.webp` and choose
-   **Delete** (or rename the old one if you want a backup outside the project).
-3. Copy the new file into `public/images/` and name it exactly `hero.webp`.
-4. If the new image has different dimensions, find this line in `src/pages/index.astro`:
-
-   ```astro
-   <img src="/images/hero.webp" alt="" width="1392" height="752" fetchpriority="high" decoding="async" />
-   ```
-
-   Change `width` and `height` to the real pixel dimensions. Do **not** leave the old
-   numbers: the browser reserves the wrong space and the page jumps while loading.
-5. Save and run `npm run build`.
-6. **Verify:** open `/` and check the hero is sharp, not stretched, not cropped, and that
-   the page does not jump while loading.
-
-The hero is decorative, so `alt=""` is correct. Do not put the studio name in the alt
-text; the heading already says it.
-
-### Project covers
-
-**Files:** `public/images/project-*.webp`
-**Content:** `src/content/projects/*.md`
-**Markup:** `src/components/ProjectCard.astro` and `src/pages/projects/[slug].astro`
-
-Current covers are **1100 × 594**. Each project's frontmatter has:
-
-```yaml
-cover: /images/project-bot.webp
-```
-
-1. Replace the file in `public/images/` with the same filename, or change the `cover:`
-   path in the project Markdown.
-2. If every cover keeps 1100 × 594, no markup change is needed.
-3. If a cover has different dimensions, update **both** files:
-   - `src/components/ProjectCard.astro` — two `<img>` tags, currently `width={1100}`
-     and `height={594}`.
-   - `src/pages/projects/[slug].astro` — the cover `<Image>` or `<img>` block.
-4. **Verify:** `/projects`, the home page's featured project, and the individual project
-   page. The card and the detail page should use the same crop.
-
-### The links and contact banners
-
-**Files:** `src/assets/banners/links.jpg`, `src/assets/banners/support.jpg`
-**Markup:** `src/pages/links.astro`, `src/pages/contact.astro`
-**Generator:** `scripts/make-banners.mjs`
-
-These are generated from the real logo by `npm run banners`. The current sizes are:
-
-- `links.jpg` — **1600 × 618**
-- `support.jpg` — **1600 × 894**
-
-1. To change the composition, edit the coordinates in `scripts/make-banners.mjs`.
-2. Run:
-
-   ```powershell
-   npm run banners
-   ```
-
-3. To replace the art with a supplied image, overwrite the JPEG with an image of the
-   same dimensions. Keep the filename. Do not put important text in the image: the page
-   heading already carries it, and text in an image cannot reflow or be read reliably by
-   a screen reader.
-4. If the composition changes, update the `alt` text in `src/pages/links.astro` and
-   `src/pages/contact.astro` so it still describes what is visible.
-5. **Verify:** open `/links` and `/contact`; the banner should be sharp, not stretched,
-   and the page should not jump.
-
-### General image rules
-
-- Prefer WebP for photographs and JPEG for flat graphics. Use PNG only when transparency
-  matters.
-- Do not upscale a small image. A 600px image stretched to 1392px will look soft.
-- Keep the existing aspect ratio unless the layout is being changed deliberately.
-- Compress before committing. A hero over roughly 300 KB is usually too heavy; a project
-  cover over roughly 150 KB is worth checking.
-- Run `npm run build` after replacing an image. Astro optimises images imported from
-  `src/assets/`; files in `public/` are served exactly as supplied.
-- If a page shows a broken image, check the path is relative to `public/` (starts with
-  `/`) and that the filename's capitalisation matches exactly. Windows ignores case;
-  GitHub Pages does not.
-
----
-
-## 8. Change the logo and favicon
-
-The current pixel-art ninja mark is the official logo. It is not replaced by this guide;
-this section explains how to use it correctly and what to do if it is ever changed.
-
-### Where the logo is used
-
-| Place | File | What is shown |
-| --- | --- | --- |
-| Header | `src/components/Header.astro` | `src/assets/brand/logo-mark.png` at 32 × 32 |
-| Footer | `src/components/Footer.astro` | the same head mark at 34 × 34 |
-| Browser tab | `src/layouts/Base.astro` | `public/brand/favicon-16.png`, `-32`, `-64`, `public/favicon.svg` |
-| Apple device icon | `src/layouts/Base.astro` | `public/brand/apple-touch-icon.png` |
-| Press & brand assets | `public/brand/press/` | full lockups at 128–1024px |
-| Banners | `src/assets/banners/` | generated from the full lockup |
-| Share cards | `public/og/` | generated by `npm run og` |
-
-The header and footer use the **head** rather than the full lockup because the wordmark
-is not legible at 32px. That is a presentation decision, not a second logo.
-
-### Regenerate the brand files
-
-1. Open the terminal in VS Code.
-2. Run:
-
-   ```powershell
-   npm run brand
-   npm run banners
-   npm run og
-   ```
-
-   `npm run brand` regenerates the full matrix, the header head mark, the favicons and
-   the manifest. The tab icons use a tighter face crop on a dark tile, generated
-   separately from the header mark, so the bandana and eyes stay readable at 16px.
-   `npm run banners` rebuilds the two page banners. `npm run og` rebuilds the share
-   cards that use the logo.
-3. **Restart needed?** No. **Rebuild?** Yes, before publishing.
-4. **Verify:** open `/press`, `/links` and `/contact`. Check the favicon in a new
-   incognito tab; browsers cache favicons aggressively. The combined page is the only
-   brand route; `/brand` and `/archive` redirect into its sections.
-
-The source artwork is read from:
-
-```text
-D:\NextStepStudios\DiscordBots\PrivateBots\NextStepStudioBot\images\server_logo\Next_StepStudios_Logo.png
-```
-
-If it is somewhere else, set `BRAND_SOURCE` before running the command:
-
-```powershell
-$env:BRAND_SOURCE = 'D:\path\to\Next_StepStudios_Logo.png'
-npm run brand
-```
-
-### If the official logo is ever replaced
-
-Do this only after the studio has approved a new official mark.
-
-1. Put the new master artwork in the bot's `images/server_logo` folder, or set
-   `BRAND_SOURCE`.
-2. Open `scripts/make-brand-assets.mjs` and find the retired-mark block
-   (`RETIRED_SOURCE` and the `writeMatrix` call below it). Copy the old master into
-   `public/brand/archive/` under a dated filename, then update that block's
-   `RETIRED_SOURCE`, `id` and `name` instead of deleting the old files. The current
-   script archives one retired mark; keeping the old file in `archive/` preserves it.
-3. Run `npm run brand`, `npm run banners`, `npm run og`.
-4. Open `src/pages/press.astro` and update any sentence that describes the old mark's
-   style or size. The retired mark and white-tile sections live on that page now.
-5. Check `src/components/Header.astro`, `src/components/Footer.astro` and
-   `src/layouts/Base.astro`: they import `logo-mark.png` and the generated favicons, so
-   they normally need no code change.
-6. Run `npm run build`.
-7. **Verify:** every page that shows the logo, the browser tab, the Press & brand ZIP and
-   the share card. Do not leave a page with the old mark.
-
-### A note on the head crop
-
-The header head crop is generated from the top of the full lockup. It stops where the
-wordmark begins and fades the lower edge into transparency. That is why the header icon
-shows the bandana and eyes rather than the whole wordmark. The browser-tab icons use a
-separate, tighter face crop flattened on the dark base, so they stay readable at 16px.
-Do not replace either with a hand-cropped file unless you also update
-`scripts/make-brand-assets.mjs`, or the next `npm run brand` will overwrite it.
-
----
-
-## 9. Add or remove official and social links
-
-**File:** `src/lib/links.ts`
-**Open in VS Code:** yes.
-
-This file drives `/links`, the footer, the JSON-LD `sameAs` list and the “official
-links” references across the site. The section order and ids match the Discord bot's
-`links_config.py`.
-
-### Add a social account
-
-1. Open `src/lib/links.ts`.
-2. Find the `LINKS` array.
-3. Copy this block and place it in the `social` section, next to the other social
-   entries:
-
-   ```ts
-   {
-     id: 'threads',
-     name: 'Threads',
-     section: 'social',
-     type: 'link',
-     description: 'Follow Next Step Studios on Threads.',
-     url: 'https://www.threads.net/@nextstepstudiosofficial',
-     accent: '#000000',
-     enabled: true,
-   },
-   ```
-
-4. Change `id`, `name`, `description`, `url` and `accent`. The `id` must be unique and
-   should match the bot's id if the bot has the same account.
-5. Keep `type: 'link'` for a normal https URL.
-6. Save.
-7. **Restart needed?** No. **Rebuild?** Yes.
-8. **Verify:** `/links` shows the new entry in the Social Media section, the link opens
-   the right profile, and the footer's social block includes it if the footer renders
-   that section.
-
-### Add an account that does not exist yet
-
-Use the same block but leave the URL out and set `enabled: false`:
-
-```ts
-{
-  id: 'bluesky',
-  name: 'Bluesky',
-  section: 'social',
-  type: 'link',
-  description: 'Follow Next Step Studios on Bluesky.',
-  enabled: false,
-},
-```
-
-The page filters it out. When the account exists, add the `url`, set `enabled: true`,
-and rebuild. This is the honest way to support a platform without a dead button.
-
-### Disable or remove an entry
-
-- To hide it without losing the details, set `enabled: false`.
-- To remove it completely, delete the whole `{ ... },` block. Do not leave a dangling
-  comma.
-- Never invent a URL. If the studio has no account, leave it disabled.
-
-### Change the official policies link
-
-The entry is:
-
-```ts
-{
-  id: 'official_policies',
-  name: 'Official Policies',
-  section: 'policies',
-  type: 'link',
-  description: 'Read the official Next Step Studios policies on this site.',
-  url: '/policies',
-  accent: '#5865F2',
-  enabled: true,
-},
-```
-
-`/policies` is a page on this site. Do not change it to the GitHub repository. The GitHub
-mirror is `DOCS_MIRROR_URL` in the same file and is offered as a secondary reference on
-the policy pages.
-
-### Change the Discord invite or channels
-
-**File:** `src/lib/discord.ts`
-
-- `DISCORD.inviteUrl` — the permanent invite. While empty, components omit the invite.
-- `DISCORD.channels` — channel ids for announcements, development, updates and support.
-  An empty id becomes `null`; the UI omits that link rather than showing a dead one.
-
-Channel ids are numeric snowflakes. To copy one in Discord, enable **Settings → Advanced
-→ Developer Mode**, right-click the channel and choose **Copy Channel ID**. Do not guess
-an id.
-
----
-
-## 10. Files on this computer and the Discord bot
-
-The bot is a separate project. The website does **not** read the bot's files at build
-time; the two lists are kept in sync by hand.
-
-### Files outside this repository
-
-| What | Full path on this computer | Does GitHub receive it? |
-| --- | --- | --- |
-| Website project | `D:\NextStepStudios\next-step-studios-website` | Yes — only files you commit and push |
-| Discord bot | `D:\NextStepStudios\DiscordBots\PrivateBots\NextStepStudioBot` | No — it is a separate project |
-| Master logo | `D:\NextStepStudios\DiscordBots\PrivateBots\NextStepStudioBot\images\server_logo\Next_StepStudios_Logo.png` | No — the generated copies in `src/assets/brand/` and `public/brand/` are committed instead |
-| Local `.env` | `D:\NextStepStudios\next-step-studios-website\.env` | No — Git ignores it; it is local only |
-
-**You do not need to copy the bot folder or the master logo into the website.** The site
-is built from `src/lib/links.ts` and the generated brand files that are already in the
-repository. GitHub will not see a change made only to a bot file or to the logo on your
-D: drive; those are separate local changes. A fresh clone of the website can be built
-and published without the bot folder or the master logo. Those files are only needed
-when you are editing the bot or regenerating the brand.
-
-### Bot config file
-
-**Full path:**
-
-```text
-D:\NextStepStudios\DiscordBots\PrivateBots\NextStepStudioBot\bot\cogs\utilities\links\links_config.py
-```
-
-Open it in VS Code only if you intend to change the bot. Changing the bot is a separate
-deployment from publishing the website.
-
-### What the bot already has
-
-The config already contains the same six sections and the same five social accounts as
-the website: TikTok, Instagram, Facebook, X and YouTube, plus the website, Roblox,
-Discord, GitHub, policies and business email. The website was brought into line with it.
-
-### The bot's policy link — currently correct
-
-The bot's Official Policies link is already the website page. In the current 530-line
-file, **lines 185–187** are:
-
-```python
-POLICIES_DIRECTORY_URL = (
-    "https://next-step-studios-official.github.io/policies"
-)
-```
-
-Do **not** change this to the GitHub repository. The bot is not running on the website,
-so it needs the full absolute address; the website itself uses the relative `/policies`.
-No edit is required when your copy looks like the block above.
-
-If your copy still has the old block instead, at **lines 185–188**:
-
-```python
-POLICIES_DIRECTORY_URL = (
-    "https://github.com/Next-Step-Studios-Official/"
-    "bot-documentation/tree/main/policies"
-)
-```
-
-replace those four lines with the three-line block above. Remove both old GitHub strings;
-do not leave one as a fallback or a comment. If the line numbers have moved, search for
-`POLICIES_DIRECTORY_URL` instead.
-
-Then, only if you changed the file:
-
-1. Save the file.
-2. Restart the bot process (or reload the cog, if that is how the bot is run). Python
-   reads the file at import/startup, so a running bot will not see the change until it
-   restarts.
-3. Run the bot's `/links` command and confirm the **Official Policies** option opens the
-   website page, not GitHub.
-4. Search the whole bot folder for `bot-documentation/tree/main/policies` (VS Code:
-   `Ctrl+Shift+F`) and update any other copy you own. The current `links_config.py` has no
-   such match.
-
-### What to remove after a change
-
-- When replacing the old policy block, remove **both** old GitHub strings in that block.
-- When adding a social account, remove any disabled placeholder with the same `id`;
-  duplicate ids are ignored by the bot.
-- When you stop testing locally, remove a test `RESEND_API_KEY` from `.env`; never commit
-  `.env` at all.
-- Do **not** remove `DOCS_POLICIES_URL` from `src/lib/links.ts`. That is the intentional
-  secondary GitHub mirror, not the bot's primary policy link.
-- Do **not** delete the bot folder or the master logo after generating the website files;
-  they are the source material outside this repository.
-
-### Current checklist (22 November 2026)
-
-| Item | What to do |
-| --- | --- |
-| Bot policy URL | Verify lines 185–187. If they already show the website URL, change nothing. |
-| Bot social links | The five accounts and the other entries already match the website. No edit. |
-| Bot restart | Only after editing the bot. Restart, then test `/links`. |
-| Website files | Already built and pushed. No manual website edit is needed to publish this version. |
-| Master logo | Only needed when replacing the logo or running `npm run brand`. |
-| Contact Worker | Already deployed separately. A GitHub Pages push does not redeploy it. |
-| Resend key | No D: file. Add it in Sites → Secrets; see section 17. |
-
-### Adding a new social account to both places
-
-1. Add the entry to `src/lib/links.ts` first (see section 9).
-2. Copy the same block into `LINKS` in `links_config.py` under the social section. The
-   bot uses Python dicts, not TypeScript:
-
-   ```python
-   {
-       "id": "threads",
-       "name": "Threads",
-       "section": "social",
-       "type": "link",
-       "description": "Follow Next Step Studios on Threads.",
-       "url": "https://www.threads.net/@nextstepstudiosofficial",
-       "enabled": True,
-       "show_in_embed": True,
-       "show_in_dropdown": True,
-       "selection_embed_color": 0x000000,
-   },
-   ```
-
-3. The bot's colour is a hexadecimal number (`0x000000`); the website uses a CSS hex
-   string (`'#000000'`). They describe the same colour.
-4. Keep `MAX_LINKS = 25` in mind; the current list is well below it, but do not add
-   dozens of entries.
-5. Restart the bot and rebuild the website. Compare the two `/links` panels: same names,
-   same order, same destinations.
-
-### The email notice is deliberately different
-
-The bot's business-email entry includes a link to a private support channel. The website
-does not publish that channel URL. The website's entry keeps the same instruction to use
-a support ticket and select the correct type, without exposing the private link. That is
-intentional; do not “fix” it by copying the private URL into the website.
-
----
-
-## 11. Edit or add policies
-
-**Folders:** `src/content/policies/bot/` and `src/content/policies/website/`
-**Open in VS Code:** yes.
-
-Policies are split into two separate sets, because they cover different things:
-
-| Folder | Covers | Pages are at | Documents |
-| --- | --- | --- | --- |
-| `src/content/policies/bot/` | The Discord bot and the one private server it runs in | `/policies/bot/<slug>` | 7 |
-| `src/content/policies/website/` | This public website: privacy, terms, copyright and security | `/policies/website/<slug>` | 4 |
-
-`/policies` is one hub page for both sets, with search, scope chips and a current/draft
-status filter. The chosen values are kept in the address
-(`/policies?scope=website&status=current&q=privacy`), so a filtered list can be linked or
-reloaded. The **Clear filters** button resets all three. The status filter is derived from
-each document's `docStatus` frontmatter: a value containing “draft” is a draft, and
-everything else is current.
-
-The chip counts are faceted: each group respects the search and the other active group,
-but not its own selection. With **Draft** selected, **All scopes** shows the nine drafts,
-not all eleven documents. The same rule is used on Downloads, Projects and Search. If you
-change the counting logic on one page, review the others.
-
-**Full path:** `D:\NextStepStudios\next-step-studios-website\src\pages\policies\index.astro`
-
-There is no combined policy: a bot document never applies to the website and vice versa.
-`src/lib/documents.ts` decides a document's scope from its folder, builds its public URL
-and gives it a flat download key. Do not add a third folder without also teaching that
-file about it.
-
-Each policy is a Markdown file with frontmatter. The policy page, Markdown download,
-plain-text download, print layout and PDF all come from the same file.
-
-When the studio ships a game, app or other product, it gets its own folder and document
-set the same way. The hub already says so under **Future products**; do not publish a
-placeholder policy for a product that does not exist.
-
-### Edit an existing policy
-
-1. Open the file, for example `src/content/policies/bot/privacy.md` or
-   `src/content/policies/website/privacy.md`.
-2. The top block is frontmatter:
-
-   ```yaml
-   ---
-   title: Privacy Policy
-   shortTitle: Privacy
-   version: 0.2.0
-   docStatus: Draft for review
-   appliesTo: Next Step Bot
-   order: 2
-   summary: What the bot stores, why, and how long it keeps it.
-   plainSummary: A plain-language version shown above the full document.
-   updated: 2026-11-21
-   ---
-   ```
-
-   - `title` — full title on the page.
-   - `shortTitle` — used in navigation and compact lists.
-   - `version` — the document version. Change it when the wording changes materially.
-   - `docStatus` — `Current` for a document that describes the site as it is now,
-     `Draft for review` for one that is published for reading but **not yet effective**.
-     Any value containing “draft” is treated as a draft by the site. Do not write “in
-     force” unless it is.
-   - `appliesTo` — what the document covers.
-   - `order` — position in the policy index. Lower numbers come first.
-   - `summary` — one or two sentences for cards and metadata.
-   - `plainSummary` — a short, plain-language summary shown above the full document and
-     linked from the policy index. It is a summary, not a replacement for the wording.
-   - `updated` — the date this version was recorded (`YYYY-MM-DD`).
-
-3. Edit the body below the second `---`. Use normal Markdown headings (`##`) and lists.
-4. Update `version`, `updated` and, if needed, `summary`.
-5. Save.
-6. **Restart needed?** No. **Rebuild?** Yes. The build regenerates the PDFs, the policy
-   ZIP and the downloads catalogue.
-7. **Verify:** open `/policies`, the policy page (for example
-   `/policies/website/privacy`), `/downloads` and the PDF link. Check the filter chips on
-   `/policies`: each document must disappear when the other scope is selected. The PDF
-   may be cached by the browser; open it in a new tab.
-
-### Add a new policy
-
-1. Decide which set it belongs to. If it describes the bot, use
-   `src/content/policies/bot/`; if it describes this website, use
-   `src/content/policies/website/`. Do not put a website document in the bot folder just
-   to avoid a new folder.
-2. Create a `.md` file with a lowercase name and hyphens, for example
-   `src/content/policies/website/accessibility.md`.
-3. Copy the frontmatter from an existing policy and change every field. Give it a unique
-   `order` within its set.
-4. Add the body.
-5. Save and run `npm run build`.
-6. **Verify:** the policy appears on `/policies`, in `/downloads`, and at
-   `/policies/website/accessibility`. The filter chips must show the correct set and
-   count. The PDF and text download links should work.
-7. Add a link from any page that should mention it (for example `/trust` or the project
-   page) if it is important.
-8. Run `npm run snapshot` only if this version should be archived in the version history.
-
-### Download names and version snapshots
-
-Bot documents keep their plain filenames: `privacy.md`, `privacy.pdf`,
-`/policies/versions/privacy`. Website documents are prefixed so the two sets cannot
-collide: `website-privacy.md`, `website-privacy.pdf`,
-`/policies/versions/website-privacy`. The prefix is applied automatically by
-`downloadKey()`; do not rename the files in `public/downloads/` by hand.
-
-If you rename a policy's Markdown file, its URL, PDF, text file and version history all
-change with it. Add a redirect in `astro.config.mjs` for the old address, as the
-`/website-privacy` redirect already does.
-
-### Policy version history
-
-`src/pages/policies/versions/[slug].astro` reads recorded snapshots for either set. The
-snapshots are created by:
-
-```powershell
-npm run snapshot
-```
-
-Run this deliberately when a version is being archived, not on every edit. It records
-the current bodies; it does not approve a draft.
-
-### The policy guard
-
-`scripts/verify-content.mjs` refuses to build if internal material has leaked into
-`src/content/`. If it fails, remove the internal material. Do not bypass the guard.
-
-### The Official Policies link
-
-The website's `/policies` page is the primary destination. The GitHub repository is a
-mirror. If you change the policy structure, update `src/lib/links.ts` only if the public
-route changes; do not point the link at GitHub.
-
----
-
-## 12. Edit projects, modules and commands
-
-### Projects
-
-**Folder:** `src/content/projects/`
-**Open in VS Code:** yes.
-
-Add a project by creating a `.md` file, for example `new-game.md`:
+### The frontmatter
 
 ```yaml
 ---
-title: New Game
-tagline: One line shown under the title.
-status: Planned
+title: Everworks
+tagline: A 2D incremental management game where the interface is the game.
+status: In development
 category: Games
 summary: Two or three sentences for cards and page metadata.
 featured: false
-order: 4
-cover: /images/project-new-game.webp
-updated: 2026-11-21
+order: 6
+cover: /images/project-everworks.webp
+updated: 2026-12-08
 ---
 ```
 
-`status` must be one of: `In development`, `Prototype`, `Testing`, `Planned`, `On hold`.
-There is no “Released” status. If a project ships, that is a deliberate change to the
-schema and the status styles, not a casual edit. The public badge renders the stored
-`In development` value as **In Development**; keep the stored value as written so filters
-and the schema continue to agree.
+| Field | What it does | Allowed values |
+| --- | --- | --- |
+| `title` | The name on the card and page | Any text |
+| `tagline` | One line under the title | Any text |
+| `status` | The badge and the filter | `In development`, `Prototype`, `Testing`, `Planned`, `On hold` |
+| `category` | The filter group | `Discord bot`, `Games`, `Apps & tools`, `Website` |
+| `summary` | Card text and page description | Two or three sentences |
+| `featured` | Shows it on the home page | `true` or `false`. Only one project should be `true`. |
+| `order` | Position in the list | A number. Lower comes first. |
+| `cover` | The card image | A path starting with `/images/` |
+| `updated` | The date the status was last checked | `YYYY-MM-DD` |
 
-`category` must be one of exactly four values: `Discord bot`, `Games`, `Apps & tools`,
-`Website`. The projects index groups and counts by these; an unknown category fails the
-build. A new project that does not fit should use the closest existing category rather
-than a new one.
+There is **no “Released” status**. If a project ships, that is a deliberate change to
+the schema and the badge styles, not a casual edit.
 
-Only one project should have `featured: true`; the home page uses it. The project index
-sorts by `order` (lower first). If you add a cover, see section 7 for the dimensions.
+### Add a project
 
-Every project detail page ends with a **Where this goes** panel linking the roadmap,
-devlog and contact page. The wording is shared by every project, so edit it once in:
+1. Copy an existing file in `src/content/projects/`.
+2. Rename it in lowercase with hyphens.
+3. Change every frontmatter field.
+4. Write the body below the second `---` using `##` headings and normal paragraphs.
+5. Add a cover image if you have one. See [section 9](#9-replace-an-image).
+6. Save and run `npm run build`.
 
-**Full path:** `D:\NextStepStudios\next-step-studios-website\src\pages\projects\[slug].astro`
+### Check it
 
-### Project picture galleries
+- The card appears on `/projects` with the right badge.
+- The filters count it.
+- `/projects/<file-name>` opens.
+- If `featured: true`, the home page shows it.
 
-A project can list pictures in its frontmatter under `gallery:`. The shared gallery component
-shows a 16:9 preview, compact square thumbnails, previous/next controls, a count and a larger
-viewer. Every project gallery uses this component, so a gallery change applies everywhere it is
-used. The Places Left Behind page is the first project using it.
+### Common mistake
 
-**Places Left Behind documentation:** the game has a separate documentation section at
-`/docs/places-left-behind`. It is generated from the game repository by
-`npm run docs:sync -- "C:\Users\Panda\Documents\CustomGames\Places Left Behind"`; do not move
-those documents into `src/content/policies/game/` or edit the generated pages by hand. The full
-workflow is in `PLACES_LEFT_BEHIND_EDITING.md`.
-
-**Gallery component:** `D:\NextStepStudios\next-step-studios-website\src\components\ProjectGallery.astro`
-
-**Places Left Behind content:** `D:\NextStepStudios\next-step-studios-website\src\content\projects\places-left-behind.md`
-
-**Step-by-step guide:** `D:\NextStepStudios\next-step-studios-website\PLACES_LEFT_BEHIND_EDITING.md`
-
-### Modules
-
-**File:** `src/lib/modules.ts`
-**Open in VS Code:** yes.
-
-Modules are typed entries:
-
-```ts
-{
-  id: 'tickets',
-  name: 'Support tickets',
-  group: 'Community operations',
-  summary: 'One or two sentences.',
-  status: 'testing',
-  commands: ['/ticket-panel', '/create'],
-  note: 'Transcripts unverified',
-}
-```
-
-Statuses: `tested`, `testing`, `wip`, `planned`, `not-implemented`. Do not mark a module
-`tested` unless the studio has confirmed it in the server. The status labels are defined
-in the same file; changing a label changes every page that uses it.
-
-To add a module, copy an entry, give it a unique `id`, put it in one of the existing
-`MODULE_GROUPS`, and add its commands. To remove one, delete the whole `{ ... },` block.
-The module count and group counts are derived.
-
-### Commands
-
-**File:** `src/lib/commands.ts`
-**Open in VS Code:** yes.
-
-A source command:
-
-```ts
-{ name: 'ping', group: 'utilities', description: 'Check the bot’s response time.' },
-```
-
-A planned command belongs in `PLANNED_COMMANDS`, not `COMMANDS`. The site's command count
-uses `COMMANDS`; planned commands are shown separately and are not counted as existing.
-Keep the `group` equal to one of `COMMAND_GROUPS` ids. If you add a command, add it to the
-module entry too when it belongs to a module, and mirror the change in the bot source if
-the bot actually has it.
-
-**Do not** change the count by editing a sentence. Add or remove the command; the count
-follows.
-
-### Team
-
-See section 13.
+Using a category or status that is not in the list. The build fails with a schema
+error. Copy the exact spelling from the table above.
 
 ---
 
-## 13. Edit the team list
+## 5. Add or edit a devlog entry
 
-**File:** `src/lib/contributors.ts`
-**Open in VS Code:** yes.
+**What this changes:** an entry on `/devlog`, its own page, its tag pages and the RSS
+feed.
 
-The list currently has four placeholders plus Candler Shaw, who is the operator and is not
-in the list. Replace each entry:
+**The folder:**
+`D:\NextStepStudios\next-step-studios-website\src\content\devlog\`
 
-```ts
-{
-  handle: '@contributor-1',
-  name: 'Optional full name',
-  role: 'Art and UI',
-  focus: 'What this person actually works on.',
-},
-```
+One Markdown file per entry. The file name is the address:
+`my-entry.md` gives `/devlog/my-entry`.
 
-- `handle` — the public Discord username. Keep the `@`.
-- `name` — optional; use it only if the person wants their full name shown. If present,
-  it replaces the handle in the public credit.
-- `role` — two or three words.
-- `focus` — one sentence.
-
-After every entry is a real, confirmed person, change:
-
-```ts
-export const CONTRIBUTORS_CONFIRMED = false;
-```
-
-to:
-
-```ts
-export const CONTRIBUTORS_CONFIRMED = true;
-```
-
-Until then, About and Team show a “being confirmed” notice. The team count and the words
-“five people” are derived from the list and the operator; adding or removing a contributor
-updates them. If the count changes, check for any hard-coded sentence elsewhere with a
-search for `five people` or `five-person`; the main pages use `TEAM_WORD`.
-
-**Verify:** `/about`, `/team`, the footer and `/press` show the same people and the same
-count. **Rebuild** before publishing.
-
----
-
-## 14. Edit the devlog, roadmap, changelog, FAQ and glossary
-
-### Devlog
-
-**Folder:** `src/content/devlog/`
-**Open in VS Code:** yes.
-
-Create a `.md` file per entry:
+### The frontmatter
 
 ```yaml
 ---
 title: Entry title
-date: 2026-11-21
+date: 2026-12-09
 summary: One or two sentences shown in the list.
 tags: [website, release]
 series: Building the website
 ---
-
-## Heading
-
-Body text.
 ```
 
-- The filename becomes the URL: `my-entry.md` → `/devlog/my-entry`.
-- `tags` creates `/devlog/tag/{tag}` pages.
-- `series` is optional; entries in a series link to each other.
-- Entries sort newest first.
-- Do not change an old entry's date to move it to the top; that would rewrite history.
-  Add a new entry instead.
+| Field | What it does |
+| --- | --- |
+| `title` | The entry title |
+| `date` | The date. Entries sort newest first. |
+| `summary` | The line shown in the list and in search |
+| `tags` | Creates `/devlog/tag/<tag>` pages |
+| `series` | Optional. Entries in the same series link to each other. |
 
-### Roadmap
+### Steps
 
-**File:** `src/lib/roadmap.ts`
-**Open in VS Code:** yes.
+1. Copy an existing entry.
+2. Rename the file.
+3. Change the frontmatter.
+4. Write the body with `##` headings.
+5. Save.
 
-Each item has a title, a status and a short description. Use the existing status values;
-do not describe planned work as shipped. The page is a reading of the list.
+### Check it
 
-### Changelog
+- The entry is first in the list (newest date).
+- Its page opens.
+- Each tag page lists it.
+- `/rss.xml` includes it.
 
-**File:** `src/lib/changelog.ts`
-**Open in VS Code:** yes.
+### Common mistake
 
-Entries are historical. Add a new entry at the top for a new change; do not rewrite old
-entries to match the current site. The current entry format is a date, a title and a list
-of changes.
-
-The changelog page ends with links to the devlog, Now page and status page. Change that
-panel in:
-
-**Full path:** `D:\NextStepStudios\next-step-studios-website\src\pages\changelog.astro`
-
-### FAQ
-
-**File:** `src/lib/faq.ts`
-**Open in VS Code:** yes.
-
-Each item is a question and an answer. Keep answers short and factual. If an answer
-mentions a feature, make sure the feature exists; otherwise say “planned” or remove the
-claim.
-
-### Glossary
-
-**File:** `src/lib/glossary.ts`
-**Open in VS Code:** yes.
-
-Each term has a name, a definition and optional related links. The command count in the
-“slash command” definition is derived from `COMMANDS`; do not type a fixed number.
+Changing an old entry's date to move it to the top. That rewrites history. Add a new
+entry instead.
 
 ---
 
-## 15. Edit downloads and releases
+## 6. Add or edit a policy document
 
-### Manual downloads
+**What this changes:** a document on `/policies`, its own page, its Markdown, plain
+text, print and PDF editions, and the downloads list.
 
-**File:** `src/data/downloads.json`
-**Open in VS Code:** yes.
+**The folders:**
 
-Each item looks like:
+| Folder | Covers | Pages at | Count |
+| --- | --- | --- | --- |
+| `src/content/policies/bot/` | The Discord bot and its one server | `/policies/bot/<slug>` | 7 |
+| `src/content/policies/website/` | This website | `/policies/website/<slug>` | 4 |
+
+The two sets are separate on purpose. A bot document never applies to the website, and
+the reverse is also true. Do not put a website document in the bot folder.
+
+### The frontmatter
+
+```yaml
+---
+title: Privacy Policy
+shortTitle: Privacy
+version: 0.2.0
+docStatus: Draft for review
+appliesTo: Next Step Bot
+order: 2
+summary: What the bot stores, why, and how long it keeps it.
+plainSummary: A plain-language version shown above the full document.
+updated: 2026-12-09
+---
+```
+
+| Field | What it does |
+| --- | --- |
+| `title` | The full title |
+| `shortTitle` | The short name in lists and navigation |
+| `version` | The document version. Change it when the wording changes materially. |
+| `docStatus` | `Current`, or `Draft for review`. Any value containing “draft” is treated as a draft. |
+| `appliesTo` | What the document covers |
+| `order` | Position in the list. Lower comes first. |
+| `summary` | One or two sentences for cards and metadata |
+| `plainSummary` | A short plain-language summary shown above the document. Maximum 600 characters. |
+| `updated` | The date this version was recorded |
+
+### Steps
+
+1. Open the file, for example `src/content/policies/website/privacy.md`.
+2. Change the frontmatter fields that changed.
+3. Change the body below the second `---`. Use `##` headings and lists.
+4. Save.
+5. Run `npm run build`. The build regenerates the PDFs, the policy ZIP and the
+   downloads catalogue.
+
+### Add a new policy
+
+1. Choose the folder.
+2. Create a `.md` file with a lowercase, hyphenated name.
+3. Copy the frontmatter from a neighbour and change every field.
+4. Give it a unique `order` inside its set.
+5. Write the body.
+6. Run `npm run build`.
+
+### Check it
+
+- The document appears on `/policies` with the right scope and status.
+- Its page opens at `/policies/<scope>/<slug>`.
+- The PDF and text links work.
+- The filter chips show the right counts.
+
+### Common mistake
+
+Writing “in force” or “effective” in `docStatus` when the document is not approved.
+The site treats any value containing “draft” as a draft. Do not write “current” unless
+it is current.
+
+---
+
+## 7. Add or edit a download
+
+**What this changes:** an entry on `/downloads`.
+
+There are two kinds of download, and they are edited in different places.
+
+| Kind | Where it comes from | Edit it in |
+| --- | --- | --- |
+| Policy documents | Generated from `src/content/policies/` | The policy Markdown file |
+| Everything else | A hand-written list | `src/data/downloads.json` |
+
+Do not add a policy document to `downloads.json`. It would appear twice.
+
+### The manual list
+
+**The file:**
+`D:\NextStepStudios\next-step-studios-website\src\data\downloads.json`
+
+Each item looks like this:
 
 ```json
 {
@@ -1285,222 +725,1324 @@ Each item looks like:
 }
 ```
 
-- `slug` must be unique; it becomes the print route `/downloads/print/{slug}`.
-- `href` points at a file in `public/downloads/` or an external release.
-- `category` must be one of `documents`, `brand`, `games`, `apps`, `tools` or `media`.
-  The downloads page filters by these and explains each in its legend.
-- `platforms` must use `windows`, `linux`, `macos`, `android` or `any`.
-- `kinds` must use `installer`, `archive`, `document`, `source` or `media`.
-- The downloads filters are held in the address (`category`, `platform`, `kind`, `q`)
-  and restored on load. The Reset filters button clears them.
-- `size` is display text, not calculated; check it is accurate.
+| Field | Rules |
+| --- | --- |
+| `slug` | Unique. It becomes `/downloads/print/<slug>`. |
+| `title` | The name shown |
+| `summary` | One sentence |
+| `href` | A file in `public/downloads/`, or an external address |
+| `category` | `documents`, `brand`, `games`, `apps`, `tools` or `media` |
+| `platforms` | `windows`, `linux`, `macos`, `android` or `any` |
+| `kinds` | `installer`, `archive`, `document`, `source` or `media` |
+| `version` | Display text |
+| `size` | Display text. It is not calculated. Check that it is right. |
 
-This file is only for hand-written entries such as the complete policy ZIP, the brand
-kit and the cheatsheet. Policy documents themselves are generated from
-`src/content/policies/` and must not be duplicated here. An empty category is fine: the
-page says so honestly instead of inventing a file.
+### Steps
 
-### GitHub Releases
+1. Open `src/data/downloads.json`.
+2. Add one `{ ... }` block inside the list. Keep the commas between blocks.
+3. Put the file in `public/downloads/` if it is a local file.
+4. Save.
+5. Run `npm run build`.
 
-**Script:** `scripts/fetch-releases.mjs`
-**Output:** `src/data/releases.json` (generated; do not hand-edit).
+### Check it
 
-Set `RELEASE_REPOS` in `.env` to a comma-separated list such as
-`Owner/repo,Owner/repo2`, and optionally `GITHUB_TOKEN` to avoid the anonymous rate limit.
-Then run:
+- The entry appears on `/downloads`.
+- The category chip counts it.
+- The link opens the file or the external page.
+- An empty category is fine. The page says so instead of inventing a file.
 
-```powershell
-npm run releases
-```
+### Common mistake
 
-The ten most recent releases are recorded. Builds should be attached to GitHub Releases,
-not committed to this repository. `npm run build` refreshes the manifest automatically.
-
-### PDFs, the cheatsheet and the policy ZIP
-
-The policy PDFs and command cheatsheet are generated:
-
-```powershell
-npm run pdfs
-```
-
-The complete policy ZIP is generated separately from the Markdown sources:
-
-```powershell
-npm run policies:zip
-```
-
-Do not edit the PDFs, the cheatsheet or the policy ZIP by hand; the next build replaces
-them. The ZIP contains a README, a combined Markdown file and one file per document.
+A trailing comma after the last block. JSON does not allow it. The build fails.
 
 ---
 
-## 16. The admin panel (contact inbox)
+## 8. Change the studio facts, email or links
 
-The admin panel is **not a page editor and not a CMS**. It is the private inbox for
-messages sent through the website's contact form. Website text, images and policies are
-edited in VS Code as described above.
+### The studio facts
 
-### Where it is
+**The file:**
+`D:\NextStepStudios\next-step-studios-website\src\lib\site.ts`
+
+```ts
+export const SITE = {
+  name: 'Next Step Studios',
+  operator: 'Candler Shaw',
+  url: 'https://next-step-studios-official.github.io',
+  contactEmail: 'nextstepstudiosofficial.contact@gmail.com',
+  copyright: 'Copyright © 2026 Candler Shaw. All rights reserved. Developed under the name Next Step Studios.',
+  docsRepoUrl: 'https://github.com/Next-Step-Studios-Official/bot-documentation',
+} as const;
+```
+
+| Field | Where it appears |
+| --- | --- |
+| `name` | Header, footer, page titles, structured data |
+| `operator` | About, footer, Press & brand |
+| `url` | Canonical address. The deploy workflow overrides it. |
+| `contactEmail` | Contact page, footer, policy pages |
+| `copyright` | Footer, generated documents, project pages |
+| `docsRepoUrl` | The GitHub mirror of the policy documents |
+
+Change a value, save, and every page follows. Do not type the email address into a
+page by hand.
+
+### The official links
+
+**The file:**
+`D:\NextStepStudios\next-step-studios-website\src\lib\links.ts`
+
+This file drives `/links`, the footer's social block, the structured data and the
+“official links” references across the site.
+
+An entry looks like this:
+
+```ts
+{
+  id: 'threads',
+  name: 'Threads',
+  section: 'social',
+  type: 'link',
+  description: 'Follow Next Step Studios on Threads.',
+  url: 'https://www.threads.net/@nextstepstudiosofficial',
+  accent: '#000000',
+  enabled: true,
+},
+```
+
+- `id` must be unique.
+- `enabled: false` hides the entry without deleting it. Use this for an account that
+  does not exist yet.
+- Never invent a URL. If there is no account, leave it disabled.
+
+### The Discord invite and channels
+
+**The file:**
+`D:\NextStepStudios\next-step-studios-website\src\lib\discord.ts`
+
+- `DISCORD.inviteUrl` — the permanent invite. While empty, the invite is omitted.
+- `DISCORD.channels` — channel ids. An empty id becomes `null`, and the link is
+  omitted rather than shown dead.
+
+Channel ids are long numbers. To copy one: Discord → **Settings → Advanced → Developer
+Mode**, right-click the channel, **Copy Channel ID**. Do not guess.
+
+### Check it
+
+- `/about`, `/contact`, `/links` and the footer show the new value.
+- `npm run build` passes.
+
+### Common mistake
+
+Changing the email in one page and not in `site.ts`. Search the whole project with
+`Ctrl+Shift+F` for the old address to find leftovers.
+
+---
+
+## 9. Replace an image
+
+### The home hero
+
+**The file:** `D:\NextStepStudios\next-step-studios-website\public\images\hero.webp`
+**Markup:** `src/pages/index.astro`
+
+1. Export the new image as WebP, **1392 × 752** pixels.
+2. Replace `public/images/hero.webp` with the new file. Keep the name.
+3. If the size is different, change `width` and `height` in `index.astro`:
+
+   ```astro
+   <img src="/images/hero.webp" alt="" width="1392" height="752" fetchpriority="high" decoding="async" />
+   ```
+
+4. Run `npm run build`.
+
+The hero is decoration, so `alt=""` is correct. Do not put the studio name in the alt
+text. The heading already says it.
+
+### Project covers
+
+**Files:** `public/images/project-*.webp`
+**Content:** `src/content/projects/*.md`
+**Markup:** `src/components/ProjectCard.astro` and `src/pages/projects/[slug].astro`
+
+Current covers are **1100 × 594**. Each project's frontmatter has:
+
+```yaml
+cover: /images/project-bot.webp
+```
+
+Replace the file with the same name, or change the `cover:` path. If the size changes,
+update `width` and `height` in both files above.
+
+### The two page banners
+
+**Files:** `src/assets/banners/links.jpg`, `src/assets/banners/support.jpg`
+**Markup:** `src/pages/links.astro`, `src/pages/contact.astro`
+**Generator:** `scripts/make-banners.mjs`
+
+These are generated from the logo by `npm run banners`. Current sizes:
+
+- `links.jpg` — **1600 × 618**
+- `support.jpg` — **1600 × 894**
+
+To change the composition, edit the coordinates in `scripts/make-banners.mjs`, then
+run `npm run banners`.
+
+### General image rules
+
+- WebP for photographs. JPEG for flat graphics. PNG only when transparency matters.
+- Do not upscale. A 600 px image stretched to 1392 px looks soft.
+- Keep the aspect ratio unless you are deliberately changing the layout.
+- Compress before committing. A hero over about 300 KB is too heavy.
+- A path starting with `/` is relative to `public/`.
+- GitHub Pages is case-sensitive. `Hero.webp` and `hero.webp` are different files.
+
+### Check it
+
+- The image is sharp, not stretched and not cropped.
+- The page does not jump while loading.
+- `npm run build` passes.
+
+### Common mistake
+
+Replacing the file but leaving the old `width` and `height`. The browser reserves the
+wrong space and the page jumps.
+
+---
+
+## 10. Change colours, fonts or spacing
+
+**The files:**
+
+| File | What it holds |
+| --- | --- |
+| `src/styles/global.css` | Base styles, dark colours, layout |
+| `src/styles/theme.css` | Light-mode colours |
+| `src/styles/pages.css` | Page-specific layout |
+| `src/styles/editorial.css` | Long-form document styling |
+| `src/styles/print.css` | Print and PDF layout |
+
+### Change a colour
+
+1. Open `src/styles/global.css`.
+2. Find the token at the top, for example:
+
+   ```css
+   --color-ink: #e8ecf4;
+   ```
+
+3. Change the value.
+4. Open `src/styles/theme.css` and change the matching light-mode value.
+5. Save and look at both themes. The sun/moon button switches them.
+
+Use an existing token. Do not paste a raw colour into a page.
+
+### Change a font
+
+Fonts are self-hosted from `@fontsource` packages. The names are set in
+`src/styles/global.css`:
+
+```css
+--font-sans: 'Inter Variable', system-ui, sans-serif;
+--font-display: 'Space Grotesk Variable', system-ui, sans-serif;
+--font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+```
+
+Changing the font family means adding a package, importing it and changing the token.
+That is a code change, not a text change. Ask before doing it.
+
+### Check it
+
+- Both themes look right.
+- Text is readable on every background.
+- `npm run build` passes.
+
+### Common mistake
+
+Changing a dark colour and forgetting the light one. The page looks broken in light
+mode. Also: a misspelled `var(--colour-ink)` does not raise an error. It silently does
+nothing. Check the spelling.
+
+---
+
+## 11. Edit the roadmap, changelog, FAQ or glossary
+
+### Roadmap
+
+**The file:**
+`D:\NextStepStudios\next-step-studios-website\src\lib\roadmap.ts`
+
+Each item has a title, a status, a summary, a few points and an optional link. Use the
+existing status values. Do not describe planned work as shipped.
+
+### Changelog
+
+**The file:**
+`D:\NextStepStudios\next-step-studios-website\src\lib\changelog.ts`
+
+Entries are historical. Add a new entry at the top. Do not rewrite old entries to match
+the current site.
+
+An entry looks like this:
+
+```ts
+{
+  date: '2026-12-09',
+  version: '3.18',
+  title: 'Short title',
+  summary: 'One sentence about the change.',
+  changes: [
+    'First change.',
+    'Second change.',
+  ],
+},
+```
+
+### FAQ
+
+**The file:**
+`D:\NextStepStudios\next-step-studios-website\src\lib\faq.ts`
+
+Each item is a question and an answer. Keep answers short and true. If an answer
+mentions a feature, make sure the feature exists.
+
+### Glossary
+
+**The file:**
+`D:\NextStepStudios\next-step-studios-website\src\lib\glossary.ts`
+
+Each term has a name, a definition and optional links. The command count in the “slash
+command” definition is calculated. Do not type a fixed number.
+
+### Check it
+
+- The page shows the new item in the right place.
+- Counts that depend on the list changed with it.
+- `npm run build` passes.
+
+### Common mistake
+
+Adding a changelog entry at the bottom. New entries go at the top.
+
+---
+
+## 12. Edit the team list
+
+**The file:**
+`D:\NextStepStudios\next-step-studios-website\src\lib\contributors.ts`
+
+An entry looks like this:
+
+```ts
+{
+  handle: '@contributor-1',
+  name: 'Optional full name',
+  role: 'Art and UI',
+  focus: 'What this person actually works on.',
+},
+```
+
+| Field | Rule |
+| --- | --- |
+| `handle` | The public Discord username. Keep the `@`. |
+| `name` | Optional. Use it only if the person wants their full name shown. |
+| `role` | Two or three words |
+| `focus` | One sentence |
+
+When every entry is a real, confirmed person, change:
+
+```ts
+export const CONTRIBUTORS_CONFIRMED = false;
+```
+
+to `true`. Until then, About and Team show a “being confirmed” notice.
+
+### Check it
+
+- `/about`, `/team`, the footer and `/press` show the same people.
+- The count in the sentences matches the list.
+- `npm run build` passes.
+
+### Common mistake
+
+Changing the count by hand. The count is calculated from the list. Add or remove a
+person instead.
+
+---
+
+## 13. Edit the bot commands and modules
+
+These lists describe the Discord bot. They are kept in step with the bot by hand. The
+website does not read the bot's files.
+
+### Commands
+
+**The file:**
+`D:\NextStepStudios\next-step-studios-website\src\lib\commands.ts`
+
+A command in the source:
+
+```ts
+{ name: 'ping', group: 'utilities', description: 'Check the bot’s response time.' },
+```
+
+A planned command belongs in `PLANNED_COMMANDS`, not `COMMANDS`. The site counts only
+`COMMANDS` as existing. Keep `group` equal to one of the ids in `COMMAND_GROUPS`.
+
+### Modules
+
+**The file:**
+`D:\NextStepStudios\next-step-studios-website\src\lib\modules.ts`
+
+```ts
+{
+  id: 'tickets',
+  name: 'Support tickets',
+  group: 'Community operations',
+  summary: 'One or two sentences.',
+  status: 'testing',
+  commands: ['/ticket-panel', '/create'],
+  note: 'Transcripts unverified',
+}
+```
+
+Statuses: `tested`, `testing`, `wip`, `planned`, `not-implemented`. Do not mark a
+module `tested` unless it was confirmed in the server.
+
+### Check it
+
+- `/commands` and `/modules` show the new item.
+- The counts changed with it.
+- `npm run build` passes.
+
+### Common mistake
+
+Editing a sentence that contains a count. Change the list, not the sentence.
+
+---
+
+## 14. Edit the NOVA OS page
+
+**The file:**
+`D:\NextStepStudios\next-step-studios-website\src\pages\nova.astro`
+
+This page describes the operating system project. It is one file. All the text is
+inside it.
+
+The page has four lists at the top of the file:
+
+| List | What it holds |
+| --- | --- |
+| `bootChain` | The boot steps that were seen working |
+| `notBuilt` | The work that does not exist yet |
+| `nextPhases` | The six planned phases |
+| `platform` | The platform facts table |
+
+### Change a boot step
+
+1. Open `nova.astro`.
+2. Find `bootChain`.
+3. Change the `step` or `detail` text of one entry.
+4. Save.
+
+The page numbers the steps automatically. Do not type “Step 1” into the text.
+
+### Change the status
+
+The badge is set in one place:
+
+```astro
+<StatusBadge status="In development" />
+```
+
+The allowed values are in [5.1](#51-status-values). Do not invent a new one.
+
+### When the kernel does more
+
+When a new milestone is verified, add a step to `bootChain` and remove the matching
+item from `notBuilt`. When a phase is finished, move it out of `nextPhases`. Keep the
+page honest: “Implemented” and “Verified” are different words, and the page says so.
+
+### Check it
+
+- `/nova` shows the change.
+- The Studio menu still opens the page.
+- `npm run build` passes.
+
+### Common mistake
+
+Adding a claim that was not tested. The page says “seen in QEMU” on purpose. Do not
+change that sentence until it is true.
+
+---
+
+## 15. Publish a change
+
+**What this does:** sends your commits to GitHub. GitHub then builds the site and
+publishes it.
+
+### Steps
+
+1. Save every file.
+2. Run the build:
+
+   ```powershell
+   npm run build
+   ```
+
+   Wait for `Complete!`.
+3. Open **Source Control** in VS Code (`Ctrl+Shift+G`).
+4. Look at the list of changed files. If `.env`, `node_modules`, `dist`, `.astro` or
+   `server-data` appears, stop and check `.gitignore`.
+5. Stage the files that belong to this change. Click the `+` next to each one.
+6. Write a short message, for example `Add support hours page`.
+7. Click **Commit**.
+8. Click **Sync Changes** (or **Push**).
+9. Open the repository's **Actions** tab on GitHub.
+10. Wait for the green check.
+11. Open the live page. Hard-refresh with `Ctrl+F5` if an image looks old.
+
+Only `main` publishes. A push to another branch runs no deployment.
+
+### Check it
+
+- The Actions run is green.
+- The live page shows the change.
+- The local preview and the live site agree.
+
+### Common mistake
+
+Committing `dist/`. It is generated, it is large, and it is ignored on purpose. If it
+appears in Source Control, `.gitignore` was changed.
+
+---
+
+# Part 2 — The full directory
+
+This part lists every page and every file you can edit. Use it to find a file, or to
+check what a file controls before you change it.
+
+All paths are relative to:
 
 ```text
-https://next-step-studios-contact-wqep7k.freebuff.site/dashboard
+D:\NextStepStudios\next-step-studios-website
 ```
 
-The same Worker serves `/` as a convenience; use `/dashboard` so the address is
-unambiguous. The dashboard sends `noindex, nofollow` and is not linked from the public
-site.
+## 2.1 Every page at a glance
 
-### First-time setup (deployed Worker)
+A **page file** is a file in `src/pages/`. Its name sets its address. Files in square
+brackets, such as `[slug]`, are placeholders: one file serves many addresses.
 
-1. Open the dashboard URL in a normal browser window.
-2. If no password has been set, the page shows **First run** with two password fields.
-3. Choose a password of **12 to 200 characters**. Use a password manager; do not reuse a
-   Discord or email password.
-4. Enter it twice and submit.
-5. The hash is stored as a PBKDF2 hash in the D1 database. The password itself is not
-   stored anywhere and cannot be read back by the host.
-6. The setup screen refuses to run again once a password exists.
+| Address | File | What it is |
+| --- | --- | --- |
+| `/` | `src/pages/index.astro` | Home page |
+| `/404` | `src/pages/404.astro` | Page not found |
+| `/about` | `src/pages/about.astro` | The studio |
+| `/changelog` | `src/pages/changelog.astro` | What changed, version by version |
+| `/commands` | `src/pages/commands.astro` | Every bot command |
+| `/contact` | `src/pages/contact.astro` | Contact form and email |
+| `/devlog` | `src/pages/devlog/index.astro` | All devlog entries |
+| `/devlog/<slug>` | `src/pages/devlog/[slug].astro` | One devlog entry |
+| `/devlog/tag/<tag>` | `src/pages/devlog/tag/[tag].astro` | Entries with one tag |
+| `/docs/places-left-behind` | `src/pages/docs/places-left-behind/index.astro` | Game documentation hub |
+| `/docs/places-left-behind/<slug>` | `src/pages/docs/places-left-behind/[slug].astro` | One game document |
+| `/downloads` | `src/pages/downloads/index.astro` | Everything downloadable |
+| `/downloads/print/<slug>` | `src/pages/downloads/print/[slug].astro` | Print layout of one download |
+| `/faq` | `src/pages/faq.astro` | Questions and answers |
+| `/glossary` | `src/pages/glossary.astro` | Terms defined |
+| `/links` | `src/pages/links.astro` | Every official link |
+| `/modules` | `src/pages/modules/index.astro` | Bot modules |
+| `/modules/<id>` | `src/pages/modules/[id].astro` | One bot module |
+| `/nova` | `src/pages/nova.astro` | NOVA OS, the operating system project |
+| `/now` | `src/pages/now.astro` | What is being worked on now |
+| `/policies` | `src/pages/policies/index.astro` | Policy hub with filters |
+| `/policies/<scope>/<slug>` | `src/pages/policies/[scope]/[slug].astro` | One policy document |
+| `/policies/versions/<slug>` | `src/pages/policies/versions/[slug].astro` | Version history of one policy |
+| `/press` | `src/pages/press.astro` | Press kit and brand files |
+| `/projects` | `src/pages/projects/index.astro` | All projects |
+| `/projects/<slug>` | `src/pages/projects/[slug].astro` | One project |
+| `/roadmap` | `src/pages/roadmap.astro` | What is next |
+| `/search` | `src/pages/search.astro` | Full-text search |
+| `/sitemap` | `src/pages/sitemap/index.astro` | Every page in one list |
+| `/stack` | `src/pages/stack.astro` | What the site and bot are built with |
+| `/status` | `src/pages/status.astro` | Current state of everything |
+| `/step` | `src/pages/step.astro` | How the Step assistant works |
+| `/team` | `src/pages/team.astro` | The people |
+| `/trust` | `src/pages/trust.astro` | Trust centre |
 
-If the page says **“This inbox already has a password”**, setup has already been done. Use
-the sign-in form.
+### Files that produce data, not pages
 
-### Sign in
+These files in `src/pages/` produce JSON, text or XML. They have no visible page.
 
-1. Open the dashboard URL.
-2. Enter the password in **Password** and submit.
-3. A successful sign-in sets the `nss_admin` cookie: `HttpOnly`, `Secure`,
-   `SameSite=Lax`, valid for **8 hours**.
-4. The inbox lists messages newest first. Nothing is emailed to you by default; email
-   copies are a separate optional setting.
+| Address | File | What it produces |
+| --- | --- | --- |
+| `/assistant-facts.json` | `src/pages/assistant-facts.json.ts` | The facts the Step assistant reads |
+| `/search-index.json` | `src/pages/search-index.json.ts` | The search index |
+| `/data/commands.json` | `src/pages/data/commands.json.ts` | Commands as JSON |
+| `/data/modules.json` | `src/pages/data/modules.json.ts` | Modules as JSON |
+| `/data/policies.json` | `src/pages/data/policies.json.ts` | Policies as JSON |
+| `/data/projects.json` | `src/pages/data/projects.json.ts` | Projects as JSON |
+| `/downloads/<key>.md` | `src/pages/downloads/[file].ts` | One policy as a Markdown file |
+| `/downloads/<key>.txt` | `src/pages/downloads/[slug].txt.ts` | One policy as plain text |
+| `/downloads/all.md` | `src/pages/downloads/all.md.ts` | Every policy in one file |
+| `/og` | `src/pages/og.astro` | Share-card preview page |
+| `/policies/rss.xml` | `src/pages/policies/rss.xml.ts` | Policy RSS feed |
+| `/robots.txt` | `src/pages/robots.txt.ts` | Crawler rules |
+| `/rss.xml` | `src/pages/rss.xml.ts` | Devlog RSS feed |
+| `/sitemap.xml` | `src/pages/sitemap.xml.ts` | Machine sitemap |
 
-### Sign out
+### Addresses that redirect
 
-Click **Sign out** in the top-right. The cookie is cleared. On a shared computer, sign out
-and close the window; do not rely on the eight-hour expiry.
+These are set in `astro.config.mjs`, not in a page file.
 
-### What the inbox can do
-
-- Read every stored message (name, email, subject, message, received time).
-- Change a message's status to **new**, **read** or **done**.
-- Delete one message permanently, after a confirmation. This cannot be undone; the JSON
-  export is the backup.
-- Download every stored message as a JSON attachment.
-- Sign out.
-
-It cannot edit pages, upload images, change policies, create users or reset its own
-password through a screen.
-
-### How to manage content safely
-
-1. Edit the source file in VS Code (sections 3–15).
-2. Run `npm run build` and check the preview.
-3. Commit and push to `main`.
-4. The public site updates; the inbox is unaffected.
-
-Before deleting a message, consider whether it needs a reply or a retention obligation.
-Deleting it does not delete an email copy that was already delivered; remove that from the
-mailbox separately.
-
-### If you cannot sign in
-
-Work through these in order:
-
-1. **Wrong URL?** It must be the `...freebuff.site/dashboard` address, not the GitHub
-   Pages site and not `.../api/...`.
-2. **Wrong password?** The service cannot recover it. Use the reset steps below.
-3. **Too many attempts?** Login is limited to 10 attempts per 15 minutes per address.
-   Wait 15 minutes and try again.
-4. **Page says “The dashboard is not configured” or “incomplete”?** The Worker is missing
-   its D1 binding or `SESSION_SECRET`. Open `/healthz` and check `storage`, `session` and
-   `dashboard`. Fix the Worker configuration; do not add a bypass.
-5. **Cookie does not stick?** The cookie is `Secure`, so the dashboard must be opened over
-   HTTPS. Check that the browser is not blocking cookies for the site. Try a private
-   window.
-6. **Setup screen will not submit?** The password must be at least 12 characters and the
-   two fields must match. If it still fails, the service may already have a password, or
-   `SESSION_SECRET` is missing.
-7. **Still locked out?** Use one of the reset methods below.
-
-### Reset the deployed password
-
-There are two supported ways. Neither requires weakening authentication.
-
-**Option A — set a new hash as a Worker secret (recommended).**
-
-1. In VS Code's terminal, run:
-
-   ```powershell
-   npm run hash-password -- --worker "your new password"
-   ```
-
-   This prints one line starting with `pbkdf2:`. Copy the **whole line**. Do not share it;
-   it is a password hash, not a password, but it still controls access.
-
-2. Open the Sites project **Next Step Studios Contact → Secrets**.
-3. Set `ADMIN_PASSWORD_HASH` to the copied line.
-4. Redeploy the Worker so the new secret is picked up.
-5. Open the dashboard and sign in with the new password. The secret takes precedence over
-   the hash in D1.
-
-**Option B — clear the stored hash in D1.**
-
-Only do this if you have access to the project's D1 database, Option A is unavailable,
-and **no `ADMIN_PASSWORD_HASH` Worker secret is set** (a secret takes precedence, so
-clearing D1 would do nothing while it exists). The setup screen will reappear, and you
-can choose a new password.
-
-```sql
-DELETE FROM settings WHERE key = 'admin_password_hash';
-```
-
-This deletes only the password setting. It does **not** delete messages. Do not run
-`DROP TABLE`, do not delete the database, and do not publish database credentials.
-
-### Reset the local Node password
-
-The Node service has no setup screen. It reads `SESSION_SECRET` and
-`ADMIN_PASSWORD_HASH` from `.env`.
-
-1. Generate a Node hash:
-
-   ```powershell
-   npm run hash-password -- "your new password"
-   ```
-
-2. Open `D:\NextStepStudios\next-step-studios-website\.env` in VS Code.
-3. Replace the value after `ADMIN_PASSWORD_HASH=` with the printed `scrypt:` line.
-4. Save and restart `npm run contact` (stop it with `Ctrl+C` first).
-5. Open `http://localhost:8787/dashboard` and sign in.
-
-### What not to do
-
-- Do not remove the password, add a “secret” URL, put the dashboard behind only a hidden
-  path, or disable the cookie checks to make access easier.
-- Do not share the password in chat, screenshots, commits or issues.
-- Do not put the password in `.env.example`, the website source or a public note.
-- Do not create a second admin account; the design is one shared operator password on
-  purpose.
+| Old address | Goes to |
+| --- | --- |
+| `/social` | `/links` |
+| `/brand` | `/press#guidelines` |
+| `/archive` | `/press#archive` |
+| `/website-privacy` | `/policies/website/privacy` |
+| `/policies/bot` | `/policies#bot` |
+| `/policies/website` | `/policies#website` |
+| `/policies/game` | `/docs/places-left-behind` |
+| `/projects/first-game` | `/projects/places-left-behind` |
 
 ---
 
-## 17. `.env` and secrets
+## 2.2 The home page
 
-### What `.env.example` is
+### `/` — Home
 
-`.env.example` is a documented template. It contains variable **names** and safe example
-values, not real credentials. It is committed so the project records which settings exist.
+**File:** `src/pages/index.astro`
+**Full path:** `D:\NextStepStudios\next-step-studios-website\src\pages\index.astro`
 
-`.env` is your local copy. It is listed in `.gitignore` and must never be committed. The
-two files have the same variable names; `.env` holds the real values.
+**What it shows:**
 
-### Create `.env` in VS Code
+- The hero: big heading, one paragraph, three buttons and the hero image.
+- A small status panel on the right, with a live clock.
+- A row of five numbers (projects, policies, links, devlog entries, commands).
+- A moving strip of short facts.
+- The featured project.
+- The three newest devlog entries.
+- A policies panel.
+- A closing contact panel.
 
-1. Open the project folder in VS Code.
-2. Open the integrated terminal (**Terminal → New Terminal**).
-3. Run one of these, depending on your shell:
+**What you edit here:** the hero heading and paragraph, the button labels, the panel
+labels, and the closing text. The numbers are calculated. Do not type them.
 
-   **PowerShell (the VS Code default on Windows):**
+**Where the data comes from:**
+
+| Part | Source |
+| --- | --- |
+| Featured project | The project with `featured: true` |
+| Devlog list | The three newest files in `src/content/devlog/` |
+| Policy count | `src/content/policies/` |
+| Command count | `src/lib/commands.ts` |
+| Link count | `src/lib/links.ts` |
+
+**The hero image:** `public/images/hero.webp`, 1392 × 752. See
+[section 9](#9-replace-an-image).
+
+---
+
+## 2.3 Projects pages
+
+### `/projects` — Projects list
+
+**File:** `src/pages/projects/index.astro`
+**Full path:** `D:\NextStepStudios\next-step-studios-website\src\pages\projects\index.astro`
+
+**What it shows:** every project as a card, with a search box, status chips, category
+chips and a sort menu. The chosen filters are kept in the address, so a filtered view
+can be linked.
+
+**What you edit here:** the page heading, the lede paragraph and the note under the
+list. The cards come from `src/content/projects/`.
+
+**Do not edit:** the counts in the chips. They are calculated.
+
+### `/projects/<slug>` — One project
+
+**File:** `src/pages/projects/[slug].astro`
+**Full path:** `D:\NextStepStudios\next-step-studios-website\src\pages\projects\[slug].astro`
+
+The square brackets are part of the real file name. Type them exactly.
+
+**What it shows:** the title, tagline, status badge, category, the cover or gallery,
+the project body, and a closing panel.
+
+**What you edit here:** the shared closing panel, and the special blocks for the bot,
+Places Left Behind and Everworks. The body text lives in the Markdown file, not here.
+
+**Special blocks in this file:**
+
+| Block | Shows when |
+| --- | --- |
+| `EverworksDownloads` | The project is `everworks` |
+| Places documentation callout | The project is `places-left-behind` |
+| Module register | The project is `next-step-bot` |
+
+---
+
+## 2.4 Devlog pages
+
+### `/devlog` — Devlog list
+
+**File:** `src/pages/devlog/index.astro`
+**Full path:** `D:\NextStepStudios\next-step-studios-website\src\pages\devlog\index.astro`
+
+**What it shows:** every entry, newest first, with its date, summary and tags.
+
+**What you edit here:** the heading and the lede. The entries come from
+`src/content/devlog/`.
+
+### `/devlog/<slug>` — One entry
+
+**File:** `src/pages/devlog/[slug].astro`
+**Full path:** `D:\NextStepStudios\next-step-studios-website\src\pages\devlog\[slug].astro`
+
+**What it shows:** the entry, its date, its tags, links to the rest of its series, and
+a closing panel.
+
+**What you edit here:** the shared closing panel. The entry text lives in the Markdown
+file.
+
+### `/devlog/tag/<tag>` — One tag
+
+**File:** `src/pages/devlog/tag/[tag].astro`
+**Full path:** `D:\NextStepStudios\next-step-studios-website\src\pages\devlog\tag\[tag].astro`
+
+**What it shows:** every entry with that tag. Tag pages are created automatically from
+the `tags:` line in each entry. You never create one by hand.
+
+---
+
+## 2.5 Policy pages
+
+### `/policies` — Policy hub
+
+**File:** `src/pages/policies/index.astro`
+**Full path:** `D:\NextStepStudios\next-step-studios-website\src\pages\policies\index.astro`
+
+**What it shows:** every policy document in both scopes, with a search box, scope chips
+and a current/draft filter. The chosen values are kept in the address.
+
+**What you edit here:** the heading, the lede, the scope descriptions and the
+“Future products” note.
+
+**Do not edit:** the counts in the chips. They are calculated from the documents.
+
+### `/policies/<scope>/<slug>` — One policy
+
+**File:** `src/pages/policies/[scope]/[slug].astro`
+**Full path:** `D:\NextStepStudios\next-step-studios-website\src\pages\policies\[scope]\[slug].astro`
+
+**What it shows:** the document, its version, its status, the plain-language summary,
+the download links and the GitHub mirror link for bot documents.
+
+**What you edit here:** the layout and the labels. The document text lives in
+`src/content/policies/`.
+
+### `/policies/versions/<slug>` — Version history
+
+**File:** `src/pages/policies/versions/[slug].astro`
+**Full path:** `D:\NextStepStudios\next-step-studios-website\src\pages\policies\versions\[slug].astro`
+
+**What it shows:** the recorded snapshots of one document. Snapshots are created by
+`npm run snapshot`. Run that only when a version is being archived, not on every edit.
+
+---
+
+## 2.6 Places Left Behind documentation pages
+
+These pages are generated from the game's own repository. Do not edit the generated
+copies by hand.
+
+### `/docs/places-left-behind` — Documentation hub
+
+**File:** `src/pages/docs/places-left-behind/index.astro`
+**Full path:** `D:\NextStepStudios\next-step-studios-website\src\pages\docs\places-left-behind\index.astro`
+
+**What it shows:** every game document, grouped by category, with its status and
+source version.
+
+**What you edit here:** the heading, the lede and the source record panel.
+
+### `/docs/places-left-behind/<slug>` — One game document
+
+**File:** `src/pages/docs/places-left-behind/[slug].astro`
+**Full path:** `D:\NextStepStudios\next-step-studios-website\src\pages\docs\places-left-behind\[slug].astro`
+
+**What it shows:** one document, its source path, its commit and its status.
+
+**The documents themselves:** `src/content/places-left-behind-docs/`. These are copies.
+Refresh them with:
+
+```powershell
+npm run docs:sync -- "C:\Users\Panda\Documents\CustomGames\Places Left Behind"
+```
+
+The full workflow is in `PLACES_LEFT_BEHIND_EDITING.md`.
+
+---
+
+## 2.7 Downloads pages
+
+### `/downloads` — Download catalogue
+
+**File:** `src/pages/downloads/index.astro`
+**Full path:** `D:\NextStepStudios\next-step-studios-website\src\pages\downloads\index.astro`
+
+**What it shows:** every download, with category chips and platform, type and search
+filters.
+
+**What you edit here:** the heading, the lede and the category descriptions.
+
+**Where the entries come from:**
+
+| Kind | Source |
+| --- | --- |
+| Policy documents | `src/content/policies/` (generated) |
+| Everything else | `src/data/downloads.json` |
+| GitHub releases | `src/data/releases.json` (generated) |
+
+### `/downloads/print/<slug>` — Print layout
+
+**File:** `src/pages/downloads/print/[slug].astro`
+**Full path:** `D:\NextStepStudios\next-step-studios-website\src\pages\downloads\print\[slug].astro`
+
+**What it shows:** one document laid out for printing. It is generated from the same
+Markdown as the page and the PDF.
+
+---
+
+## 2.8 Bot pages
+
+### `/commands` — Command reference
+
+**File:** `src/pages/commands.astro`
+**Full path:** `D:\NextStepStudios\next-step-studios-website\src\pages\commands.astro`
+
+**What it shows:** every slash command, grouped by area, with a note where something
+is unverified.
+
+**What you edit here:** the heading, the lede and the group descriptions. The commands
+come from `src/lib/commands.ts`.
+
+### `/modules` — Module register
+
+**File:** `src/pages/modules/index.astro`
+**Full path:** `D:\NextStepStudios\next-step-studios-website\src\pages\modules\index.astro`
+
+**What it shows:** every bot module, grouped, with its status and commands.
+
+**What you edit here:** the heading and the lede. The modules come from
+`src/lib/modules.ts`.
+
+### `/modules/<id>` — One module
+
+**File:** `src/pages/modules/[id].astro`
+**Full path:** `D:\NextStepStudios\next-step-studios-website\src\pages\modules\[id].astro`
+
+**What it shows:** one module, its status, its commands and its data notes.
+
+---
+
+## 2.9 Studio pages
+
+### `/about` — About
+
+**File:** `src/pages/about.astro`
+**Full path:** `D:\NextStepStudios\next-step-studios-website\src\pages\about.astro`
+
+**What it shows:** what the studio is, who runs it, how it works, and what it does not
+do. The operator name and email come from `src/lib/site.ts`.
+
+### `/team` — Team
+
+**File:** `src/pages/team.astro`
+**Full path:** `D:\NextStepStudios\next-step-studios-website\src\pages\team.astro`
+
+**What it shows:** the operator and the contributors, with what each one works on. The
+list comes from `src/lib/contributors.ts`.
+
+### `/now` — Now
+
+**File:** `src/pages/now.astro`
+**Full path:** `D:\NextStepStudios\next-step-studios-website\src\pages\now.astro`
+
+**What it shows:** a dated snapshot of current work, plus what has not started. The
+entries are written inside this file. Update the date when you update the content.
+
+### `/press` — Press and brand
+
+**File:** `src/pages/press.astro`
+**Full path:** `D:\NextStepStudios\next-step-studios-website\src\pages\press.astro`
+
+**What it shows:** press boilerplate, quick facts, every logo file, the palette, type
+guidance, usage rules, the retired mark and the brand kit download.
+
+**What you edit here:** the facts and the wording. The logo files are generated. See
+[3.5](#35-regenerate-the-brand-banners-and-share-cards).
+
+---
+
+## 2.10 Reference pages
+
+### `/roadmap` — Roadmap
+
+**File:** `src/pages/roadmap.astro`
+**Full path:** `D:\NextStepStudios\next-step-studios-website\src\pages\roadmap.astro`
+
+**What it shows:** the studio's work, grouped by status. The items come from
+`src/lib/roadmap.ts`.
+
+### `/changelog` — Changelog
+
+**File:** `src/pages/changelog.astro`
+**Full path:** `D:\NextStepStudios\next-step-studios-website\src\pages\changelog.astro`
+
+**What it shows:** every recorded change, newest first. The entries come from
+`src/lib/changelog.ts`.
+
+### `/status` — Status
+
+**File:** `src/pages/status.astro`
+**Full path:** `D:\NextStepStudios\next-step-studios-website\src\pages\status.astro`
+
+**What it shows:** a live panel that reads the bot's status file, plus a build-time
+table of the site's own state.
+
+**What you edit here:** the rows in the lower table. The live panel reads
+`public/status.json`. See [3.7](#37-the-live-status-feed).
+
+### `/stack` — Stack
+
+**File:** `src/pages/stack.astro`
+**Full path:** `D:\NextStepStudios\next-step-studios-website\src\pages\stack.astro`
+
+**What it shows:** what the website and the bot are built with, and what is absent by
+design. The lists are inside this file.
+
+### `/faq` — FAQ
+
+**File:** `src/pages/faq.astro`
+**Full path:** `D:\NextStepStudios\next-step-studios-website\src\pages\faq.astro`
+
+**What it shows:** questions and answers. The answers come from `src/lib/faq.ts`.
+
+### `/glossary` — Glossary
+
+**File:** `src/pages/glossary.astro`
+**Full path:** `D:\NextStepStudios\next-step-studios-website\src\pages\glossary.astro`
+
+**What it shows:** terms defined in plain language. The terms come from
+`src/lib/glossary.ts`.
+
+### `/trust` — Trust centre
+
+**File:** `src/pages/trust.astro`
+**Full path:** `D:\NextStepStudios\next-step-studios-website\src\pages\trust.astro`
+
+**What it shows:** the pages that answer “is this safe?”: policies, security, data
+requests, status and how to check the claims.
+
+### `/links` — Official links
+
+**File:** `src/pages/links.astro`
+**Full path:** `D:\NextStepStudios\next-step-studios-website\src\pages\links.astro`
+
+**What it shows:** every official account and space, in sections. The entries come from
+`src/lib/links.ts`.
+
+---
+
+## 2.11 System pages
+
+### `/search` — Search
+
+**File:** `src/pages/search.astro`
+**Full path:** `D:\NextStepStudios\next-step-studios-website\src\pages\search.astro`
+
+**What it shows:** a search box and results. It reads `/search-index.json` in the
+browser. No query leaves the page.
+
+### `/step` — How Step works
+
+**File:** `src/pages/step.astro`
+**Full path:** `D:\NextStepStudios\next-step-studios-website\src\pages\step.astro`
+
+**What it shows:** what the assistant can answer, how it handles a question, and why it
+is local only. See [3.4](#34-the-step-assistant).
+
+### `/sitemap` — Sitemap page
+
+**File:** `src/pages/sitemap/index.astro`
+**Full path:** `D:\NextStepStudios\next-step-studios-website\src\pages\sitemap\index.astro`
+
+**What it shows:** every page on the site, grouped. It is built from the routes, so a
+new page appears without an edit.
+
+### `/404` — Page not found
+
+**File:** `src/pages/404.astro`
+**Full path:** `D:\NextStepStudios\next-step-studios-website\src\pages\404.astro`
+
+**What it shows:** the message for an address that does not exist, with links back.
+
+### `/og` — Share card preview
+
+**File:** `src/pages/og.astro`
+**Full path:** `D:\NextStepStudios\next-step-studios-website\src\pages\og.astro`
+
+**What it shows:** a preview of the share cards. The cards themselves are generated
+into `public/og/` by `npm run og`.
+
+---
+
+## 2.12 Content folders
+
+These folders hold Markdown files. Astro reads them as data. The rules for each one
+are in `src/content.config.ts`.
+
+| Folder | Collection | One file is | Address |
+| --- | --- | --- | --- |
+| `src/content/projects/` | `projects` | One project | `/projects/<file-name>` |
+| `src/content/devlog/` | `devlog` | One devlog entry | `/devlog/<file-name>` |
+| `src/content/policies/bot/` | `policies` | One bot policy | `/policies/bot/<file-name>` |
+| `src/content/policies/website/` | `policies` | One website policy | `/policies/website/<file-name>` |
+| `src/content/places-left-behind-docs/` | `placesDocs` | One game document (generated copy) | `/docs/places-left-behind/<file-name>` |
+
+### The rules file
+
+**File:** `src/content.config.ts`
+**Full path:** `D:\NextStepStudios\next-step-studios-website\src\content.config.ts`
+
+This file defines what each frontmatter field may contain. If a value is not allowed,
+the build stops with a schema error. That is the guard that keeps the site honest.
+
+| Collection | Required fields |
+| --- | --- |
+| `projects` | `title`, `tagline`, `status`, `category`, `summary` |
+| `devlog` | `title`, `date`, `summary` |
+| `policies` | `title`, `shortTitle`, `version`, `docStatus`, `appliesTo`, `summary`, `plainSummary`, `updated` |
+| `placesDocs` | `title`, `version`, `docStatus`, `summary`, `sourceId`, `sourcePath`, `category`, `sourceCommit` |
+
+**Do not add a new status or category** without changing this file and the badge
+styles. The build will reject it otherwise.
+
+### The game documents are copies
+
+`src/content/places-left-behind-docs/` is written by `npm run docs:sync`. It reads the
+game repository and copies its documents. Do not edit these files by hand: the next
+sync overwrites them. Edit the document in the game repository, then sync.
+
+---
+
+## 2.13 Shared modules in src/lib
+
+These files hold lists and helpers used by several pages. Change the list here, and
+every page follows.
+
+| File | What it holds | Used by |
+| --- | --- | --- |
+| `src/lib/site.ts` | Studio name, operator, email, canonical URL, copyright | Header, footer, policies, documents |
+| `src/lib/links.ts` | Official links and social accounts | `/links`, footer, structured data |
+| `src/lib/discord.ts` | Invite URL and channel ids | Contact, links, footer |
+| `src/lib/commands.ts` | Slash commands and groups | `/commands`, home, modules, search |
+| `src/lib/modules.ts` | Bot modules and statuses | `/modules`, project page, search |
+| `src/lib/contributors.ts` | Team list and counts | `/about`, `/team`, footer, `/press` |
+| `src/lib/roadmap.ts` | Roadmap items | `/roadmap`, home, search |
+| `src/lib/changelog.ts` | Changelog entries | `/changelog` |
+| `src/lib/faq.ts` | Questions and answers | `/faq`, search |
+| `src/lib/glossary.ts` | Terms and definitions | `/glossary`, search |
+| `src/lib/documents.ts` | Policy scopes, paths, download keys, file bodies | Policy pages, downloads, versions |
+| `src/lib/placesDocs.ts` | Game document categories, statuses, paths, counts | Game documentation pages |
+| `src/lib/assistant.ts` | Step's matching, topics and starters | Assistant, `/step` |
+| `src/lib/status.ts` | Status feed address and timings | `/status` |
+| `src/lib/words.ts` | Number-to-word helper | Home, projects |
+
+### The two helpers you will see in page files
+
+- `policyPath(id)` — turns a policy file id into its address.
+- `downloadKey(id)` — turns a policy file id into its download file name. Bot
+documents keep their plain name; other scopes get a prefix, so two documents called
+“privacy” cannot collide.
+
+Do not rename these helpers. Many pages call them.
+
+---
+
+## 2.14 Components
+
+A component is a reusable piece of a page. You edit it once and every page that uses
+it changes.
+
+| File | What it is | Used on |
+| --- | --- | --- |
+| `src/layouts/Base.astro` | The page shell: `<head>`, metadata, header, footer, scripts | Every page |
+| `src/components/Header.astro` | Top bar, dropdowns, mobile menu, theme button | Every page |
+| `src/components/Footer.astro` | Footer navigation, contact, copyright | Every page |
+| `src/components/Breadcrumbs.astro` | The small path above a detail page title | Policy, project, module, devlog pages |
+| `src/components/StatusBadge.astro` | The coloured status badge | Projects, NOVA OS |
+| `src/components/ProjectCard.astro` | One project card | `/projects`, home |
+| `src/components/ProjectGallery.astro` | Picture gallery with thumbnails and a viewer | Project pages with a gallery |
+| `src/components/EverworksDownloads.astro` | The Everworks download block | The Everworks project page |
+| `src/components/Assistant.astro` | The floating Step button and panel | Every page |
+| `src/components/CommandPalette.astro` | The `Ctrl+K` jump menu | Every page |
+| `src/components/Shortcuts.astro` | The keyboard shortcut sheet | Every page |
+| `src/components/DraftNotice.astro` | The draft warning box | Policy pages |
+| `src/components/PlacesDocNotice.astro` | The source notice for game documents | Game document pages |
+
+### The page shell
+
+**File:** `src/layouts/Base.astro`
+**Full path:** `D:\NextStepStudios\next-step-studios-website\src\layouts\Base.astro`
+
+This file sets the browser tab title, the description, the share image, the favicons,
+the structured data and the list of pages in the `Ctrl+K` menu.
+
+**If you add a page and want it in `Ctrl+K`,** add one line to the `searchItems` list in
+this file. That is optional. The page works without it.
+
+---
+
+## 2.15 Styles
+
+| File | What it holds | Edit it when |
+| --- | --- | --- |
+| `src/styles/global.css` | Base styles, dark colours, layout, shared classes | Changing a colour, spacing or shared block |
+| `src/styles/theme.css` | Light-mode colours | Changing a colour (always with `global.css`) |
+| `src/styles/pages.css` | Page-specific layout and touch targets | Changing a page layout |
+| `src/styles/editorial.css` | Long-form document styling | Changing how policies and docs read |
+| `src/styles/print.css` | Print and PDF layout | Changing a printed document |
+
+### Classes you will see in page files
+
+| Class | What it does |
+| --- | --- |
+| `container` | Centres content and sets the page width |
+| `page-head` | The top block of a page |
+| `page-head-stack` | Stacks the eyebrow, heading and lede |
+| `eyebrow` | The small label above a heading |
+| `display display--page` | The large page heading |
+| `lede` | The intro paragraph |
+| `meta-bar` | The row of small facts under a heading |
+| `section` | A vertical block with spacing |
+| `section--flush` | A section with no top spacing |
+| `section-head` | A heading row with an optional label on the right |
+| `section-title` | A section heading |
+| `section-sub` | A section intro paragraph |
+| `panel` | A bordered box |
+| `panel--pad` | A panel with inner padding |
+| `card-grid` | A responsive grid of cards |
+| `split` | Two columns that stack on a narrow screen |
+| `prose` | Long-form text with correct spacing |
+| `label` | A small uppercase label |
+| `status status--dev` | A status badge (see [5.1](#51-status-values)) |
+| `btn`, `btn-primary` | A button |
+| `text-link` | An inline link |
+| `sr-only` | Text for screen readers only |
+
+### The theme rule
+
+Dark colours are defined once in `global.css`. `theme.css` restates every colour for
+light mode. If you change one, change the other.
+
+A misspelled token such as `var(--colour-ink)` does not raise an error. It quietly does
+nothing. Check the spelling.
+
+### The scoped-style rule
+
+Astro adds a hidden attribute to elements it renders. Elements created later by
+JavaScript do not get it, so a normal style rule skips them. Use `:global(...)` inside
+a rendered wrapper, as the status strip and the search suggestions do. Otherwise the
+style silently does nothing.
+
+---
+
+## 2.16 Data files
+
+| File | What it holds | Generated? |
+| --- | --- | --- |
+| `src/data/downloads.json` | Hand-written download entries | No. Edit it. |
+| `src/data/releases.json` | GitHub releases | Yes, by `npm run releases` |
+| `src/data/brand-assets.json` | The list of generated brand files | Yes, by `npm run brand` |
+| `src/data/places-left-behind-categories.json` | Game document categories | No. Edit with care. |
+| `src/data/places-left-behind-docs-source.json` | The game repository, commit and sync date | Yes, by `npm run docs:sync` |
+| `src/data/policy-snapshots/` | Recorded policy versions | Yes, by `npm run snapshot` |
+
+---
+
+## 2.17 Public folders
+
+Files in `public/` are copied to the site exactly as they are. They are not processed
+or renamed.
+
+| Folder | What is in it | Generated? |
+| --- | --- | --- |
+| `public/images/` | The hero and project covers | No. You add these. |
+| `public/fonts/` | The self-hosted font files | No |
+| `public/brand/` | Logo files, favicons, the brand ZIP | Yes, by `npm run brand` |
+| `public/downloads/` | Policy PDFs, the cheatsheet, the policy ZIP | Yes, by the build |
+| `public/og/` | Share cards | Yes, by `npm run og` |
+| `public/.well-known/` | Small verification files | No |
+| `public/status.json` | The bot's last status write | Yes, by the bot |
+
+**Do not edit** anything in `public/brand/`, `public/downloads/` or `public/og/`. The
+next build replaces it.
+
+---
+
+## 2.18 Scripts and commands
+
+### The scripts
+
+| File | What it does | Run it with |
+| --- | --- | --- |
+| `scripts/fetch-releases.mjs` | Reads GitHub releases into `releases.json` | `npm run releases` |
+| `scripts/verify-content.mjs` | Refuses to build if internal material leaked into content | `npm run build` |
+| `scripts/make-pdfs.mjs` | Builds the policy PDFs | `npm run pdfs` |
+| `scripts/make-cheatsheet.mjs` | Builds the command cheatsheet | `npm run cheatsheet` |
+| `scripts/make-brand-zip.mjs` | Builds the brand ZIP | `npm run brand:zip` |
+| `scripts/make-policy-zip.mjs` | Builds the policy ZIP | `npm run policies:zip` |
+| `scripts/make-brand-assets.mjs` | Builds the logo matrix, favicons and manifest | `npm run brand` |
+| `scripts/make-banners.mjs` | Builds the two page banners | `npm run banners` |
+| `scripts/make-og-pages.mjs` | Builds the share cards | `npm run og` |
+| `scripts/snapshot-policies.mjs` | Records policy versions | `npm run snapshot` |
+| `scripts/sync-places-left-behind-docs.mjs` | Copies the game documents | `npm run docs:sync` |
+| `scripts/status-publish.mjs` | Writes the status file | `npm run status` |
+
+### The commands
+
+```powershell
+npm install          # once, and after package changes
+npm run dev          # local preview at http://localhost:4321
+npm run build        # full production build into dist/
+npm run preview      # serve the built site
+npm run brand        # regenerate logo matrix, favicons, manifest, ZIP
+npm run banners      # regenerate the two page banners
+npm run og           # regenerate share cards
+npm run pdfs         # policy PDFs and command cheatsheet
+npm run policies:zip # complete policy set ZIP
+npm run snapshot     # record policy version snapshots
+npm run releases     # refresh the GitHub Releases manifest
+npm run docs:sync    # copy the game documents
+npm run contact      # local Node contact service
+npm run hash-password -- "password"            # Node scrypt hash
+npm run hash-password -- --worker "password"   # Worker PBKDF2 hash
+```
+
+### What `npm run build` actually does
+
+It runs these steps in order. If one fails, the build stops.
+
+1. Fetch GitHub releases.
+2. Check that no internal material is in `src/content/`.
+3. Build the policy PDFs.
+4. Build the command cheatsheet.
+5. Build the brand ZIP.
+6. Build the policy ZIP.
+7. Build the Astro site into `dist/`.
+
+---
+
+## 2.19 Server and configuration
+
+| File | What it is | Edit it? |
+| --- | --- | --- |
+| `astro.config.mjs` | Site address, static output, redirects | Only for a redirect or a domain change |
+| `tsconfig.json` | TypeScript settings | No |
+| `package.json` | Dependencies and commands | Only to add a command |
+| `package-lock.json` | Exact dependency versions | No. Do not delete it. |
+| `.gitignore` | Files Git must ignore | Rarely |
+| `.env.example` | The template for local settings | Yes, when a setting is added |
+| `.env` | Your real local settings | Yes, but never commit it |
+| `server/worker.mjs` | The deployed contact service | Only with care |
+| `server/index.mjs` | The local contact service | Only with care |
+| `server/hash-password.mjs` | Makes a password hash | No |
+| `.github/workflows/deploy.yml` | The GitHub Pages deployment | Rarely |
+
+### Redirects
+
+**File:** `astro.config.mjs`
+
+To move a page without breaking old links, add a line to the `redirects` block:
+
+```js
+'/old-address': '/new-address',
+```
+
+Then rename the page file. The old address now forwards to the new one.
+
+---
+
+# Part 3 — Advanced setup
+
+You do not need this part to change text, add a page or publish. Read it only when you
+touch the contact form, the secrets, the inbox, the assistant or the brand files.
+
+## 3.1 The contact form and the contact service
+
+The website is static. It cannot store a message by itself. A separate small service
+does that.
+
+| Part | What it is | Where it runs |
+| --- | --- | --- |
+| The form | A page on `/contact` | In the visitor's browser |
+| The service | A small program that stores messages | A Cloudflare Worker, outside this build |
+| The inbox | A private page that lists messages | The same Worker, at `/dashboard` |
+
+The form posts to the address in `PUBLIC_CONTACT_ENDPOINT`. The build reads that value
+once. If it is empty, the form shows its “not connected” state and offers the email
+address instead.
+
+### The deployed service
+
+```text
+https://next-step-studios-contact-wqep7k.freebuff.site
+```
+
+| Address | What it is |
+| --- | --- |
+| `/` | A short status page |
+| `/healthz` | A machine check: storage, session, email |
+| `/dashboard` | The private inbox |
+| `/api/contact` | Where the form posts |
+
+Publishing the website does **not** redeploy the Worker. They are separate.
+
+### The local service
+
+Use it only to test the form on your own computer. See
+[3.2](#32-env-and-secrets) for the settings, then:
+
+```powershell
+npm run contact
+```
+
+It stores messages in `server-data/messages.ndjson`. That folder is ignored by Git and
+is the only copy of the local inbox.
+
+---
+
+## 3.2 .env and secrets
+
+### The two files
+
+| File | What it is | Committed? |
+| --- | --- | --- |
+| `.env.example` | A template with names and safe example values | Yes |
+| `.env` | Your real local values | No. Git ignores it. |
+
+`.env.example` is public. Never put a real key in it.
+
+### Create `.env`
+
+1. Open the terminal in VS Code.
+2. Run one of these:
+
+   **PowerShell:**
 
    ```powershell
    Copy-Item .env.example .env
@@ -1512,541 +2054,184 @@ two files have the same variable names; `.env` holds the real values.
    cp .env.example .env
    ```
 
-4. In the Explorer, click `.env` (it may be hidden; if so, use **View → Explorer** and
-   look for it). If it is not visible, use **File → Open File…** and paste the full path.
-5. Edit the values after the `=` signs. Do not add spaces around `=`.
-6. Save with `Ctrl+S`.
-7. Confirm Git ignores it:
+3. Open `.env` and fill in the values. Do not add spaces around `=`.
+4. Save.
+5. Check that Git ignores it:
 
    ```powershell
    git status --short
    ```
 
-   `.env` should not appear. If it does, stop and check `.gitignore` before committing.
+   `.env` must not appear.
 
-### Which values to change
+### The values
 
-| Variable | What to put there | Can it stay empty? |
+| Variable | What it is | Can it stay empty? |
 | --- | --- | --- |
-| `PUBLIC_CONTACT_ENDPOINT` | The contact endpoint; the template uses the deployed service. Replace it with a local URL, or set it to an explicit empty value for the not-connected state. | No; an explicit empty value is a deliberate not-connected build |
-| `PORT` | Local Node service port, default `8787` | No, but the default is fine |
-| `DATA_DIR` | Local message folder, default `server-data` | No, but the default is fine |
-| `CONTACT_ALLOWED_ORIGIN` | The exact origin allowed to post; default is the GitHub Pages origin | No for local form tests |
-| `SESSION_SECRET` | A random 32+ character string; signs cookies and hashes IPs | Empty disables the local dashboard |
-| `ADMIN_PASSWORD_HASH` | A `scrypt:` hash for the Node service, or `pbkdf2:` for the Worker | Empty disables local dashboard login |
-| `CONTACT_WEBHOOK_URL` | Optional Discord/Slack webhook URL | Yes |
-| `CONTACT_RATE_LIMIT` | Messages per IP per 15 minutes, default `5` | Yes |
-| `RESEND_API_KEY` | Optional Resend key; without it messages are stored but not emailed | Yes |
-| `NOTIFY_EMAIL` | Where email copies go; if empty, the published contact address is used | Yes |
-| `MAIL_FROM` | Sender; empty means `onboarding@resend.dev` | Yes |
+| `PUBLIC_CONTACT_ENDPOINT` | Where the form posts | No. Empty means “not connected”. |
+| `PORT` | Local service port, default `8787` | The default is fine |
+| `DATA_DIR` | Local message folder, default `server-data` | The default is fine |
+| `CONTACT_ALLOWED_ORIGIN` | The one origin allowed to post | No, for local form tests |
+| `SESSION_SECRET` | A random 32+ character string | Empty disables the local dashboard |
+| `ADMIN_PASSWORD_HASH` | A password hash | Empty disables local login |
+| `CONTACT_WEBHOOK_URL` | Optional Discord or Slack webhook | Yes |
+| `CONTACT_RATE_LIMIT` | Messages per address per 15 minutes | Yes |
+| `RESEND_API_KEY` | Optional email key | Yes |
+| `NOTIFY_EMAIL` | Where email copies go | Yes |
+| `MAIL_FROM` | The sender address | Yes |
 
-The variable **names** must stay exactly as written; do not rename them.
+Do not rename a variable. The code reads these exact names.
 
-### Generate a session secret
+### Make a session secret
 
 ```powershell
 node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 ```
 
-Copy the output after `SESSION_SECRET=`. Do not reuse a password. Rotating this value
-signs every existing session out, which is the intended effect if a cookie may have
-leaked.
+Paste the output after `SESSION_SECRET=`. Do not reuse a password.
 
-### `.env` is not the deployed configuration
+### Who reads what
 
-- **GitHub Pages** does not read `.env`. The deploy workflow supplies `SITE_URL` and
-  `BASE_PATH`.
-- **The deployed Worker** does not read `.env`. Its values are **Sites → Next Step
-  Studios Contact → Secrets**.
-- **The local Node service** reads `.env` when `npm run contact` starts. This loader was
-  added so the file is actually used; a missing `.env` is fine if the real values are in
-  the environment.
-- **The website build** reads only `PUBLIC_CONTACT_ENDPOINT`.
+| Place | Reads `.env`? | Where its values live |
+| --- | --- | --- |
+| GitHub Pages build | No | `SITE_URL` and `BASE_PATH` from the workflow |
+| The website build | Only `PUBLIC_CONTACT_ENDPOINT` | `.env` or the shell |
+| The deployed Worker | No | Sites → Next Step Studios Contact → Secrets |
+| The local Node service | Yes | `.env` |
 
-Putting `RESEND_API_KEY` in `.env` alone will not make the live form send email. Set it
-on the Worker and redeploy.
+Putting `RESEND_API_KEY` in `.env` does not make the live form send email. Set it on the
+Worker and redeploy.
 
-### Add the Resend key to the live form
+### If you commit a secret by accident
 
-The key is **not a file** and has no path on the D: drive. It is a secret on the contact
-Worker. GitHub Pages only serves static files; it cannot run `server/worker.mjs` or send
-email. The separate Worker does that. The live Worker is already deployed; publishing
-the website does not redeploy it, and the live form does not need a Worker file on your
-computer. The source already reads the key; no website file needs to change. The Worker
-source is:
-
-```text
-D:\NextStepStudios\next-step-studios-website\server\worker.mjs
-```
-
-Do not put the key inside that file.
-
-1. Open the Freebuff Sites project **Next Step Studios Contact → Secrets**.
-2. Add a secret named exactly `RESEND_API_KEY`.
-3. Paste the key as the value and save. Do not add quotes around it.
-4. Redeploy the contact Worker from the Sites project. A saved secret does not change a
-   Worker that is already running.
-5. Open
-   <https://next-step-studios-contact-wqep7k.freebuff.site/healthz> and check the `email`
-   field. It should say `"configured"`. If it still says `"not configured"`, the secret
-   name is wrong, the value is empty, or the Worker was not redeployed.
-
-`NOTIFY_EMAIL` is optional: when empty, the published contact address is used.
-`MAIL_FROM` is optional: when empty, Resend's `onboarding@resend.dev` sender is used.
-Messages are stored even when email is not configured, so a missing key never loses a
-message.
-
-For **local Node testing only**, the exact file is:
-
-```text
-D:\NextStepStudios\next-step-studios-website\.env
-```
-
-Add the line `RESEND_API_KEY=` and paste the key after `=`. That file is ignored by Git
-and is never part of the GitHub Pages build. Do not put the live key in `.env.example`,
-`README.md`, `EDITING.md`, a commit or chat.
-
-### If you accidentally commit a secret
-
-1. Treat the secret as compromised. Revoke or rotate it immediately:
-   - Resend: delete the key and create a new one.
-   - Discord webhook: delete the webhook and create a new one.
-   - `SESSION_SECRET`: generate a new one; all sessions are invalidated.
-   - Admin password: reset it with the steps in section 16.
-2. Remove the file from the working tree and from Git tracking:
+1. Treat it as public. Revoke or rotate it first:
+   - Resend: delete the key, make a new one.
+   - Discord webhook: delete it, make a new one.
+   - `SESSION_SECRET`: make a new one. All sessions end.
+   - Admin password: reset it. See [3.3](#33-the-admin-inbox).
+2. Remove it from Git:
 
    ```powershell
    git rm --cached .env
    git commit -m "Remove accidentally committed environment file"
    ```
 
-3. Removing it from the latest commit does **not** remove it from history. If the
-   repository is public, assume the value is public. For a thorough removal, use
-   `git filter-repo` (or GitHub's secret-removal guidance) and force-push only after
-   coordinating with everyone who has a clone. Rotating the secret is the step that
-   actually protects the service.
-4. Check GitHub → the repository → **Settings → Code security** for secret-scanning
-   alerts. Follow their instructions.
-
-### Never put real values in `.env.example`
-
-`.env.example` is public. Keep placeholders or empty values there. The real values belong
-in `.env` (local) or in the host's secret store (deployed).
+3. Removing it from the latest commit does not remove it from history. Rotating the
+   secret is the step that actually protects the service.
 
 ---
 
-## 18. Run the contact service locally
+## 3.3 The admin inbox
 
-The deployed site uses the Cloudflare Worker. You only need the local Node service if you
-are testing the form or the inbox on your own computer.
+The admin panel is **not** a page editor and **not** a content system. It is the
+private inbox for messages sent through the contact form.
 
-1. Create `.env` as in section 17.
-2. Set these values:
+### Where it is
 
-   ```dotenv
-   PUBLIC_CONTACT_ENDPOINT=http://localhost:8787/api/contact
-   CONTACT_ALLOWED_ORIGIN=http://localhost:4321
-   SESSION_SECRET=<a random 32+ character string>
-   ADMIN_PASSWORD_HASH=<a scrypt: hash from npm run hash-password>
-   ```
+```text
+https://next-step-studios-contact-wqep7k.freebuff.site/dashboard
+```
 
-3. Start the service in one terminal:
+It is not linked from the public site and it asks search engines to ignore it.
+
+### First-time setup
+
+1. Open the dashboard address in a normal browser window.
+2. If no password is set, the page shows **First run** with two password fields.
+3. Choose a password of **12 to 200 characters**. Use a password manager.
+4. Enter it twice and submit.
+5. Only a hash is stored. The password itself is not stored and cannot be read back.
+6. The setup screen refuses to run again once a password exists.
+
+If the page says **“This inbox already has a password”**, setup is done. Use the sign-in
+form.
+
+### Sign in and out
+
+1. Open the dashboard address.
+2. Enter the password.
+3. A successful sign-in sets a cookie that lasts **8 hours**.
+4. Click **Sign out** when you finish. On a shared computer, do not rely on the expiry.
+
+### What the inbox can do
+
+- Read every stored message.
+- Mark a message **new**, **read** or **done**.
+- Delete one message, after a confirmation. This cannot be undone.
+- Download every message as a JSON file.
+- Sign out.
+
+It cannot edit pages, upload images, change policies, create users or reset its own
+password through a screen.
+
+### Reset the deployed password
+
+**Option A — set a new hash as a Worker secret.**
+
+1. Run:
 
    ```powershell
-   npm run contact
+   npm run hash-password -- --worker "your new password"
    ```
 
-   It prints the local address and whether the dashboard is configured. A message about a
-   missing `RESEND_API_KEY` is expected; messages are still stored.
+2. Copy the whole line, which starts with `pbkdf2:`.
+3. Open Sites → **Next Step Studios Contact → Secrets**.
+4. Set `ADMIN_PASSWORD_HASH` to that line.
+5. Redeploy the Worker.
+6. Sign in with the new password.
 
-4. Start the website in a second terminal:
+**Option B — clear the stored hash in D1.**
 
-   ```powershell
-   npm run dev
-   ```
+Do this only if Option A is unavailable and no `ADMIN_PASSWORD_HASH` secret is set.
 
-   The site reads `PUBLIC_CONTACT_ENDPOINT` when it starts, so restart it after changing
-   that value.
-
-5. Open `http://localhost:4321/contact`, send a test message, then open
-   `http://localhost:8787/dashboard` and sign in with the password you hashed.
-6. Stop both with `Ctrl+C`.
-
-The local service stores messages in `server-data/messages.ndjson`. That folder is
-gitignored and is the only copy of the local inbox; back it up if the messages matter.
-
----
-
-## 19. Test, build and publish
-
-### Before you build
-
-- Save every changed file.
-- Check the terminal for red errors from `npm run dev`.
-- Check `git status` to see what changed. Do not stage `.env`, `server-data`, `dist` or
-  `node_modules`.
-
-### Build
-
-```powershell
-npm run build
+```sql
+DELETE FROM settings WHERE key = 'admin_password_hash';
 ```
 
-This runs the release fetch, content guard, PDFs, cheatsheet, brand ZIP and Astro build.
-It writes `dist/`. A successful build is the minimum check for every change.
+This deletes only the password. It does not delete messages. Do not run `DROP TABLE`.
 
-If the build changes PDFs or the brand ZIP because their timestamps or inputs changed,
-that is normal; commit the regenerated files with the source change. If the build changes
-files you did not intend to touch, inspect the diff before committing.
+### If you cannot sign in
 
-### Preview the built site
-
-```powershell
-npm run preview
-```
-
-Open the printed address and check the changed page. Stop with `Ctrl+C`.
-
-### Check mobile and icons
-
-1. Open the site in your browser and press `F12` to open Developer Tools.
-2. Press `Ctrl+Shift+M` to switch on the device toolbar, then choose a phone size
-   such as **390 × 844**.
-3. Check `/`, `/links`, `/contact` and `/press`. There should be no sideways scrolling,
-   the ☰ menu should open, the banner should fit the column and the text should not be
-   clipped.
-4. Check the browser tab at normal size. Open a new incognito window if the old favicon
-   is cached; the tab should show the ninja face, not the old full lockup.
-5. Run `npm run build` again after any fix. Do not publish with a horizontal scrollbar or
-   an image that is stretched.
-
-### Publish to GitHub Pages
-
-1. Open **Source Control** in VS Code (`Ctrl+Shift+G`).
-2. Review the changed files. Stage only the files that belong to this change.
-3. Write a short commit message, for example `Fix official links and favicon`.
-4. Commit, then **Sync Changes** / **Push** to `main`.
-5. Open the repository's **Actions** tab. The `Deploy` workflow should run.
-6. Wait for the green check. Open <https://next-step-studios-official.github.io/> and
-   check the changed page. Hard-refresh (`Ctrl+F5`) if a favicon or image looks old.
-
-Only `main` publishes. A push to another branch runs no deployment.
-
-### If the Actions build fails
-
-1. Open the failed run and expand the failing step.
-2. The error is usually the same one `npm run build` gives locally. Reproduce it locally
-   first.
-3. Common causes: a missing image path, invalid frontmatter, an unescaped apostrophe in a
-   JavaScript string, or a Node version mismatch.
-4. Fix the source, run `npm run build` again, commit, and push.
+1. **Wrong address?** It must be the `...freebuff.site/dashboard` address.
+2. **Wrong password?** The service cannot recover it. Use a reset above.
+3. **Too many attempts?** Login allows 10 attempts per 15 minutes. Wait.
+4. **“Not configured”?** Open `/healthz` and check `storage`, `session` and `dashboard`.
+5. **Cookie does not stick?** The cookie is `Secure`, so the page must be opened over
+   HTTPS. Check that cookies are allowed.
+6. **Still locked out?** Use a reset above.
 
 ---
 
-## 20. Troubleshooting
+## 3.4 The Step assistant
 
-### `npm` is not recognised
+**Name:** Step. **Where:** the floating button at the bottom right of every page.
 
-Install Node.js LTS from <https://nodejs.org/en/download>, close VS Code, reopen it, and
-run `node --version`. This project needs 20.12 or newer.
+Step is **not** a language model. It is a local matcher. It reads two files from the
+same site, scores the question against a list of facts, and shows the best answer. No
+question is sent anywhere.
 
-### `npm install` fails
+### How an answer is made
 
-- Check the internet connection.
-- Delete `node_modules` and run `npm install` again. Do not delete `package-lock.json`.
-- On Windows, close any program holding a file in `node_modules` (an editor or a running
-  dev server) and retry.
+1. Opening the panel fetches `/assistant-facts.json` and `/search-index.json`.
+2. `src/lib/assistant.ts` cleans the question, handles common typos, and scores it
+   against the facts.
+3. The answer is shown as plain text, with links and a **Copy** button.
+4. Up to three **Continue with** chips may follow. They are curated questions.
+5. If nothing matches, Step says it does not know and offers Search and Contact.
 
-### Port 4321 is already in use
-
-Stop the other dev server with `Ctrl+C`. If you cannot find it, start on another port:
-
-```powershell
-npm run dev -- --port 4322
-```
-
-### The page is a 404
-
-- Check the file is in `src/pages/` and the filename matches the URL.
-- Dynamic routes need a matching content entry (for example `/projects/next-step-bot`
-  needs `src/content/projects/next-step-bot.md`).
-- `/social` intentionally redirects to `/links`.
-- If it works locally but not on GitHub Pages, check the build output and the Actions log;
-  a page that failed to build will not exist.
-
-### An image is broken
-
-- A path beginning with `/` is relative to `public/`.
-- Check the exact filename and extension. GitHub Pages is case-sensitive.
-- If the image is in `src/assets/`, it must be imported, not referenced as `/src/...`.
-- Rebuild after adding a file; the dev server usually picks it up, but the production
-  build is the real test.
-
-### The layout jumps when an image loads
-
-The `width` and `height` attributes do not match the real image. Update them to the actual
-pixel dimensions. Do not remove them.
-
-### The favicon did not change
-
-Browsers cache favicons. Open a new incognito window, or hard-refresh. Check the generated
-file directly at `/brand/favicon-32.png`. If that file is correct, the browser cache is
-the problem.
-
-### The contact form says it is not connected
-
-`PUBLIC_CONTACT_ENDPOINT` is empty at build time. Set it to the deployed service URL (or
-your local service), restart `npm run dev` / rebuild. The default when the variable is
-unset is the deployed service; an explicitly empty value means “not connected”.
-
-### The form returns an error
-
-- Check `/healthz` on the contact service.
-- `storage: missing` means the D1 binding is missing.
-- `session: missing` means `SESSION_SECRET` is missing; the dashboard cannot work.
-- `email: not configured` is not an error; messages are still stored.
-- A CORS/origin error means the site's origin is not in `ALLOWED_ORIGINS` (Worker) or does
-  not match `CONTACT_ALLOWED_ORIGIN` (Node).
-- A 429 means the rate limit was reached; wait for the retry time.
-
-### The dashboard will not load
-
-Open `/healthz` and `/api/state` directly. `configured: false` means no admin hash has
-been set; use the first-run screen. `dashboard: incomplete` means D1 or `SESSION_SECRET`
-is missing. See section 16 for the full checklist.
-
-### The build fails in `verify-content`
-
-Internal material has leaked into `src/content/`. Remove it. Do not edit the guard to
-make it pass.
-
-### A policy PDF is stale
-
-The build regenerates PDFs. If your PDF viewer shows an old copy, open it in a new tab or
-clear the cache. Confirm the file timestamp under `public/downloads/` changed.
-
-### `npm run brand` says the source is missing
-
-The script reads the logo from the bot project. Check the path in
-`scripts/make-brand-assets.mjs`, or set `BRAND_SOURCE` to the full path of
-`Next_StepStudios_Logo.png` and run it again. Do not replace the source with a random
-image.
-
-### A change appears on one page but not another
-
-The value is probably duplicated. Search the whole project with `Ctrl+Shift+F` for the old
-text. Prefer changing the shared module (`src/lib/...`) so every page follows.
-
----
-
-## 21. File map and commands
-
-### Important files
-
-Every path in this table is relative to `D:\NextStepStudios\next-step-studios-website`. The
-full paths for the policy filter and breadcrumb files are at the top of this guide.
-
-| Path | What it is |
-| --- | --- |
-| `src/pages/` | Every route |
-| `src/layouts/Base.astro` | Page shell, metadata, favicons, schema |
-| `src/styles/theme.css` | Light palette and light-only surface overrides |
-| `src/components/Header.astro` | Desktop and mobile navigation |
-| `src/components/Breadcrumbs.astro` | Breadcrumb path above policy, project, module and devlog detail pages |
-| `src/pages/policies/index.astro` | Policy hub, search and scope/status filters |
-| `src/pages/downloads/index.astro` | Download catalogue, category chips and platform/type/search filters |
-| `src/pages/projects/index.astro` | Project list, search, status/category filters and sort |
-| `src/pages/projects/[slug].astro` | Project detail page and gallery placement |
-| `src/components/ProjectGallery.astro` | Project pictures, square thumbnails, counter and larger viewer |
-| `src/content/projects/places-left-behind.md` | Places Left Behind copy, status and gallery list |
-| `src/pages/docs/places-left-behind/` | Game documentation index and one page per source document |
-| `src/content/places-left-behind-docs/` | Generated game document copies; refresh with `npm run docs:sync` |
-| `src/lib/placesDocs.ts` | Game documentation categories, statuses, paths and counts |
-| `scripts/sync-places-left-behind-docs.mjs` | Read-only importer from the game repository |
-| `PLACES_LEFT_BEHIND_EDITING.md` | Standalone guide to the Places Left Behind page and its pictures |
-| `src/styles/global.css` | Base styles, dark tokens and the shared filter note |
-| `src/styles/pages.css` | Page-specific layout and shared touch-target rules |
-| `src/components/Footer.astro` | Footer navigation and contact |
-| `src/components/Assistant.astro` | Floating Step launcher, chat panel and local loader |
-| `src/lib/assistant.ts` | Step's local question matcher, topics and page starters |
-| `src/pages/step.astro` | Public guide to what Step can and cannot answer |
-| `src/pages/search.astro` | Full-text search, filters and typo suggestions |
-| `src/pages/changelog.astro` | Changelog page and its onward links |
-| `src/pages/links.astro` | Official links directory and its site links |
-| `src/pages/team.astro` | Team list and contact links |
-| `src/pages/assistant-facts.json.ts` | Curated public facts used by Step |
-| `src/pages/search-index.json.ts` | Full-text index used by Search and Step |
-| `src/lib/site.ts` | Studio name, operator, email, canonical URL |
-| `src/lib/links.ts` | Official links and social accounts |
-| `src/lib/discord.ts` | Discord invite and channel ids |
-| `src/lib/commands.ts` | Slash commands and groups |
-| `src/lib/modules.ts` | Bot modules and statuses |
-| `src/lib/contributors.ts` | Team list and counts |
-| `src/content/projects/` | Project Markdown |
-| `src/content/devlog/` | Devlog Markdown |
-| `src/content/policies/bot/` | Discord bot policy Markdown |
-| `src/content/policies/website/` | Website policy Markdown |
-| `src/data/downloads.json` | Manual download catalogue |
-| `src/assets/brand/logo-mark.png` | Generated head mark for header/footer |
-| `src/assets/banners/` | Page banners |
-| `public/images/` | Hero and project covers |
-| `public/brand/` | Generated logo matrix and favicons |
-| `public/downloads/` | Generated PDFs, brand ZIP and policy ZIP |
-| `public/og/` | Generated share cards |
-| `server/worker.mjs` | Deployed contact service |
-| `server/index.mjs` | Node contact service |
-| `.env.example` | Local environment template |
-| `astro.config.mjs` | Static output and canonical site |
-| `.github/workflows/deploy.yml` | GitHub Pages deployment |
-
-### Theme tokens
-
-Dark values are defined once in `src/styles/global.css`; `src/styles/theme.css` restates every
-colour for light mode. Use an existing token rather than a raw colour, and check the spelling:
-an undefined `var(--…)` does not raise an error, it quietly makes that declaration invalid.
-For surfaces, `--color-surface` is the main panel fill and `--color-surface-2` is the quieter
-tint used for headers and nested areas. The body face is `--font-sans`.
-
-Astro adds a scope attribute to elements it renders at build time. Elements created later
-in JavaScript do not get that attribute, so a normal scoped selector will skip them. Use a
-`:global(...)` selector inside a rendered wrapper, as the Status strip and Search suggestion
-do; otherwise the styles silently do nothing.
-
-**Full paths:** `D:\NextStepStudios\next-step-studios-website\src\styles\global.css` and
-`D:\NextStepStudios\next-step-studios-website\src\styles\theme.css`
-
-### Commands
-
-```powershell
-npm install          # once, and after package changes
-npm run dev          # local preview at http://localhost:4321
-npm run build        # full production build into dist/
-npm run preview      # serve dist/
-npm run brand        # regenerate logo matrix, favicons, manifest, ZIP
-npm run banners      # regenerate the two page banners
-npm run og           # regenerate share cards
-npm run pdfs         # policy PDFs and command cheatsheet
-npm run policies:zip # complete policy set ZIP
-npm run snapshot     # record policy version snapshots
-npm run releases     # refresh the GitHub Releases manifest
-npm run contact      # local Node contact service
-npm run hash-password -- "password"            # Node scrypt hash
-npm run hash-password -- --worker "password"   # Worker PBKDF2 hash
-```
-
----
-
-## 22. Future accounts and the game launcher
-
-These are plans, not features. Nothing in this section is implemented, and the site must
-not advertise it as available.
-
-### What is deliberately not here
-
-- No registration, login, profile or user database on the website.
-- No account system in the contact service.
-- No tokens in browser storage.
-- No OAuth client or identity provider.
-- No game launcher or download authentication.
-
-### Decisions worth making now
-
-These keep the future option open without building it prematurely:
-
-1. **Keep the static site and the API separate.** The website is static HTML; the contact
-   service is a separate Worker. A future account service should be a third, separate
-   service. Do not turn the Astro build into a server just to add accounts.
-2. **Keep the `/api` boundary.** The contact form already talks to `/api/contact`. A
-   future account API should use its own versioned path (`/api/v1/...`) rather than
-   mixing sessions into page routes.
-3. **Use opaque user IDs.** If accounts arrive, give each user a stable internal ID and
-   never use an email address or a Discord handle as the database key. People change
-   both.
-4. **Hash passwords with a current algorithm.** The admin service already uses PBKDF2 in
-   the Worker and scrypt in Node. A user account service should use Argon2id or the
-   platform's recommended password hash, with a per-user salt and a sensible work factor.
-5. **Use HttpOnly, Secure, SameSite cookies.** Do not put a session token in
-   `localStorage`. The admin cookie is the model: signed, HttpOnly, eight-hour expiry.
-6. **Separate the admin identity from user identities.** The operator's inbox password
-   must never become a user account or a game-launcher login.
-7. **Plan data ownership and deletion before storing user data.** Decide what is stored,
-   why, where, for how long and how a deletion request is handled. The privacy notice must
-   describe it before the feature ships.
-8. **Do not trust the launcher.** A desktop launcher is a public client; anything shipped
-   in it can be extracted. Authentication and entitlement checks belong on a server, not
-   in client-side flags.
-9. **Choose the account provider later.** A self-hosted email/password system, Discord
-   OAuth, or a managed identity service are all viable. The decision can wait until the
-   launcher's requirements are known; the boundary above keeps it reversible.
-10. **Keep the domain stable.** Cookies, OAuth callbacks and launcher API URLs all depend
-    on a stable origin. Decide on the final domain before launching accounts.
-
-### What can safely wait
-
-- The account database engine.
-- The identity provider.
-- Email verification and password reset flows.
-- Profile fields and avatars.
-- Launcher entitlement rules.
-- Social login.
-
-Do not add placeholder login buttons, “coming soon” account pages or fake user counts.
-The honest state is that accounts do not exist yet, and the site already says so.
-
----
-
-## 23. Step, the local assistant
-
-**Name:** Step. **Where:** the floating button in the bottom-right corner of every page.
-It answers questions about the studio from the site's public content.
-
-Step is **not a neural language model**. It is a deterministic local retrieval assistant:
-no API key, no cloud AI, no account, and no conversation storage. It is deliberately
-built this way so the site can keep its “no tracking, no third parties” promise.
-
-### How an answer is produced
-
-1. Opening the panel fetches two same-origin static files:
-   - `/assistant-facts.json` — curated facts about the studio, projects, policies, team
-     and links, generated at build time;
-   - `/search-index.json` — the same full-text index used by the Search page.
-2. `src/lib/assistant.ts` normalises the question, handles common abbreviations and
-   one-character typos, expands a small explicit synonym list, scores it against the
-   facts, then searches the index for longer-tail questions.
-3. The answer is displayed as plain text, with links to the relevant public page and a
-   **Copy** button. After an answer, Step may show up to three **Continue with** chips.
-   They are curated questions tied to that fact (or a sensible fallback), and clicking
-   one submits it locally exactly as if it had been typed. They are not a separate
-   service and are not stored.
-4. Before a question, the panel shows starters chosen for the current page (commands on
-   `/commands`, policies on a policy page, and the studio basics elsewhere). The
-   **Topics** button opens the full curated topic menu. Neither list is stored.
-5. If nothing is relevant, Step says it does not know and offers **Search** and
-   **Contact** instead of inventing an answer.
-
-The public `/step` page explains the same behaviour, and the home page has a small
-demo that opens the panel with a sample question. Both are ordinary site pages; no
-additional service is involved.
-
-No question is sent to an AI service or an API. The only requests are for the two static
-files above, and those requests contain no question text. There is no `localStorage` or
-cookie for the conversation; it exists in the open tab and resets on reload.
-
-### Files
+### The files
 
 | File | Purpose |
 | --- | --- |
-| `src/components/Assistant.astro` | Launcher, panel, messages, follow-up chips, loading and keyboard behaviour |
-| `src/lib/assistant.ts` | Tokenising, fact scoring, index search, answer templates and fallback follow-ups |
-| `src/pages/assistant-facts.json.ts` | The curated facts; generates `/assistant-facts.json` |
-| `src/pages/search-index.json.ts` | The shared full-text index; generates `/search-index.json` |
-| `src/layouts/Base.astro` | Renders `<Assistant />` once on every page |
-| `src/pages/step.astro` | Public guide: topics, limits and local-only behaviour |
-| `src/content/policies/website/privacy.md` | Explains the assistant's local-only behaviour |
+| `src/components/Assistant.astro` | The button, panel, messages and keyboard behaviour |
+| `src/lib/assistant.ts` | Matching, scoring, answers and fallbacks |
+| `src/pages/assistant-facts.json.ts` | The facts |
+| `src/pages/search-index.json.ts` | The shared search index |
+| `src/pages/step.astro` | The public guide |
 
 ### Add or change an answer
 
-Open `src/pages/assistant-facts.json.ts` and find the `facts` array. A fact looks like:
+Open `src/pages/assistant-facts.json.ts` and find the `facts` list.
 
 ```ts
 fact(
@@ -2059,83 +2244,461 @@ fact(
 ),
 ```
 
-- `id` — unique, lowercase and stable. Do not reuse an existing id.
-- `title` — the short label; it is also used for matching.
-- `aliases` — real questions a visitor might type. Add several.
-- `answer` — plain text only. It is inserted with `textContent`, so HTML is not rendered.
-- `links` — public site routes or public HTTPS URLs. Do not add a private channel,
-  token, password or internal document.
-- `priority` — 0–10; higher wins when two facts are equally relevant. Use 7–10 for
-  important studio facts, 0–3 for narrow references.
+| Part | Rule |
+| --- | --- |
+| `id` | Unique, lowercase, stable |
+| `title` | Short label, also used for matching |
+| `aliases` | Real questions a visitor might type. Add several. |
+| `answer` | Plain text only. HTML is not rendered. |
+| `links` | Public pages or public HTTPS addresses only |
+| `priority` | 0–10. Higher wins a tie. |
 
-Keep every answer traceable to a public page. If the underlying project, policy or team
-fact changes, change the source content or the fact as well; never leave the assistant
-claiming something the page no longer says. The full-text index already covers policies,
-projects, devlog entries, commands, modules, FAQ entries, roadmap items and glossary
-terms, so those do not need a separate fact unless the common answer needs a direct
-summary.
-
-Follow-up chips come from the `FOLLOW_UPS` object at the top of the same file, keyed by
-the fact `id`. Keep two or three per important fact, phrase them as questions, and make
-sure the public pages can answer each one. A link or claim that is not answerable is
-worse than showing no chip. Dynamic facts (projects, policies, FAQ entries, devlog
-entries and social accounts) use the generic fallback unless you add an entry for their
-generated id.
+Keep every answer traceable to a public page. If the page changes, change the fact.
 
 ### Test Step
 
-1. Run `npm run dev` and open `http://localhost:4321/`.
-2. Open **Ask Step** in the bottom-right. Ask the suggested questions.
-3. Use **Topics** to open the menu, ask one of its questions, then close and reopen the
-   menu. The starters should stay hidden after a question and return with **New**.
-4. After an answer, click one of the **Continue with** chips. It should submit that
-   question and replace the old chips. Check that every chip is answerable from the
-   public site rather than a dead end. Use **Copy** and confirm the clipboard text is the
-   answer, not the source label.
-5. Ask something the public pages do not cover, for example “What is your favourite
-   colour?”. It should say it does not know, with Search and Contact links.
-6. Ask a policy question and a command question. Check the links open the right page.
-7. Open DevTools → Network, clear the log, then open Step. The only new requests should
-   be `/assistant-facts.json` and `/search-index.json`; there should be no external AI
-   request.
-8. Reload the page. The conversation should be gone. Check DevTools → Application →
-   Local Storage: Step should not have added a key.
-9. At a 390 × 844 viewport, the panel should fit without sideways scrolling, and
-   `Escape` or the ✕ button should close it. Follow-up chips must wrap rather than
-   overflow.
-10. Switch to light theme. The panel must be white with dark text; the home hero must
-    stay readable over its artwork; and the hero, HUD and footer must not use the
-    dark-only surfaces.
-11. On the home page at 390 and 320 wide, Step is a compact icon at the bottom right and
-    the HUD labels, values and clock stay clear of it.
-12. With Step closed, tap a footer link near the bottom edge. The `.step-root` wrapper
-    deliberately has `pointer-events: none`; only the launcher and panel should receive
-    taps.
-13. Run `npm run build` before publishing. A successful build is the check for the facts
-    route and the bundled script.
+1. Run `npm run dev` and open the site.
+2. Open **Ask Step** and ask the suggested questions.
+3. Ask something the site does not cover. It should say it does not know.
+4. Open DevTools → Network. The only new requests should be the two JSON files.
+5. Reload. The conversation should be gone.
 
 ### What not to do
 
-- Do not add an OpenAI, Anthropic, Google or other model API call. There is no API key
-  for Step, and the site's privacy notice says there is no third-party AI request.
-- Do not put the question in a URL, log it, or save it to `localStorage`, a cookie or the
-  contact service.
-- Do not render the answer with `innerHTML`; the current code uses `textContent` so page
-  content cannot inject markup.
-- Keep `Assistant.astro`'s style block marked `is:global`. Messages, copy buttons,
-  follow-up chips and dynamically rendered starters are created after Astro adds its
-  scoped-style attribute, so a normal scoped style would not reach them. Every selector
-  in that block is namespaced with `step-`.
-- Do not rely on the `hidden` attribute alone for an element whose CSS sets `display`;
-  add a matching `[hidden] { display: none }` rule. The panel, starters, topic menu and
-  search suggestions each have one for this reason.
-- Do not include private bot configuration, private Discord channel URLs, credentials or
-  internal notes in `assistant-facts.json.ts` or `search-index.json.ts`.
+- Do not add an AI service or an API key.
+- Do not log, store or put the question in a URL.
+- Do not render the answer as HTML.
+- Do not put private channel addresses or credentials in the facts.
 
-### If Step gives a stale or missing answer
+---
 
-- Rebuild with `npm run build`. The facts file is generated at build time.
-- Hard-refresh the browser if the panel was already open; the loader requests both JSON
-  files with `cache: 'no-cache'`.
-- If a new topic is missing, add a fact with several aliases. If a page exists but the
-  answer is vague, add a specific fact rather than making the search index larger.
+## 3.5 Regenerate the brand, banners and share cards
+
+The logo files are generated from one master image. Do not hand-edit the generated
+copies.
+
+### The commands
+
+```powershell
+npm run brand     # logo matrix, favicons, manifest, brand ZIP
+npm run banners   # the two page banners
+npm run og        # the share cards
+```
+
+### The master image
+
+The script reads the logo from the bot project:
+
+```text
+D:\NextStepStudios\DiscordBots\PrivateBots\NextStepStudioBot\images\server_logo\Next_StepStudios_Logo.png
+```
+
+If the file is elsewhere, set `BRAND_SOURCE` first:
+
+```powershell
+$env:BRAND_SOURCE = 'D:\path\to\Next_StepStudios_Logo.png'
+npm run brand
+```
+
+### Where the logo appears
+
+| Place | File |
+| --- | --- |
+| Header | `src/assets/brand/logo-mark.png` at 32 × 32 |
+| Footer | The same mark at 34 × 34 |
+| Browser tab | `public/brand/favicon-16.png`, `-32`, `-64`, `public/favicon.svg` |
+| Apple icon | `public/brand/apple-touch-icon.png` |
+| Press page | `public/brand/press/` |
+| Banners | `src/assets/banners/` |
+| Share cards | `public/og/` |
+
+### If the logo is ever replaced
+
+1. Put the new master image in the bot folder, or set `BRAND_SOURCE`.
+2. In `scripts/make-brand-assets.mjs`, find the retired-mark block. Copy the old master
+   into `public/brand/archive/` under a dated name, and update that block instead of
+   deleting the old files.
+3. Run `npm run brand`, `npm run banners`, `npm run og`.
+4. Update the wording on `/press` if it describes the old mark.
+5. Run `npm run build`.
+6. Check every page that shows the logo, the browser tab and the brand ZIP.
+
+---
+
+## 3.6 GitHub Releases
+
+**Script:** `scripts/fetch-releases.mjs`
+**Output:** `src/data/releases.json` (generated; do not edit)
+
+1. Set `RELEASE_REPOS` in `.env` to a comma-separated list:
+
+   ```dotenv
+   RELEASE_REPOS=Owner/repo,Owner/repo2
+   ```
+
+2. Optionally set `GITHUB_TOKEN` to avoid the anonymous rate limit.
+3. Run:
+
+   ```powershell
+   npm run releases
+   ```
+
+The ten most recent releases are recorded. Builds belong on GitHub Releases, not in
+this repository. `npm run build` refreshes the list automatically.
+
+---
+
+## 3.7 The live status feed
+
+The status page reads a small JSON file that the bot writes every five minutes.
+
+**The file:** `public/status.json`
+**The reader:** `src/lib/status.ts` and `src/pages/status.astro`
+
+```json
+{
+  "schema": 1,
+  "generatedAt": "2026-12-09T12:00:00.000Z",
+  "bot": { "online": true, "latencyMs": 42, "version": "1.0.0" },
+  "checks": [{ "t": "2026-12-09T12:00:00.000Z", "online": true, "ms": 42 }]
+}
+```
+
+| Rule | Value |
+| --- | --- |
+| Expected write | Every 5 minutes |
+| Shown as stale after | 10 minutes |
+| History window | 24 hours |
+
+A status-only commit does not trigger a rebuild. The deploy workflow ignores
+`public/status.json` on purpose.
+
+If the feed cannot be read, the page says so and shows the copy published with the
+build. It never invents a green dot.
+
+---
+
+## 3.8 Future accounts and the game launcher
+
+These are plans, not features. Nothing here is built. The site must not advertise it.
+
+### What is deliberately absent
+
+- No registration, login, profile or user database.
+- No account system in the contact service.
+- No tokens in browser storage.
+- No OAuth client.
+- No game launcher or download authentication.
+
+### Decisions worth keeping
+
+1. **Keep the static site and the API separate.** A future account service is a third
+   service, not a server added to this build.
+2. **Keep the `/api` boundary.** A future account API uses its own versioned path.
+3. **Use opaque user IDs.** Never use an email address or a Discord handle as a key.
+4. **Hash passwords with a current algorithm.** Argon2id or the platform default.
+5. **Use HttpOnly, Secure, SameSite cookies.** Never `localStorage` for a session.
+6. **Keep the admin identity separate** from user identities.
+7. **Plan data ownership and deletion** before storing user data. The privacy notice
+   must describe it first.
+8. **Do not trust the launcher.** Entitlement checks belong on a server.
+9. **Choose the account provider later.** The boundary above keeps it reversible.
+10. **Keep the domain stable.** Cookies and callbacks depend on it.
+
+Do not add placeholder login buttons, “coming soon” account pages or fake user counts.
+
+---
+
+# Part 4 — Fixing problems
+
+Start with the first red line in the terminal. It usually names the file and the line
+number. Fix that one thing, save, and run the build again.
+
+## 4.1 The build fails
+
+1. Read the **first** error, not the last.
+2. Note the file and line it names.
+3. Open that file and compare it with the example in this guide.
+4. The usual causes:
+   - a missing comma or quote;
+   - a status or category that is not allowed;
+   - a missing image path;
+   - an apostrophe inside a JavaScript string;
+   - a file saved in the wrong folder.
+5. Fix it and run `npm run build` again.
+
+Do not delete a file to make an error go away. Do not edit `scripts/verify-content.mjs`
+to make the guard pass.
+
+## 4.2 A page is a 404
+
+- Check the file is directly inside `src/pages/` and ends in `.astro`.
+- Check the file name matches the address. `support-hours.astro` gives
+  `/support-hours`.
+- A dynamic page needs a matching content file. `/projects/next-step-bot` needs
+  `src/content/projects/next-step-bot.md`.
+- `/social` redirects to `/links` on purpose.
+- If it works locally but not on GitHub Pages, open the Actions log. A page that failed
+  to build does not exist.
+
+## 4.3 An image is broken
+
+- A path starting with `/` is relative to `public/`.
+- Check the exact name and extension. GitHub Pages is case-sensitive.
+- An image in `src/assets/` must be imported, not written as `/src/...`.
+- Rebuild after adding a file.
+
+## 4.4 The layout jumps when an image loads
+
+The `width` and `height` attributes do not match the real image. Set them to the real
+pixel size. Do not remove them.
+
+## 4.5 The favicon did not change
+
+Browsers cache favicons for a long time. Open a new incognito window, or hard-refresh
+with `Ctrl+F5`. Check the file directly at `/brand/favicon-32.png`. If that file is
+right, the browser cache is the problem.
+
+## 4.6 The contact form fails
+
+| Symptom | Cause | Fix |
+| --- | --- | --- |
+| “Not connected” | `PUBLIC_CONTACT_ENDPOINT` was empty at build time | Set it, restart `npm run dev`, rebuild |
+| Error on send | The service is down or misconfigured | Open `/healthz` |
+| `storage: missing` | The D1 binding is missing | Fix the Worker configuration |
+| `session: missing` | `SESSION_SECRET` is missing | Set it on the Worker |
+| `email: not configured` | No Resend key | Not an error. Messages are still stored. |
+| CORS or origin error | The site's origin is not allowed | Check `ALLOWED_ORIGINS` on the Worker |
+| 429 | Rate limit reached | Wait for the retry time |
+
+## 4.7 The dashboard will not load
+
+1. Open `/healthz` and `/api/state` directly.
+2. `configured: false` means no password hash is set. Use the first-run screen.
+3. `dashboard: incomplete` means D1 or `SESSION_SECRET` is missing.
+4. See [3.3](#33-the-admin-inbox) for the full checklist.
+
+## 4.8 A change appears on one page but not another
+
+The value is probably written twice. Search the whole project with `Ctrl+Shift+F` for
+the old text. Prefer changing the shared file in `src/lib/` so every page follows.
+
+## 4.9 Git and GitHub problems
+
+| Problem | What to do |
+| --- | --- |
+| `npm` is not recognised | Install Node.js LTS, close VS Code, reopen it |
+| `npm install` fails | Check the connection. Delete `node_modules` and run it again. Do not delete `package-lock.json`. |
+| Port 4321 is in use | Stop the other server, or run `npm run dev -- --port 4322` |
+| Git asks for a password | Use a personal access token, not the account password |
+| Push is rejected | Pull first, then push. Do not force-push. |
+| The Actions run is red | Open the failing step. It is usually the same error as a local build. |
+| The live page is old | Wait for the Actions run, then hard-refresh |
+| A file you did not touch changed | The build regenerated it. Look at the diff before committing. |
+
+## 4.10 Error table
+
+| Message | What it means | What to do |
+| --- | --- | --- |
+| `InvalidContentEntryDataError` | A frontmatter value is not allowed | Compare with [5.1](#51-status-values) and [5.2](#52-categories-and-scopes) |
+| `Could not find requested image` | An image path is wrong | Check `public/images/` and the exact name |
+| `Unexpected token` | A missing comma, quote or brace | Look at the named line |
+| `ENOENT: no such file` | A path points at a file that does not exist | Check the path, including capital letters |
+| `verify-content` failed | Internal material is in `src/content/` | Remove it. Do not edit the guard. |
+| `EADDRINUSE` | The port is taken | Use another port |
+| `fatal: not a git repository` | The terminal is in the wrong folder | `cd D:\NextStepStudios\next-step-studios-website` |
+
+---
+
+# Part 5 — Reference
+
+## 5.1 Status values
+
+These are the only statuses a project may use. The build rejects anything else.
+
+| Stored value | Shown as | Badge class | Means |
+| --- | --- | --- | --- |
+| `In development` | In Development | `status--dev` | Code exists and runs |
+| `Prototype` | Prototype | `status--prototype` | An early working version |
+| `Testing` | Testing | `status--testing` | A build is being tested |
+| `Planned` | Planned | `status--planned` | Does not exist yet |
+| `On hold` | On hold | `status--hold` | Paused |
+
+There is no “Released” status. If a project ships, that is a deliberate change to the
+schema and the badge styles.
+
+### Other status words on the site
+
+| Where | Values |
+| --- | --- |
+| Policy `docStatus` | `Current`, `Draft for review` (any value containing “draft” is a draft) |
+| Bot module status | `tested`, `testing`, `wip`, `planned`, `not-implemented` |
+| Game document status | `Current…`, `Draft…`, `Future Draft…`, or a reference value |
+| Roadmap | Uses the project status values |
+
+## 5.2 Categories and scopes
+
+### Project categories
+
+Exactly four. The build rejects a fifth.
+
+| Category | Used for |
+| --- | --- |
+| `Discord bot` | The bot |
+| `Games` | Games |
+| `Apps & tools` | Small software |
+| `Website` | This site |
+
+A new project that does not fit should use the closest existing category, not a new
+one. Adding a category means changing `src/content.config.ts` and the filter lists.
+
+### Policy scopes
+
+| Scope | Folder | Address |
+| --- | --- | --- |
+| `bot` | `src/content/policies/bot/` | `/policies/bot/<slug>` |
+| `website` | `src/content/policies/website/` | `/policies/website/<slug>` |
+| `game` | Empty. The game has its own section. | `/docs/places-left-behind` |
+
+Do not put a website document in the bot folder to avoid a new folder.
+
+### Download categories
+
+`documents`, `brand`, `games`, `apps`, `tools`, `media`.
+
+### Download platforms and kinds
+
+| Field | Values |
+| --- | --- |
+| `platforms` | `windows`, `linux`, `macos`, `android`, `any` |
+| `kinds` | `installer`, `archive`, `document`, `source`, `media` |
+
+## 5.3 File naming rules
+
+| Thing | Rule | Example |
+| --- | --- | --- |
+| Page file | Lowercase, hyphens, `.astro` | `support-hours.astro` |
+| Content file | Lowercase, hyphens, `.md` | `next-step-bot.md` |
+| Image | Lowercase, hyphens, no spaces | `project-everworks.webp` |
+| Policy file | Lowercase, hyphens, `.md` | `data-retention.md` |
+| Dynamic folder | Square brackets, exact | `[slug]` |
+
+Never use spaces, capital letters or underscores in a new file name. The name often
+becomes the address, and GitHub Pages is case-sensitive.
+
+## 5.4 Commit messages
+
+Write one short line that says what changed, then one or two sentences that say why.
+
+Good:
+
+```text
+Add a NOVA OS section to the site
+
+Add /nova with the verified boot steps and the planned phases, and link it
+from the Studio menu.
+```
+
+Bad:
+
+```text
+update
+```
+
+One commit should be one change. If you changed two unrelated things, make two
+commits.
+
+## 5.5 Before you publish
+
+- [ ] Every file is saved.
+- [ ] `npm run build` ends with `Complete!`.
+- [ ] The changed page looks right in the preview.
+- [ ] The page looks right at a narrow width (about 390 px).
+- [ ] Both themes look right.
+- [ ] No new file appears in `git status` that should be ignored.
+- [ ] The commit message says what changed.
+- [ ] The Actions run is green after the push.
+- [ ] The live page shows the change.
+
+## 5.6 Every full path in one list
+
+The most-used files, with the full path on this computer.
+
+| What | Full path |
+| --- | --- |
+| This guide | `D:\NextStepStudios\next-step-studios-website\EDITING.md` |
+| Game page guide | `D:\NextStepStudios\next-step-studios-website\PLACES_LEFT_BEHIND_EDITING.md` |
+| Home page | `D:\NextStepStudios\next-step-studios-website\src\pages\index.astro` |
+| NOVA OS page | `D:\NextStepStudios\next-step-studios-website\src\pages\nova.astro` |
+| Projects list | `D:\NextStepStudios\next-step-studios-website\src\pages\projects\index.astro` |
+| One project | `D:\NextStepStudios\next-step-studios-website\src\pages\projects\[slug].astro` |
+| Devlog list | `D:\NextStepStudios\next-step-studios-website\src\pages\devlog\index.astro` |
+| One devlog entry | `D:\NextStepStudios\next-step-studios-website\src\pages\devlog\[slug].astro` |
+| Policy hub | `D:\NextStepStudios\next-step-studios-website\src\pages\policies\index.astro` |
+| One policy | `D:\NextStepStudios\next-step-studios-website\src\pages\policies\[scope]\[slug].astro` |
+| Downloads | `D:\NextStepStudios\next-step-studios-website\src\pages\downloads\index.astro` |
+| Commands | `D:\NextStepStudios\next-step-studios-website\src\pages\commands.astro` |
+| Modules | `D:\NextStepStudios\next-step-studios-website\src\pages\modules\index.astro` |
+| About | `D:\NextStepStudios\next-step-studios-website\src\pages\about.astro` |
+| Team | `D:\NextStepStudios\next-step-studios-website\src\pages\team.astro` |
+| Now | `D:\NextStepStudios\next-step-studios-website\src\pages\now.astro` |
+| Press and brand | `D:\NextStepStudios\next-step-studios-website\src\pages\press.astro` |
+| Roadmap page | `D:\NextStepStudios\next-step-studios-website\src\pages\roadmap.astro` |
+| Changelog page | `D:\NextStepStudios\next-step-studios-website\src\pages\changelog.astro` |
+| Status page | `D:\NextStepStudios\next-step-studios-website\src\pages\status.astro` |
+| Stack page | `D:\NextStepStudios\next-step-studios-website\src\pages\stack.astro` |
+| FAQ page | `D:\NextStepStudios\next-step-studios-website\src\pages\faq.astro` |
+| Glossary page | `D:\NextStepStudios\next-step-studios-website\src\pages\glossary.astro` |
+| Trust centre | `D:\NextStepStudios\next-step-studios-website\src\pages\trust.astro` |
+| Links page | `D:\NextStepStudios\next-step-studios-website\src\pages\links.astro` |
+| Contact page | `D:\NextStepStudios\next-step-studios-website\src\pages\contact.astro` |
+| Search page | `D:\NextStepStudios\next-step-studios-website\src\pages\search.astro` |
+| Step guide | `D:\NextStepStudios\next-step-studios-website\src\pages\step.astro` |
+| Sitemap page | `D:\NextStepStudios\next-step-studios-website\src\pages\sitemap\index.astro` |
+| 404 page | `D:\NextStepStudios\next-step-studios-website\src\pages\404.astro` |
+| Page shell | `D:\NextStepStudios\next-step-studios-website\src\layouts\Base.astro` |
+| Header | `D:\NextStepStudios\next-step-studios-website\src\components\Header.astro` |
+| Footer | `D:\NextStepStudios\next-step-studios-website\src\components\Footer.astro` |
+| Status badge | `D:\NextStepStudios\next-step-studios-website\src\components\StatusBadge.astro` |
+| Project card | `D:\NextStepStudios\next-step-studios-website\src\components\ProjectCard.astro` |
+| Gallery | `D:\NextStepStudios\next-step-studios-website\src\components\ProjectGallery.astro` |
+| Assistant | `D:\NextStepStudios\next-step-studios-website\src\components\Assistant.astro` |
+| Studio facts | `D:\NextStepStudios\next-step-studios-website\src\lib\site.ts` |
+| Official links | `D:\NextStepStudios\next-step-studios-website\src\lib\links.ts` |
+| Discord settings | `D:\NextStepStudios\next-step-studios-website\src\lib\discord.ts` |
+| Commands list | `D:\NextStepStudios\next-step-studios-website\src\lib\commands.ts` |
+| Modules list | `D:\NextStepStudios\next-step-studios-website\src\lib\modules.ts` |
+| Team list | `D:\NextStepStudios\next-step-studios-website\src\lib\contributors.ts` |
+| Roadmap list | `D:\NextStepStudios\next-step-studios-website\src\lib\roadmap.ts` |
+| Changelog list | `D:\NextStepStudios\next-step-studios-website\src\lib\changelog.ts` |
+| FAQ list | `D:\NextStepStudios\next-step-studios-website\src\lib\faq.ts` |
+| Glossary list | `D:\NextStepStudios\next-step-studios-website\src\lib\glossary.ts` |
+| Content rules | `D:\NextStepStudios\next-step-studios-website\src\content.config.ts` |
+| Projects content | `D:\NextStepStudios\next-step-studios-website\src\content\projects\` |
+| Devlog content | `D:\NextStepStudios\next-step-studios-website\src\content\devlog\` |
+| Bot policies | `D:\NextStepStudios\next-step-studios-website\src\content\policies\bot\` |
+| Website policies | `D:\NextStepStudios\next-step-studios-website\src\content\policies\website\` |
+| Game documents | `D:\NextStepStudios\next-step-studios-website\src\content\places-left-behind-docs\` |
+| Manual downloads | `D:\NextStepStudios\next-step-studios-website\src\data\downloads.json` |
+| Dark colours | `D:\NextStepStudios\next-step-studios-website\src\styles\global.css` |
+| Light colours | `D:\NextStepStudios\next-step-studios-website\src\styles\theme.css` |
+| Page styles | `D:\NextStepStudios\next-step-studios-website\src\styles\pages.css` |
+| Hero image | `D:\NextStepStudios\next-step-studios-website\public\images\hero.webp` |
+| Project covers | `D:\NextStepStudios\next-step-studios-website\public\images\` |
+| Generated PDFs | `D:\NextStepStudios\next-step-studios-website\public\downloads\` |
+| Generated brand files | `D:\NextStepStudios\next-step-studios-website\public\brand\` |
+| Generated share cards | `D:\NextStepStudios\next-step-studios-website\public\og\` |
+| Site settings | `D:\NextStepStudios\next-step-studios-website\astro.config.mjs` |
+| Commands and packages | `D:\NextStepStudios\next-step-studios-website\package.json` |
+| Local settings template | `D:\NextStepStudios\next-step-studios-website\.env.example` |
+| Local settings | `D:\NextStepStudios\next-step-studios-website\.env` |
+| Contact Worker | `D:\NextStepStudios\next-step-studios-website\server\worker.mjs` |
+| Local contact service | `D:\NextStepStudios\next-step-studios-website\server\index.mjs` |
+| Deploy workflow | `D:\NextStepStudios\next-step-studios-website\.github\workflows\deploy.yml` |
+| Master logo (outside the repo) | `D:\NextStepStudios\DiscordBots\PrivateBots\NextStepStudioBot\images\server_logo\Next_StepStudios_Logo.png` |
+
+---
+
+*This guide describes the site as it is. When the site changes, change the guide in the
+same commit.*
+
