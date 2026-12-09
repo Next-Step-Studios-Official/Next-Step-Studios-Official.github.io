@@ -67,6 +67,7 @@ const PAGES: IndexEntry[] = [
   { type: 'Page', title: 'Module register', url: '/modules', text: 'Every module in the Next Step Bot source with its commands, status and data touchpoints.' },
   { type: 'Page', title: 'Trust centre', url: '/trust', text: 'Policies, security, retention, data requests, status and how to verify the claims.' },
   { type: 'Page', title: 'Now', url: '/now', text: 'A dated snapshot of what Next Step Studios is working on now: the Discord bot, the public documents, this website, and what has deliberately not started.' },
+  { type: 'Page', title: 'NOVA OS', url: '/nova', text: 'NOVA OS is an operating system built from scratch in Rust, not based on Linux, Unix or Windows. The name is provisional. The kernel boots through UEFI and Limine in QEMU, prints a serial banner and halts. There is no memory manager, driver, desktop or installer yet.' },
   { type: 'Page', title: 'Glossary', url: '/glossary', text: 'Plain-language definitions of ticket, escalation, retention, transcript, infraction and more.' },
   { type: 'Page', title: 'Sitemap', url: '/sitemap', text: 'Every page on the site in one list, including projects, policy documents, bot modules, devlog entries and the machine-readable exports.' },
 ];
