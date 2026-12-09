@@ -1287,6 +1287,7 @@ These files in `src/pages/` produce JSON, text or XML. They have no visible page
 | `/downloads/<key>.txt` | `src/pages/downloads/[slug].txt.ts` | One policy as plain text |
 | `/downloads/all.md` | `src/pages/downloads/all.md.ts` | Every policy in one file |
 | `/og` | `src/pages/og.astro` | Share-card preview page |
+| `/palette-index.json` | `src/pages/palette-index.json.ts` | The Ctrl+K destination list |
 | `/policies/rss.xml` | `src/pages/policies/rss.xml.ts` | Policy RSS feed |
 | `/robots.txt` | `src/pages/robots.txt.ts` | Crawler rules |
 | `/rss.xml` | `src/pages/rss.xml.ts` | Devlog RSS feed |
@@ -1759,6 +1760,7 @@ every page follows.
 | `src/lib/documents.ts` | Policy scopes, paths, download keys, file bodies | Policy pages, downloads, versions |
 | `src/lib/placesDocs.ts` | Game document categories, statuses, paths, counts | Game documentation pages |
 | `src/lib/assistant.ts` | Step's matching, topics and starters | Assistant, `/step` |
+| `src/lib/palette.ts` | The Ctrl+K destination list | Command palette |
 | `src/lib/status.ts` | Status feed address and timings | `/status` |
 | `src/lib/words.ts` | Number-to-word helper | Home, projects |
 
@@ -1802,8 +1804,10 @@ it changes.
 This file sets the browser tab title, the description, the share image, the favicons,
 the structured data and the list of pages in the `Ctrl+K` menu.
 
-**If you add a page and want it in `Ctrl+K`,** add one line to the `searchItems` list in
-this file. That is optional. The page works without it.
+**If you add a page and want it in `Ctrl+K`,** add one line to the list in
+`src/lib/palette.ts`. That is optional. The page works without it. The list is served
+once from `/palette-index.json` and loaded when the palette opens, so it is not copied
+into every page.
 
 ---
 
