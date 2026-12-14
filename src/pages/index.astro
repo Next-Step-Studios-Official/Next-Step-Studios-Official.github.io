@@ -8,6 +8,7 @@ import { BOT_MODULES } from '../lib/modules';
 import { COMMANDS, COMMAND_GROUPS } from '../lib/commands';
 import { numberWord } from '../lib/words';
 import { STARTER_QUESTIONS } from '../lib/assistant';
+import { discordInvite, discordTicketPanel } from '../lib/discord';
 import { isDraftDocument, policyPath, scopeOf } from '../lib/documents';
 import { countPlacesDocs, getPlacesDocs } from '../lib/placesDocs';
 
@@ -39,6 +40,12 @@ const formatDate = (date: Date) =>
 const pad = (value: number) => String(value).padStart(2, '0');
 
 const stepDemo = [STARTER_QUESTIONS[0], STARTER_QUESTIONS[1], 'What policies do you have?'];
+
+// The support channel is the ticket panel channel in the Discord server:
+// guild 1401664304763113562, channel 1402293886088511579. Both values come from
+// src/lib/discord.ts, so a change made there also lands here.
+const supportChannel = discordTicketPanel();
+const supportInvite = discordInvite();
 
 const tickerItems = [
   'Static build · no server',
@@ -189,6 +196,38 @@ const routes = [
       }
     </div>
   </div>
+
+  {
+    supportChannel && (
+      <section class="section section--flush support" aria-labelledby="support-title">
+        <div class="container">
+          <div class="panel panel--pad support-panel">
+            <div class="support-copy">
+              <p class="eyebrow">Support</p>
+              <h2 class="section-title" id="support-title" style="margin-top: 0.75rem;">Need help?</h2>
+              <p class="support-line">Talk to our staff in the #support channel on Discord.</p>
+            </div>
+            <div class="support-actions">
+              <a
+                class="btn btn-primary support-btn"
+                href={supportChannel}
+                target="_blank"
+                rel="noopener"
+              >
+                Get Support on Discord <span class="btn-arrow" aria-hidden="true">↗</span>
+              </a>
+              <p class="support-note">You must be in our Discord server to open the channel.</p>
+              {supportInvite && (
+                <a class="text-link support-invite" href={supportInvite} target="_blank" rel="noopener">
+                  Not in the server yet? Join here.
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+    )
+  }
 
   <section class="section">
     <div class="container">
@@ -386,6 +425,63 @@ const routes = [
   </section>
 
   <style>
+    .support-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(15rem, 22rem);
+      gap: clamp(1.25rem, 3vw, 2.5rem);
+      align-items: center;
+      border-color: rgba(143, 182, 255, 0.24);
+      background:
+        linear-gradient(110deg, rgba(77, 141, 255, 0.08), rgba(167, 139, 250, 0.04)),
+        var(--color-surface);
+    }
+
+    .support-line {
+      margin-top: 0.6rem;
+      max-width: 52ch;
+      color: var(--color-ink-dim);
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .support-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.7rem;
+    }
+
+    .support-btn {
+      min-height: 3rem;
+      justify-content: center;
+    }
+
+    .support-note {
+      color: var(--color-muted);
+      font-size: 0.8125rem;
+      line-height: 1.5;
+    }
+
+    .support-invite {
+      font-size: 0.8125rem;
+    }
+
+    @media (max-width: 760px) {
+      .support-panel {
+        grid-template-columns: 1fr;
+        align-items: stretch;
+      }
+
+      .support-actions {
+        align-items: stretch;
+      }
+
+      .support-btn {
+        width: 100%;
+        min-height: 3.25rem;
+      }
+    }
+
     .step-demo {
       display: grid;
       grid-template-columns: minmax(0, 1.35fr) minmax(15rem, 0.65fr);
