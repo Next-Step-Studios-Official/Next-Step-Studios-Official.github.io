@@ -1,0 +1,67 @@
+---
+import Base from '../../layouts/Base.astro';
+import { BOT_SYSTEMS, BOT_SECTION_NOTE, botSystemPath } from '../../lib/bot-systems';
+import { COMMANDS, commandsForGroups } from '../../lib/commands';
+
+const cards = BOT_SYSTEMS.map((system) => ({
+  system,
+  commandCount: commandsForGroups(system.commandGroups).length,
+}));
+---
+
+<Base
+  title="Bot guide"
+  description="Every system in the Next Step Bot, one page each: what it does, how to use it, and the settings the bot ships with."
+  path="/bot"
+>
+  <section class="page-head">
+    <div class="container">
+      <div class="page-head-stack">
+        <p class="eyebrow">Next Step Bot · System guide</p>
+        <h1 class="display display--page">The bot, one system at a time.</h1>
+        <p class="lede">
+          {BOT_SYSTEMS.length} systems, read from the bot source. Each page says what the system does, how a member
+          or a staff member uses it, and the numbers the bot ships with. For the actions that change a member
+          account, start with <a class="text-link" href="/moderation">moderation</a>.
+        </p>
+        <div class="meta-bar">
+          <span>{BOT_SYSTEMS.length} systems</span>
+          <span>{COMMANDS.length} commands</span>
+          <span>Read from the bot source</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--flush">
+    <div class="container">
+      <div class="card-grid bot-grid">
+        {cards.map(({ system, commandCount }) => (
+          <a class="panel panel-link bot-card" href={botSystemPath(system)}>
+            <p class="label">{system.eyebrow}</p>
+            <h2>{system.name}</h2>
+            <p>{system.summary}</p>
+            <span class="bot-card-foot">
+              <span>{commandCount} {commandCount === 1 ? 'command' : 'commands'}</span>
+              <span class="card-arrow" aria-hidden="true">↗</span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="callout">
+        <p class="callout-title">How to read these pages</p>
+        <p class="callout-body">{BOT_SECTION_NOTE}</p>
+        <div class="callout-actions">
+          <a class="btn" href="/commands">Every command <span class="btn-arrow" aria-hidden="true">→</span></a>
+          <a class="btn" href="/moderation">Moderation</a>
+          <a class="btn" href="/appeals">Appeals</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

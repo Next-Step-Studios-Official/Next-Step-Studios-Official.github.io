@@ -1,0 +1,237 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import {
+  MODERATION_ACTIONS,
+  MODERATION_LIMITS,
+  MODERATION_STEPS,
+  STRIKE_LIMITS,
+} from '../lib/moderation';
+import { commandsForGroups, commandSlug } from '../lib/commands';
+
+const commands = commandsForGroups(['moderation']);
+const pointRows = MODERATION_ACTIONS.filter((action) => action.points > 0);
+const zeroPointRows = MODERATION_ACTIONS.filter((action) => action.points === 0);
+---
+
+<Base
+  title="Moderation"
+  description="What each moderation action does, the strike points it adds, the automatic timeout at 3 points, the automatic ban at 6, and how points stop counting after 30 days."
+  path="/moderation"
+>
+  <section class="page-head">
+    <div class="container">
+      <div class="page-head-stack">
+        <Breadcrumbs
+          items={[
+            { label: 'Home', href: '/' },
+            { label: 'Bot guide', href: '/bot' },
+            { label: 'Moderation' },
+          ]}
+        />
+        <p class="eyebrow">Next Step Bot · Moderation</p>
+        <h1 class="display display--page">Moderation, with the numbers.</h1>
+        <p class="lede">
+          Every action saves a case. Most actions add strike points, and points add up to an automatic timeout or an
+          automatic ban. This page lists the commands, the points and the limits the bot ships with.
+        </p>
+        <div class="meta-bar">
+          <span>{MODERATION_ACTIONS.length} actions</span>
+          <span>Timeout at {STRIKE_LIMITS.timeoutAt} points</span>
+          <span>Ban at {STRIKE_LIMITS.banAt} points</span>
+          <span>Reset after {STRIKE_LIMITS.decayDays} days</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--flush">
+    <div class="container">
+      <div class="section-head">
+        <h2>The strike points</h2>
+        <span class="label">One point per warning</span>
+      </div>
+
+      <div class="strike-grid">
+        <div class="panel strike-card">
+          <p class="strike-value">1</p>
+          <p class="strike-label">Warning</p>
+          <p class="strike-text">/warn adds one point. Three warnings reach the automatic timeout.</p>
+        </div>
+        <div class="panel strike-card">
+          <p class="strike-value">2</p>
+          <p class="strike-label">Timeout</p>
+          <p class="strike-text">/timeout adds two points. A warning and a timeout reach the timeout limit.</p>
+        </div>
+        <div class="panel strike-card">
+          <p class="strike-value">3</p>
+          <p class="strike-label">Kick</p>
+          <p class="strike-text">/kick adds three points, which is the automatic timeout limit by itself.</p>
+        </div>
+        <div class="panel strike-card">
+          <p class="strike-value">5</p>
+          <p class="strike-label">Ban and softban</p>
+          <p class="strike-text">Each adds five points. One more warning reaches the automatic ban limit.</p>
+        </div>
+      </div>
+
+      <div class="prose moderation-prose">
+        <h2 id="automatic-actions">What happens at a limit</h2>
+        <p>
+          After each action the bot adds up the points that still count. At
+          <strong>{STRIKE_LIMITS.timeoutAt} points</strong> it adds a timeout of
+          <strong>{STRIKE_LIMITS.timeoutMinutes} minutes</strong>. That is 24 hours. At
+          <strong>{STRIKE_LIMITS.banAt} points</strong> it bans the member.
+        </p>
+        <p>
+          The bot writes an automatic action into the same log and marks it as automatic, so staff can see that no
+          person ran it. The automatic timeout and the automatic ban each have their own switch, and both can be
+          turned off.
+        </p>
+
+        <h2 id="the-reset">The 30 day reset</h2>
+        <p>
+          A point stops counting 30 days after the case. The bot counts only the points inside that window, so an
+          old case cannot push a member over a limit. The case itself stays in the history, and the history is never
+          rewritten.
+        </p>
+        <p>
+          /strikes shows the active points, the date the next point stops counting, and each case with the points it
+          added. A member can see their own history. Staff can see anyone.
+        </p>
+
+        <h2 id="actions">Each action</h2>
+        <div class="action-list">
+          {pointRows.map((action) => (
+            <div class="panel action-card">
+              <div class="action-head">
+                <code class="cmd-name">{action.command}</code>
+                <span class="action-points">+{action.points} {action.points === 1 ? 'point' : 'points'}</span>
+              </div>
+              <p class="action-effect">{action.effect}</p>
+              {action.followUp && <p class="action-follow">{action.followUp}</p>}
+              <p class="action-who">{action.who}</p>
+            </div>
+          ))}
+        </div>
+
+        <h2 id="no-points">Actions with no points</h2>
+        <div class="action-list">
+          {zeroPointRows.map((action) => (
+            <div class="panel action-card">
+              <div class="action-head">
+                <code class="cmd-name">{action.command}</code>
+                <span class="action-points action-points--zero">No points</span>
+              </div>
+              <p class="action-effect">{action.effect}</p>
+              <p class="action-who">{action.who}</p>
+            </div>
+          ))}
+        </div>
+
+        <h2 id="cases">Cases</h2>
+        <p>
+          A case is the record of one action. Cases are numbered <code>NSS-00001</code>, <code>NSS-00002</code> and
+          so on. /case shows one case by number. /cases lists cases newest first, filtered by member or by action.
+        </p>
+        <p>
+          /case-edit changes the reason or the status of a case. A status is <strong>active</strong>,
+          <strong>expired</strong> or <strong>revoked</strong>. An edit does not delete the case, so the history stays
+          complete.
+        </p>
+
+        <h2 id="channel-tools">Channel tools</h2>
+        <p>
+          Three commands change a channel instead of a member. None of them adds strike points.
+        </p>
+        <ul class="bot-list">
+          <li><code>/slowmode</code> sets seconds between messages, from 0 to 21600. Zero turns it off.</li>
+          <li><code>/lock</code> stops members from sending messages in a channel.</li>
+          <li><code>/unlock</code> lets them send messages again.</li>
+        </ul>
+        <p>
+          A lock removes the send permission for the member role, so staff roles keep writing. Both lock and unlock
+          take an optional reason and are written to the same log.
+        </p>
+
+        <h2 id="protections">Who the bot will not touch</h2>
+        <ul class="bot-list">
+          <li>A member whose highest role is above the highest role of the bot.</li>
+          <li>A bot owner.</li>
+          <li>The bot itself.</li>
+        </ul>
+        <p>
+          A second identical action on the same member within 10 seconds is refused, which stops a double click from
+          making two cases.
+        </p>
+
+        <h2 id="appeals">Appeals</h2>
+        <p>
+          A warn, timeout, kick, ban or softban tells the member how to appeal. /appeal opens a private form, and the
+          answers become one appeal ticket that staff can answer. A member can have one open appeal at a time.
+        </p>
+        <p>
+          <a class="text-link" href="/appeals">Read the appeal form →</a>
+        </p>
+
+        <h2 id="steps">The order of a moderation action</h2>
+        <ol class="step-list">
+          {MODERATION_STEPS.map((step) => (
+            <li>
+              <strong>{step.title}</strong>
+              <span>{step.body}</span>
+            </li>
+          ))}
+        </ol>
+
+        <h2 id="commands">Moderation commands</h2>
+        <div class="cmd-group bot-cmd-group">
+          <ul class="cmd-list">
+            {commands.map((command) => (
+              <li class="cmd-row cmd-row--stacked" id={`cmd-${commandSlug(command.name)}`}>
+                <code class="cmd-name">/{command.name}</code>
+                <span class="cmd-desc">{command.description}</span>
+                {command.note ? <span class="cmd-note">{command.note}</span> : <span class="cmd-note cmd-note--blank" aria-hidden="true">—</span>}
+                {command.options && command.options.length > 0 && (
+                  <ul class="opt-list">
+                    {command.options.map((option) => (
+                      <li class="opt-row">
+                        <span class="opt-name">
+                          {option.name}
+                          {!option.required && <span class="opt-optional">optional</span>}
+                        </span>
+                        <span class="opt-type">{option.type}</span>
+                        <span class="opt-desc">{option.description}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Limits at a glance</h2>
+        <span class="label">Shipped defaults</span>
+      </div>
+      <dl class="spec-list spec-list--wide">
+        {MODERATION_LIMITS.map((limit) => (
+          <div>
+            <dt>{limit.label}</dt>
+            <dd>{limit.value}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="muted moderation-note">
+        Staff can change every value on this page in the moderation config. A server may use different points or a
+        different reset window.
+      </p>
+    </div>
+  </section>
+</Base>

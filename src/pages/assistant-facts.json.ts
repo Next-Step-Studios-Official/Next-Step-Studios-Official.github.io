@@ -11,6 +11,7 @@ import {
 import { enabledLinks } from '../lib/links';
 import { COMMANDS, COMMAND_GROUPS } from '../lib/commands';
 import { BOT_MODULES, MODULE_STATUS_LABEL } from '../lib/modules';
+import { BOT_SYSTEMS } from '../lib/bot-systems';
 import { FAQ } from '../lib/faq';
 import { ROADMAP } from '../lib/roadmap';
 import { DISCORD, discordInvite } from '../lib/discord';
@@ -54,6 +55,8 @@ const FOLLOW_UPS: Record<string, string[]> = {
   'privacy-bot': ['How do I delete my data?', 'What does the retention policy say?', 'How do I contact the studio?'],
   'data-deletion': ['What data does the bot store?', 'What does the retention policy say?', 'How do I contact the studio?'],
   appeals: ['What is the moderation policy?', 'How do I open a ticket?', 'How do I contact the studio?'],
+  'bot-guide': ['Which modules are tested?', 'What commands does the bot have?', 'What is the moderation policy?'],
+  moderation: ['How do I appeal a moderation decision?', 'What is the moderation policy?', 'What commands does the bot have?'],
   security: ['What data does the bot store?', 'Why are the policies drafts?', 'How do I contact the studio?'],
   location: ['How do I contact the studio?', 'Who runs the studio?', 'What is Next Step Studios?'],
   contact: ['What policies do you have?', 'Where is the studio located?', 'Where are your official links?'],
@@ -315,9 +318,25 @@ export const GET: APIRoute = async () => {
       'appeals',
       'Appeals',
       ['appeal', 'appeal a moderation decision', 'ban appeal', 'moderation decision'],
-      `Open a ticket in the Discord server if you still have access, or email the studio if you do not. The Moderation and Enforcement Policy describes the grounds for appeal and what is reviewed; it is a draft and does not promise an outcome.`,
-      [link('/policies/bot/moderation', 'Moderation policy'), link('/contact', 'Contact')],
-      7,
+      `Run /appeal in the Discord server to open a private form. It asks four questions: the case number, what happened, why the decision should change, and anything else you want to add. The answers open one appeal ticket, and staff answer there. A member can have one open appeal at a time. If you cannot use the command, email the studio with the case number. The outcome is a decision, not a promise.`,
+      [link('/appeals', 'Appeals'), link('/moderation', 'Moderation'), link('/policies/bot/moderation', 'Moderation policy')],
+      8,
+    ),
+    fact(
+      'moderation',
+      'Moderation',
+      ['moderation', 'strike points', 'how does moderation work', 'warn timeout kick ban', 'automatic ban'],
+      `Each action saves a case, numbered NSS-00001 and up. A warning adds 1 point, a timeout 2, a kick 3, and a ban or softban 5. At 3 active points the bot adds a 24 hour timeout; at 6 it bans the member. Points stop counting 30 days after the case, and the history keeps every case.`,
+      [link('/moderation', 'Moderation'), link('/appeals', 'Appeals'), link('/policies/bot/moderation', 'Moderation policy')],
+      8,
+    ),
+    fact(
+      'bot-guide',
+      'Bot guide',
+      ['bot guide', 'how does the bot work', 'bot systems', 'what systems does the bot have'],
+      `The bot guide has one page for each of ${BOT_SYSTEMS.length} systems: ${BOT_SYSTEMS.map((system) => system.name).join(', ')}. Each page says what the code does, how to use it, and the settings the bot ships with. Moderation and appeals have their own pages.`,
+      [link('/bot', 'Bot guide'), link('/commands', 'Command reference'), link('/moderation', 'Moderation')],
+      8,
     ),
     fact(
       'security',

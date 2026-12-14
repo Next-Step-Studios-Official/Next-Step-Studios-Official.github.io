@@ -64,7 +64,28 @@ const wrap = (text, font, size, width) => {
 };
 
 const groups = [...new Set(commands.map((command) => command.group))];
-const orderedGroups = ['announcements', 'fun', 'tickets', 'utilities'].filter((id) => groups.includes(id));
+const orderedGroups = [
+  'tickets',
+  'suggestions',
+  'applications',
+  'staff-profiles',
+  'loa',
+  'giveaways',
+  'counting',
+  'economy',
+  'leveling',
+  'polls',
+  'welcome',
+  'announcements',
+  'rules',
+  'purge',
+  'moderation',
+  'staff-guides',
+  'roles',
+  'faq',
+  'fun',
+  'admin',
+].filter((id) => groups.includes(id));
 
 let page = pdf.addPage(A4);
 let column = 0;

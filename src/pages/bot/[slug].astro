@@ -1,0 +1,153 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { BOT_SYSTEMS, BOT_SECTION_NOTE, botSystemPath, type BotSystem } from '../../lib/bot-systems';
+import { commandsForGroups, commandSlug } from '../../lib/commands';
+
+export function getStaticPaths() {
+  return BOT_SYSTEMS.map((system, index) => ({
+    params: { slug: system.id },
+    props: {
+      system,
+      previous: BOT_SYSTEMS[index - 1] as BotSystem | undefined,
+      next: BOT_SYSTEMS[index + 1] as BotSystem | undefined,
+    },
+  }));
+}
+
+const { system, previous, next } = Astro.props as {
+  system: BotSystem;
+  previous?: BotSystem;
+  next?: BotSystem;
+};
+
+const commands = commandsForGroups(system.commandGroups);
+const shownSections = system.sections ?? [];
+---
+
+<Base
+  title={`${system.name} — bot guide`}
+  description={system.summary.slice(0, 170)}
+  path={botSystemPath(system)}
+>
+  <section class="page-head">
+    <div class="container">
+      <div class="page-head-stack">
+        <Breadcrumbs
+          items={[
+            { label: 'Home', href: '/' },
+            { label: 'Bot guide', href: '/bot' },
+            { label: system.name },
+          ]}
+        />
+        <p class="eyebrow">{system.eyebrow}</p>
+        <h1 class="display display--page">{system.name}</h1>
+        <p class="lede">{system.summary}</p>
+        <div class="meta-bar">
+          <span>{shownSections.length} sections</span>
+          <span>{commands.length} {commands.length === 1 ? 'command' : 'commands'}</span>
+          <span>{system.id}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--flush">
+    <div class="container">
+      <div class="bot-layout">
+        <article class="prose bot-prose">
+          {shownSections.map((section) => (
+            <section class="bot-section">
+              <h2 id={section.heading.toLowerCase().replace(/[^a-z0-9]+/g, '-')}>{section.heading}</h2>
+              {section.body?.map((paragraph) => <p>{paragraph}</p>)}
+              {section.list && (
+                <ul class="bot-list">
+                  {section.list.map((item) => <li>{item}</li>)}
+                </ul>
+              )}
+              {section.note && <p class="bot-note">{section.note}</p>}
+            </section>
+          ))}
+
+          <h2 id="commands">Commands</h2>
+          {commands.length > 0 ? (
+            <div class="cmd-group bot-cmd-group">
+              <ul class="cmd-list">
+                {commands.map((command) => (
+                  <li class="cmd-row cmd-row--stacked" id={`cmd-${commandSlug(command.name)}`}>
+                    <code class="cmd-name">/{command.name}</code>
+                    <span class="cmd-desc">{command.description}</span>
+                    {command.note ? <span class="cmd-note">{command.note}</span> : <span class="cmd-note cmd-note--blank" aria-hidden="true">—</span>}
+                    {command.options && command.options.length > 0 && (
+                      <ul class="opt-list">
+                        {command.options.map((option) => (
+                          <li class="opt-row">
+                            <span class="opt-name">
+                              {option.name}
+                              {!option.required && <span class="opt-optional">optional</span>}
+                            </span>
+                            <span class="opt-type">{option.type}</span>
+                            <span class="opt-desc">{option.description}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : (
+            <p class="muted">
+              No slash command belongs to this system. It works through buttons and panels, or through settings
+              only.
+            </p>
+          )}
+
+          {system.related && system.related.length > 0 && (
+            <>
+              <h2 id="elsewhere">Elsewhere</h2>
+              <ul class="link-list">
+                {system.related.map((link) => (
+                  <li>
+                    <a class="text-link" href={link.href}>{link.label} →</a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </article>
+
+        <aside class="bot-aside">
+          {system.limits && system.limits.length > 0 && (
+            <div class="panel bot-aside-panel">
+              <p class="label">Shipped settings</p>
+              <dl class="spec-list">
+                {system.limits.map((limit) => (
+                  <div>
+                    <dt>{limit.label}</dt>
+                    <dd>{limit.value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p class="muted bot-aside-note">Staff can change these values in the bot config.</p>
+            </div>
+          )}
+
+          <div class="panel bot-aside-panel">
+            <p class="label">Read this first</p>
+            <p class="muted">{BOT_SECTION_NOTE}</p>
+            <a class="text-link" href="/commands">Every command →</a>
+          </div>
+        </aside>
+      </div>
+
+      <nav class="module-pager" aria-label="System navigation">
+        <span>
+          {previous && <a class="text-link" href={botSystemPath(previous)}>← {previous.name}</a>}
+        </span>
+        <a class="text-link" href="/bot">All systems</a>
+        <span>{next && <a class="text-link" href={botSystemPath(next)}>{next.name} →</a>}</span>
+      </nav>
+    </div>
+  </section>
+</Base>

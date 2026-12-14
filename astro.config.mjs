@@ -29,6 +29,7 @@ export default defineConfig({
     '/policies/website': '/policies#website',
     '/policies/game': '/docs/places-left-behind',
     '/projects/first-game': '/projects/places-left-behind',
+    '/guides': '/bot/staff-guides',
   },
   build: {
     format: 'directory',

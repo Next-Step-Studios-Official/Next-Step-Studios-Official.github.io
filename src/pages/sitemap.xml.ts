@@ -2,6 +2,8 @@ import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { SITE } from '../lib/site';
 import { BOT_MODULES } from '../lib/modules';
+import { BOT_SYSTEMS } from '../lib/bot-systems';
+import { STAFF_GUIDES } from '../lib/staff-guides';
 import { downloadKey, policyPath } from '../lib/documents';
 import { PLACES_DOCS_INDEX, PLACES_DOCS_SOURCE, docPath, getPlacesDocs } from '../lib/placesDocs';
 
@@ -28,6 +30,9 @@ const STATIC_ROUTES = [
   '/step',
   '/contact',
   '/modules',
+  '/bot',
+  '/moderation',
+  '/appeals',
   '/trust',
   '/press',
   '/glossary',
@@ -76,6 +81,8 @@ export const GET: APIRoute = async ({ site }) => {
       lastmod: project.data.updated,
     })),
     ...BOT_MODULES.map((module) => ({ path: `/modules/${module.id}` })),
+    ...BOT_SYSTEMS.map((system) => ({ path: `/bot/${system.id}` })),
+    ...STAFF_GUIDES.map((guide) => ({ path: guide.url })),
     ...policies.map((policy) => ({
       path: policyPath(policy.id),
       lastmod: policy.data.updated,

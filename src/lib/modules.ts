@@ -132,23 +132,40 @@ export const BOT_MODULES: BotModule[] = [
     name: 'Moderation and infractions',
     group: 'Moderation and roles',
     summary:
-      'Moderation actions and infraction records. Planned, with no working behaviour claimed on this site.',
-    status: 'planned',
+      'Warn, timeout, kick, ban, softban, note and channel tools, with cases, strike points and two automatic limits. The full reference is on the moderation page.',
+    status: 'testing',
+    commands: [
+      '/warn',
+      '/timeout',
+      '/untimeout',
+      '/kick',
+      '/ban',
+      '/unban',
+      '/softban',
+      '/note',
+      '/case',
+      '/cases',
+      '/case-edit',
+      '/strikes',
+    ],
   },
   {
     id: 'appeals',
-    name: 'Ban appeals',
+    name: 'Punishment appeals',
     group: 'Moderation and roles',
-    summary: 'An appeal route for moderation decisions. Planned.',
-    status: 'planned',
+    summary:
+      'A private appeal form that opens one appeal ticket, with the four questions the bot asks. One open appeal per member.',
+    status: 'testing',
+    commands: ['/appeal'],
   },
   {
     id: 'roles',
     name: 'Role management',
     group: 'Moderation and roles',
     summary:
-      'Role controls including reaction roles, kept separate from day-to-day moderation. Planned.',
-    status: 'planned',
+      'Self-service role selection, with a public panel, a personal role view and a sync command that keeps the configured roles in step.',
+    status: 'testing',
+    commands: ['/roles', '/myroles', '/rolepanel', '/rolesync'],
   },
   {
     id: 'logging',
@@ -243,8 +260,53 @@ export const BOT_MODULES: BotModule[] = [
     name: 'Polls',
     group: 'Utilities',
     summary:
-      'Simple polls posted by staff and server statistics counters. Not planned for the near future.',
-    status: 'planned',
+      'A staff poll builder with a question, two to ten choices, four vote styles and a close time.',
+    status: 'testing',
+    commands: ['/polls-setup'],
+  },
+  {
+    id: 'counting',
+    name: 'Counting',
+    group: 'Utilities',
+    summary:
+      'The counting channel, in number or math mode, with a one member at a time rule and coin rewards at round numbers.',
+    status: 'testing',
+    commands: ['/counting-setup'],
+  },
+  {
+    id: 'leveling',
+    name: 'Leveling',
+    group: 'Utilities',
+    summary:
+      'Experience for chat activity, level announcements and roles at set levels, with staff commands to correct XP.',
+    status: 'testing',
+    commands: ['/rank', '/level-leaderboard', '/level-admin add', '/level-admin remove', '/level-admin reset'],
+  },
+  {
+    id: 'welcome',
+    name: 'Welcome and onboarding',
+    group: 'Community operations',
+    summary:
+      'Welcome and goodbye messages, plus a three step onboarding list with a saved progress state for each member.',
+    status: 'testing',
+    commands: [
+      '/welcome-setup',
+      '/welcome-show',
+      '/welcome-test',
+      '/onboarding',
+      '/onboarding-start',
+      '/onboarding-reset',
+      '/onboarding-status',
+    ],
+  },
+  {
+    id: 'staff-guides',
+    name: 'Staff guides',
+    group: 'Community operations',
+    summary:
+      'Three staff guides for announcements, development updates and leaks, opened in Discord and published as public posts that link to this website.',
+    status: 'testing',
+    commands: ['/staff-guides', '/staff-guides-publish'],
   },
   {
     id: 'server-stats',
@@ -295,20 +357,23 @@ export const BOT_MODULES: BotModule[] = [
     ],
   },
   {
-    id: 'minigames',
-    name: 'Minigames',
-    group: 'Entertainment',
-    summary:
-      'Small in-Discord games kept apart from the utility modules. Present in source and mostly verified.',
-    status: 'tested',
-  },
-  {
     id: 'economy',
     name: 'Economy',
     group: 'Entertainment',
     summary:
-      'Balances, an inventory and a shop. Planned; not verified.',
-    status: 'planned',
+      'Coins from chat and a daily claim, payments between members, a three item shop and a leaderboard.',
+    status: 'testing',
+    commands: [
+      '/balance',
+      '/daily',
+      '/pay',
+      '/leaderboard',
+      '/shop',
+      '/buy',
+      '/inventory',
+      '/economy-admin',
+      '/shop-set-role',
+    ],
   },
 ];
 

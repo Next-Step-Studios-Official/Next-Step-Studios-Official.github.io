@@ -1,6 +1,8 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
-import { COMMANDS, COMMAND_GROUPS } from '../lib/commands';
+import { COMMANDS, COMMAND_GROUPS, commandSlug } from '../lib/commands';
+import { BOT_SYSTEMS } from '../lib/bot-systems';
+import { STAFF_GUIDES } from '../lib/staff-guides';
 import { FAQ } from '../lib/faq';
 import { ROADMAP } from '../lib/roadmap';
 import { BOT_MODULES, MODULE_STATUS_LABEL } from '../lib/modules';
@@ -48,7 +50,10 @@ const PAGES: IndexEntry[] = [
   { type: 'Page', title: 'Home', url: '/', text: 'Next Step Studios independent creative and software studio Candler Shaw volunteer contributors games software Discord bot. See the work, read the documents, official links.' },
   { type: 'Page', title: 'Projects', url: '/projects', text: 'Every project at the stage it is actually at. Status, category, sorting and filtering.' },
   { type: 'Page', title: 'Devlog', url: '/devlog', text: 'Notes from the work. Short entries about what is being built and what is unfinished.' },
-  { type: 'Page', title: 'Command reference', url: '/commands', text: 'Every slash command in the Next Step Bot, grouped by area of the server.' },
+  { type: 'Page', title: 'Command reference', url: '/commands', text: 'Every slash command in the Next Step Bot, with its options, grouped by system.' },
+  { type: 'Page', title: 'Bot guide', url: '/bot', text: 'One page for each system in the Next Step Bot: tickets, suggestions, applications, staff profiles, leave of absence, giveaways, counting, economy, leveling, polls, welcome, announcements, rules, purge and staff guides.' },
+  { type: 'Page', title: 'Moderation', url: '/moderation', text: 'Warn, timeout, kick, ban, unban, softban, note, cases and strikes. Strike points of 1, 2, 3 and 5, an automatic timeout at 3 points, an automatic ban at 6 points, and points that stop counting after 30 days.' },
+  { type: 'Page', title: 'Appeals', url: '/appeals', text: 'How to appeal a warning, timeout, kick or ban, with the four form questions: case number, what happened, why it should change, and anything else.' },
   { type: 'Page', title: 'Search', url: '/search', text: 'Search every policy, devlog entry, command, FAQ answer and page on the site. The index is a file; nothing is sent anywhere.' },
   { type: 'Page', title: 'How Step works', url: '/step', text: 'What Step can answer, how it handles a question, and why it is local only with no API, account or conversation storage.' },
   { type: 'Page', title: 'Press & brand', url: '/press', text: 'Press boilerplate, quick facts, every current logo file at four sizes in PNG, JPG and SVG, the palette, type guidance, usage rules, the retired neon emblem, the superseded white-tile edition and the complete brand kit ZIP.' },
@@ -112,7 +117,7 @@ export const GET: APIRoute = async () => {
       COMMANDS.filter((command) => command.group === group.id).map((command) => ({
         type: 'Command',
         title: `/${command.name}`,
-        url: `/commands#cmd-${command.name}`,
+        url: `/commands#cmd-${commandSlug(command.name)}`,
         section: group.label,
         text: `${command.description} ${command.note ?? ''}`,
       })),
@@ -129,6 +134,20 @@ export const GET: APIRoute = async () => {
       url: '/roadmap',
       section: item.status,
       text: `${item.summary} ${item.points.join(' ')}`,
+    })),
+    ...BOT_SYSTEMS.map((system) => ({
+      type: 'Bot system',
+      title: system.name,
+      url: `/bot/${system.id}`,
+      section: 'Bot guide',
+      text: `${system.summary} ${system.sections.map((section) => `${section.heading} ${(section.body ?? []).join(' ')} ${(section.list ?? []).join(' ')}`).join(' ')}`,
+    })),
+    ...STAFF_GUIDES.map((guide) => ({
+      type: 'Staff guide',
+      title: guide.title,
+      url: guide.url,
+      section: 'Staff guides',
+      text: `${guide.summary} ${guide.sections.map((section) => `${section.heading} ${section.lines.join(' ')}`).join(' ')}`,
     })),
     ...BOT_MODULES.map((module) => ({
       type: 'Module',

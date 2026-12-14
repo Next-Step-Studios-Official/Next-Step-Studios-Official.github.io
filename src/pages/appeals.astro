@@ -1,0 +1,152 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { APPEAL_QUESTIONS, STRIKE_LIMITS } from '../lib/moderation';
+import { SITE } from '../lib/site';
+---
+
+<Base
+  title="Appeals"
+  description="How to appeal a moderation decision in Next Step Studios: the four form questions, what happens after you send it, and what to include."
+  path="/appeals"
+>
+  <section class="page-head">
+    <div class="container">
+      <div class="page-head-stack">
+        <Breadcrumbs
+          items={[
+            { label: 'Home', href: '/' },
+            { label: 'Bot guide', href: '/bot' },
+            { label: 'Appeals' },
+          ]}
+        />
+        <p class="eyebrow">Moderation · Appeals</p>
+        <h1 class="display display--page">Appeal a punishment.</h1>
+        <p class="lede">
+          If you think a warning, timeout, kick or ban was wrong, you can ask staff to look at it again. The form is
+          short, and staff answer it in a private ticket.
+        </p>
+        <div class="meta-bar">
+          <span>4 questions</span>
+          <span>One open appeal at a time</span>
+          <span>Answered in a private ticket</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--flush">
+    <div class="container">
+      <div class="appeal-layout">
+        <article class="prose">
+          <h2 id="who-can-appeal">What you can appeal</h2>
+          <p>
+            An appeal covers a warning, a timeout, a kick, a ban or a softban. A note is staff-only and is not
+            something you can appeal, because it does not change your account.
+          </p>
+          <p>
+            Every one of those actions gives you a case number, such as <code>NSS-00012</code>. The private message
+            that the bot sends to you, and the history from <code>/strikes</code>, both show the case number you
+            need.
+          </p>
+
+          <h2 id="how-to-appeal">How to open an appeal</h2>
+          <ol class="step-list">
+            <li>
+              <strong>Run /appeal in the server.</strong>
+              <span>The command opens a private form. Nobody else sees your answers while you type.</span>
+            </li>
+            <li>
+              <strong>Answer the four questions.</strong>
+              <span>The case number and the other two required answers are enough to start. Extra proof is optional.</span>
+            </li>
+            <li>
+              <strong>Send the form.</strong>
+              <span>The bot opens one private appeal ticket and puts your answers in it. Staff read them there.</span>
+            </li>
+            <li>
+              <strong>Wait for staff.</strong>
+              <span>Staff answer in the ticket. Do not open a second appeal for the same case.</span>
+            </li>
+          </ol>
+
+          <h2 id="questions">The four questions</h2>
+          <p>This is the whole form. Labels and limits are the ones the bot shows.</p>
+          <div class="question-list">
+            {APPEAL_QUESTIONS.map((question, index) => (
+              <div class="panel question-card">
+                <div class="question-head">
+                  <span class="question-index">{String(index + 1).padStart(2, '0')}</span>
+                  <h3>{question.label}</h3>
+                  <span class={question.required ? 'question-required' : 'question-optional'}>
+                    {question.required ? 'Required' : 'Optional'}
+                  </span>
+                </div>
+                <p class="question-hint">{question.hint}</p>
+                <p class="question-limit">Up to {question.maxLength} characters</p>
+              </div>
+            ))}
+          </div>
+
+          <h2 id="what-to-write">What to write</h2>
+          <ul class="bot-list">
+            <li>The exact case number. A wrong number slows the review down.</li>
+            <li>What you did, in your own words. Do not leave it to staff to work out.</li>
+            <li>The reason the decision should change: a mistake, new context, or a punishment that does not match the rule.</li>
+            <li>Proof, if you have it. A link or a screenshot helps. Do not post private messages from other people.</li>
+          </ul>
+
+          <h2 id="after">What happens after you send it</h2>
+          <p>
+            One appeal ticket opens, and your answers are copied into it. Staff can read the case, the reason and
+            your history together, then answer in the same ticket. The answer is a decision, not a promise: the
+            punishment can be lifted, shortened or kept.
+          </p>
+          <p>
+            A member can have one open appeal at a time. If you already have one, the bot tells you which channel it
+            is in instead of opening a second. When the ticket closes, you can appeal again.
+          </p>
+
+          <h2 id="cannot-use">If you cannot run /appeal</h2>
+          <p>
+            A banned member may not be able to use a command in the server. In that case, email the studio and put
+            the case number in the subject. The address is
+            <a class="text-link" href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>, and the
+            <a class="text-link" href="/contact">contact page</a> sends the same message.
+          </p>
+          <p>
+            The appeal is about the decision, not the person. An appeal that insults staff, argues about another
+            member, or repeats the same text with no new information is likely to be closed without a change.
+          </p>
+        </article>
+
+        <aside class="bot-aside">
+          <div class="panel bot-aside-panel">
+            <p class="label">Before you appeal</p>
+            <p class="muted">
+              Check your case number with <code>/strikes</code>. It lists every case, the points it added and whether
+              the points still count.
+            </p>
+            <a class="text-link" href="/moderation">How moderation works →</a>
+          </div>
+
+          <div class="panel bot-aside-panel">
+            <p class="label">Points</p>
+            <dl class="spec-list">
+              <div><dt>Automatic timeout</dt><dd>{STRIKE_LIMITS.timeoutAt} points</dd></div>
+              <div><dt>Automatic ban</dt><dd>{STRIKE_LIMITS.banAt} points</dd></div>
+              <div><dt>Points stop counting</dt><dd>{STRIKE_LIMITS.decayDays} days</dd></div>
+            </dl>
+          </div>
+
+          <div class="panel bot-aside-panel">
+            <p class="label">Rules and policy</p>
+            <p class="muted">An appeal is reviewed against the published rules and the moderation policy.</p>
+            <a class="text-link" href="/policies/bot/community-guidelines">Community Guidelines →</a>
+            <a class="text-link" href="/policies/bot/moderation">Moderation policy →</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,6 +1,6 @@
 import { getCollection, render } from 'astro:content';
 import { BOT_MODULES } from './modules';
-import { COMMANDS, COMMAND_GROUPS } from './commands';
+import { COMMANDS, COMMAND_GROUPS, commandSlug } from './commands';
 import { POLICY_SCOPE_LABELS, isDraftDocument, policyPath, scopeOf } from './documents';
 
 /**
@@ -63,6 +63,9 @@ export async function getPaletteItems(): Promise<PaletteItem[]> {
     { title: 'Status', href: '/status', kind: 'Page', meta: 'Current state' },
     { title: 'Stack', href: '/stack', kind: 'Page', meta: 'What it runs on' },
     { title: 'FAQ', href: '/faq', kind: 'Page', meta: 'Straight answers' },
+    { title: 'Bot guide', href: '/bot', kind: 'Page', meta: 'One page per system' },
+    { title: 'Moderation', href: '/moderation', kind: 'Page', meta: 'Actions and strike points' },
+    { title: 'Appeals', href: '/appeals', kind: 'Page', meta: 'Appeal form' },
     { title: 'Bot modules', href: '/modules', kind: 'Page', meta: `${BOT_MODULES.length} modules` },
     { title: 'Trust centre', href: '/trust', kind: 'Page', meta: 'Data, security, requests' },
     { title: 'Glossary', href: '/glossary', kind: 'Page', meta: 'Terms defined' },
@@ -92,7 +95,7 @@ export async function getPaletteItems(): Promise<PaletteItem[]> {
     ...COMMAND_GROUPS.flatMap((group) =>
       COMMANDS.filter((command) => command.group === group.id).map((command) => ({
         title: `/${command.name}`,
-        href: `/commands#cmd-${command.name}`,
+        href: `/commands#cmd-${commandSlug(command.name)}`,
         kind: 'Command',
         meta: group.label,
       })),

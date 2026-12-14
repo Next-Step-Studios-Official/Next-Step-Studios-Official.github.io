@@ -1,0 +1,82 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { STAFF_GUIDES, type StaffGuide } from '../../lib/staff-guides';
+
+export function getStaticPaths() {
+  return STAFF_GUIDES.map((guide, index) => ({
+    params: { slug: guide.slug },
+    props: {
+      guide,
+      others: STAFF_GUIDES.filter((_, otherIndex) => otherIndex !== index) as StaffGuide[],
+    },
+  }));
+}
+
+const { guide, others } = Astro.props as { guide: StaffGuide; others: StaffGuide[] };
+---
+
+<Base title={guide.title} description={guide.summary} path={guide.url}>
+  <section class="page-head">
+    <div class="container">
+      <div class="page-head-stack">
+        <Breadcrumbs
+          items={[
+            { label: 'Home', href: '/' },
+            { label: 'Bot guide', href: '/bot' },
+            { label: 'Staff guides', href: '/bot/staff-guides' },
+            { label: guide.title.replace(' Guide', '') },
+          ]}
+        />
+        <p class="eyebrow">Staff guide</p>
+        <h1 class="display display--page">{guide.title}</h1>
+        <p class="lede">{guide.summary}</p>
+        <div class="meta-bar">
+          <span>{guide.sections.length} sections</span>
+          <span>Same text as /staff-guides</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--flush">
+    <div class="container">
+      <div class="guide-layout">
+        <article class="prose">
+          {guide.sections.map((section) => (
+            <section>
+              <h2 id={section.heading.toLowerCase().replace(/[^a-z0-9]+/g, '-')}>{section.heading}</h2>
+              <ul class="bot-list">
+                {section.lines.map((line) => <li>{line}</li>)}
+              </ul>
+            </section>
+          ))}
+
+          <p class="guide-source">
+            This is the guide the bot holds in <code>bot/core/config/staff_guides.py</code>. If the two ever differ,
+            the bot text is the one staff see in Discord, and this page is out of date.
+          </p>
+        </article>
+
+        <aside class="bot-aside">
+          <div class="panel bot-aside-panel">
+            <p class="label">The other guides</p>
+            <ul class="link-list">
+              {others.map((other) => (
+                <li><a class="text-link" href={other.url}>{other.title} →</a></li>
+              ))}
+            </ul>
+          </div>
+          <div class="panel bot-aside-panel">
+            <p class="label">In Discord</p>
+            <p class="muted">
+              <code>/staff-guides</code> opens the same three guides in a panel. Staff can post them to the staff
+              information channel with <code>/staff-guides-publish</code>.
+            </p>
+            <a class="text-link" href="/bot/staff-guides">The staff guides system →</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</Base>
