@@ -52,7 +52,7 @@ const PAGES: IndexEntry[] = [
   { type: 'Page', title: 'Devlog', url: '/devlog', text: 'Notes from the work. Short entries about what is being built and what is unfinished.' },
   { type: 'Page', title: 'Command reference', url: '/commands', text: 'Every slash command in the Next Step Bot, with its options, grouped by system.' },
   { type: 'Page', title: 'Bot guide', url: '/bot', text: 'One page for each system in the Next Step Bot: tickets, suggestions, applications, staff profiles, leave of absence, giveaways, counting, economy, leveling, polls, welcome, announcements, rules, purge and staff guides.' },
-  { type: 'Page', title: 'Moderation', url: '/moderation', text: 'Warn, timeout, kick, ban, unban, softban, note, cases and strikes. Strike points of 1, 2, 3 and 5, an automatic timeout at 3 points, an automatic ban at 6 points, and points that stop counting after 30 days.' },
+  { type: 'Page', title: 'Moderation', url: '/moderation', text: 'Warn, timeout, kick, ban, unban, softban, note, cases and strikes. Strike points of 1, 2, 3 and 5, an automatic timeout at 3 points, an automatic ban at 15 points, and points that never expire.' },
   { type: 'Page', title: 'Appeals', url: '/appeals', text: 'How to appeal a warning, timeout, kick or ban, with the four form questions: case number, what happened, why it should change, and anything else.' },
   { type: 'Page', title: 'Search', url: '/search', text: 'Search every policy, devlog entry, command, FAQ answer and page on the site. The index is a file; nothing is sent anywhere.' },
   { type: 'Page', title: 'How Step works', url: '/step', text: 'What Step can answer, how it handles a question, and why it is local only with no API, account or conversation storage.' },

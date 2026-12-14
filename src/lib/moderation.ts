@@ -88,7 +88,7 @@ export const MODERATION_STEPS = [
   },
   {
     title: 'The points are added',
-    body: 'The case adds strike points to the member. The bot adds up the points that still count, then checks the automatic limits.',
+    body: 'The case adds strike points to the member. The bot adds up every point on the member, then checks the automatic limits.',
   },
   {
     title: 'The member is told',
@@ -103,8 +103,7 @@ export const MODERATION_STEPS = [
 export const STRIKE_LIMITS = {
   timeoutAt: 3,
   timeoutMinutes: 1440,
-  banAt: 6,
-  decayDays: 30,
+  banAt: 15,
 };
 
 export const MODERATION_LIMITS: { label: string; value: string }[] = [
@@ -113,9 +112,9 @@ export const MODERATION_LIMITS: { label: string; value: string }[] = [
   { label: 'Duplicate window', value: '10 seconds, to stop a double click' },
   { label: 'Case numbers', value: 'NSS-00001 and up, five digits' },
   { label: 'Case statuses', value: 'active, expired, revoked' },
-  { label: 'Automatic timeout', value: 'At 3 active points, for 1440 minutes (24 hours)' },
-  { label: 'Automatic ban', value: 'At 6 active points' },
-  { label: 'Points stop counting after', value: '30 days' },
+  { label: 'Automatic timeout', value: 'At 3 points, for 1440 minutes (24 hours)' },
+  { label: 'Automatic ban', value: 'At 15 points' },
+  { label: 'Points expire', value: 'Never. There is no reset and no decay.' },
   { label: 'Strike history page', value: '6 cases per page' },
 ];
 

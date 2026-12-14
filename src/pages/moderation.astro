@@ -16,7 +16,7 @@ const zeroPointRows = MODERATION_ACTIONS.filter((action) => action.points === 0)
 
 <Base
   title="Moderation"
-  description="What each moderation action does, the strike points it adds, the automatic timeout at 3 points, the automatic ban at 6, and how points stop counting after 30 days."
+  description="What each moderation action does, the strike points it adds, the automatic timeout at 3 points, the automatic ban at 15, and why points never expire."
   path="/moderation"
 >
   <section class="page-head">
@@ -39,7 +39,7 @@ const zeroPointRows = MODERATION_ACTIONS.filter((action) => action.points === 0)
           <span>{MODERATION_ACTIONS.length} actions</span>
           <span>Timeout at {STRIKE_LIMITS.timeoutAt} points</span>
           <span>Ban at {STRIKE_LIMITS.banAt} points</span>
-          <span>Reset after {STRIKE_LIMITS.decayDays} days</span>
+          <span>Points never expire</span>
         </div>
       </div>
     </div>
@@ -49,7 +49,7 @@ const zeroPointRows = MODERATION_ACTIONS.filter((action) => action.points === 0)
     <div class="container">
       <div class="section-head">
         <h2>The strike points</h2>
-        <span class="label">One point per warning</span>
+        <span class="label">Points never expire</span>
       </div>
 
       <div class="strike-grid">
@@ -71,14 +71,14 @@ const zeroPointRows = MODERATION_ACTIONS.filter((action) => action.points === 0)
         <div class="panel strike-card">
           <p class="strike-value">5</p>
           <p class="strike-label">Ban and softban</p>
-          <p class="strike-text">Each adds five points. One more warning reaches the automatic ban limit.</p>
+          <p class="strike-text">Each adds five points. Three bans reach the automatic ban limit.</p>
         </div>
       </div>
 
       <div class="prose moderation-prose">
         <h2 id="automatic-actions">What happens at a limit</h2>
         <p>
-          After each action the bot adds up the points that still count. At
+          After each action the bot adds up every point on the member. At
           <strong>{STRIKE_LIMITS.timeoutAt} points</strong> it adds a timeout of
           <strong>{STRIKE_LIMITS.timeoutMinutes} minutes</strong>. That is 24 hours. At
           <strong>{STRIKE_LIMITS.banAt} points</strong> it bans the member.
@@ -89,15 +89,20 @@ const zeroPointRows = MODERATION_ACTIONS.filter((action) => action.points === 0)
           turned off.
         </p>
 
-        <h2 id="the-reset">The 30 day reset</h2>
+        <h2 id="points-never-expire">Points never expire</h2>
         <p>
-          A point stops counting 30 days after the case. The bot counts only the points inside that window, so an
-          old case cannot push a member over a limit. The case itself stays in the history, and the history is never
-          rewritten.
+          A point stays on the member for good. There is no reset and no decay period. An old case still counts
+          towards the next limit.
         </p>
         <p>
-          /strikes shows the active points, the date the next point stops counting, and each case with the points it
-          added. A member can see their own history. Staff can see anyone.
+          <code>/strikes</code> shows the points and every case, newest first. A member can see their own points.
+          Staff can see anyone.
+        </p>
+
+        <h2 id="by-hand">Staff can act by hand</h2>
+        <p>
+          Staff can also warn, time out, kick or ban by hand, without the points. A hand action still saves a case,
+          so the history stays complete.
         </p>
 
         <h2 id="actions">Each action</h2>
@@ -156,9 +161,9 @@ const zeroPointRows = MODERATION_ACTIONS.filter((action) => action.points === 0)
 
         <h2 id="protections">Who the bot will not touch</h2>
         <ul class="bot-list">
-          <li>A member whose highest role is above the highest role of the bot.</li>
-          <li>A bot owner.</li>
-          <li>The bot itself.</li>
+          <li>The server owner.</li>
+          <li>A server administrator.</li>
+          <li>A member with a role above the role of the staff member.</li>
         </ul>
         <p>
           A second identical action on the same member within 10 seconds is refused, which stops a double click from
@@ -229,8 +234,8 @@ const zeroPointRows = MODERATION_ACTIONS.filter((action) => action.points === 0)
         ))}
       </dl>
       <p class="muted moderation-note">
-        Staff can change every value on this page in the moderation config. A server may use different points or a
-        different reset window.
+        Staff can change every value on this page in the moderation config. A server may use different points or
+        different limits.
       </p>
     </div>
   </section>

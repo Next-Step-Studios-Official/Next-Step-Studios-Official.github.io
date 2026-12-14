@@ -326,7 +326,7 @@ export const GET: APIRoute = async () => {
       'moderation',
       'Moderation',
       ['moderation', 'strike points', 'how does moderation work', 'warn timeout kick ban', 'automatic ban'],
-      `Each action saves a case, numbered NSS-00001 and up. A warning adds 1 point, a timeout 2, a kick 3, and a ban or softban 5. At 3 active points the bot adds a 24 hour timeout; at 6 it bans the member. Points stop counting 30 days after the case, and the history keeps every case.`,
+      `Each action saves a case, numbered NSS-00001 and up. A warning adds 1 point, a timeout 2, a kick 3, and a ban or softban 5. At 3 points the bot adds a 24 hour timeout; at 15 it bans the member. Points never expire: there is no reset and no decay. Staff can also act by hand without points. The bot does not punish the server owner, a server administrator, or a member with a role above the staff member.`,
       [link('/moderation', 'Moderation'), link('/appeals', 'Appeals'), link('/policies/bot/moderation', 'Moderation policy')],
       8,
     ),
