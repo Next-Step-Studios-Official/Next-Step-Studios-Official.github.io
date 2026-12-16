@@ -1,13 +1,13 @@
 ---
 title: "Discord Bot Moderation and Enforcement Policy"
 shortTitle: "Moderation and Enforcement Policy"
-version: "0.2.0"
+version: "0.3.0"
 docStatus: "Draft for review. Not yet effective."
 appliesTo: "The private Next Step Studios Discord server and moderation-related Bot workflows"
 order: 5
 summary: "How moderation decisions are made and enforced."
 plainSummary: "Moderation should be consistent, proportionate and explained. The policy describes how reports and rule violations are reviewed, the kinds of outcomes that are possible, and how an appeal is handled."
-updated: 2026-11-21
+updated: 2026-12-16
 ---
 
 ## 1. Purpose
@@ -380,11 +380,15 @@ A record may include:
 - Related review or appeal information.
     
 
-The precise record structure and retention schedule must be established before persistent moderation records are treated as operational.
+The Bot's moderation system is implemented in the source and stores records in `data/moderation/moderation.sqlite3`. It has two tables: `cases` (including `case_number`, `action`, `target_id`, `moderator_id`, `reason`, `duration_seconds`, `created_at`, `expires_at`, `status`, `automatic`, `appeal_allowed`) and `strikes` (including `case_id`, `user_id`, `points`, `reason`, `created_at`, `expires_at`).
 
-The Bot's persistent moderation and infraction recordkeeping is currently planned and is not confirmed as fully implemented.
+The Bot saves a case for warn, timeout, kick, ban, softban, unban, untimeout, note and case changes. The shipped point values are: warn 1, timeout 2, kick 3, ban 5, softban 5, and 0 for the other actions. When a member reaches 3 active points, the Bot adds an automatic timeout of 1440 minutes (24 hours). At 15 active points, it adds an automatic ban. The automatic timeout and automatic ban each have their own switch.
 
-This Policy does not promise that the Bot currently maintains a complete or permanent infraction history.
+Strike decay is off by default (`STRIKE_DECAY_ENABLED` is False), so points count indefinitely. If staff turn decay on, each point stops counting after 30 days. `KEEP_EXPIRED_STRIKES` is True, so expired strike rows are kept.
+
+A bot owner can run `/moderation-reset` to delete a member's cases and strike points and the log messages of those cases, and to try to lift an active timeout or ban. It cannot unsend private messages the Bot already sent.
+
+This Policy does not promise that the Bot maintains a complete or permanent infraction history. Records are subject to the Data Retention and Deletion Policy.
 
 ---
 
@@ -412,13 +416,13 @@ It is not an automatic entitlement to reversal, a guarantee of a response within
 
 The Operator may define which moderation actions are eligible for appeal and what information is required.
 
-The exact eligibility rules, submission limits, review process, and decision authority must be finalized before a dedicated appeal Feature is enabled.
+The appeal workflow is described in section 11.3. The Operator may change which actions are appealable and what information is required.
 
-### 11.3 Planned appeal Feature
+### 11.3 Appeal tickets
 
-A dedicated ban appeal workflow is planned and is not currently confirmed as operational.
+The appeal Feature is available in the Bot source. `/appeal` opens a private appeal form with four questions: case number, what happened, why the decision should change, and an optional field for anything else. Submitting the form opens one appeal ticket through the normal ticket system. A member can have only one open appeal ticket at a time.
 
-Until it is implemented and verified, Users should not assume that a Bot command or automated appeal process is available.
+The appeal ticket is handled by staff under the ticket workflow and this Policy. The website also has an `/appeals` page that explains the appeal questions. Using `/appeal` does not guarantee that a decision will be changed.
 
 ### 11.4 Review considerations
 
@@ -506,7 +510,7 @@ Moderation information should not be:
 
 The Privacy Policy and Data Retention and Deletion Policy govern the handling and retention of Bot-related records.
 
-Because persistent moderation and appeal recordkeeping are planned, the Operator must define their storage, access, retention, and deletion behavior before enabling them in production.
+Moderation records are stored in the moderation database described in section 9. Appeals use the ticket system and its records. Access is limited to the Operator and to staff roles configured for moderation and ticket handling. The Privacy Policy and Data Retention and Deletion Policy govern the handling and retention of these records. The Operator should keep review, correction and deletion behavior consistent with those policies.
 
 ---
 
@@ -686,7 +690,7 @@ Before publication, the Operator should:
 
 ### Records and privacy
 
-- Verify whether persistent moderation records are implemented.
+- Confirm that the moderation database and its records match this Policy.
     
 - Define the fields stored in each moderation record.
     
@@ -701,7 +705,7 @@ Before publication, the Operator should:
 
 ### Appeals
 
-- Complete the appeal workflow before describing it as operational.
+- Confirm that the appeal ticket workflow matches this Policy.
     
 - Define eligible decisions.
     

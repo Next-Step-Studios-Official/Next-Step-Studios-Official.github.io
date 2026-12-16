@@ -104,8 +104,8 @@ export const BOT_MODULES: BotModule[] = [
       '/interview_request',
       '/interview_confirm',
       '/interview_publish_slot',
-      '/staff_profile',
-      '/staff_profile_delete',
+      '/staff-profile',
+      '/staff-profile-delete',
     ],
   },
   {
@@ -172,8 +172,9 @@ export const BOT_MODULES: BotModule[] = [
     name: 'Logging and diagnostics',
     group: 'Moderation and roles',
     summary:
-      'Server logging plus developer diagnostics used while testing the bot locally. Planned.',
+      'There is no separate logging cog. Moderation, tickets, applications, leave of absence, FAQ and purge write log messages to the nss-bot-logs channel (1559981683032326315). Planned as a standalone module.',
     status: 'planned',
+    note: 'No standalone cog; logs go to nss-bot-logs',
   },
 
   // -------------------------------------------------------------- utilities
@@ -313,8 +314,8 @@ export const BOT_MODULES: BotModule[] = [
     name: 'Server statistics',
     group: 'Utilities',
     summary:
-      'Counter channels and server figures driven by a config file. Not planned for the near future.',
-    status: 'planned',
+      'Creates and maintains server statistics counter channels from config/server_stats.py. The cog is loaded in the bot. Shipped default counters include members, bots, text channels, voice channels and server creation date; it refreshes them on a timer and on server events. The studio has not confirmed it as tested.',
+    status: 'testing',
   },
   {
     id: 'help',

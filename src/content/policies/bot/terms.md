@@ -1,13 +1,13 @@
 ---
 title: "Discord Bot Terms of Service"
 shortTitle: "Terms of Service"
-version: "0.2.0"
+version: "0.3.0"
 docStatus: "Draft for review. Not yet effective."
 appliesTo: "The Next Step Studios Discord bot operating in the single private Next Step Studios Discord server"
 order: 1
 summary: "The terms governing use of the Next Step Studios Discord bot."
 plainSummary: "These terms cover use of the bot in the studio's one private Discord server. The bot is not offered as a public or commercial service for other servers. The document sets out permitted use, the operator's role and what happens when the rules are broken."
-updated: 2026-11-21
+updated: 2026-12-16
 ---
 
 ## 1. Introduction
@@ -262,7 +262,7 @@ The Operator may accept, decline, defer, request clarification, or close an appl
 
 Information submitted through an application Feature may be processed or stored for review, administration, recordkeeping, and related purposes.
 
-The current understanding is that application answers and staff-related information are stored in a local database during testing. The precise production storage arrangement and retention schedule must be verified and documented before final publication of the applicable Privacy Policy and Data Retention and Deletion Policy.
+Application data is stored in a local database (`data/applications/applications.sqlite3`). The Privacy Policy and Data Retention and Deletion Policy describe the current storage and retention position. No fixed retention period is promised.
 
 ### 6.4 No guarantee of confidentiality from all reviewers
 
@@ -288,11 +288,9 @@ Depending on the implemented workflow, ticket information may include messages, 
 
 ### 7.3 Transcripts and storage
 
-The ticket Feature exists, but the precise behavior for transcript generation, transmission, and long-term persistence has not been fully verified.
+Ticket records are stored in a local database (`data/tickets/tickets.sqlite3`). The Bot generates a plain text transcript for a ticket and stores it under `data/transcripts/`; the ticket record stores the transcript path. The config auto-sends the transcript when a ticket is closed and preserves it on deletion by default. Closed tickets are deleted after 30 days by default.
 
-Accordingly, these Terms do not promise that every ticket is permanently archived, that every ticket transcript is retained, or that a particular deletion process is already operational.
-
-The Operator must verify the actual ticket workflow and update the applicable Privacy Policy and Data Retention and Deletion Policy before making definitive production commitments about ticket storage.
+These Terms do not promise that every ticket is permanently archived, that every ticket transcript is retained forever, or that every deletion process is complete. The Privacy Policy and Data Retention and Deletion Policy describe the current retention position; no fixed retention period is promised.
 
 ### 7.4 Sensitive information
 
@@ -362,11 +360,11 @@ These Terms do not create a guaranteed warning sequence or require the Operator 
 
 ### 9.3 Appeals
 
-An appeal process may be provided for eligible moderation decisions.
+An appeal process is available for eligible moderation decisions.
 
-An appeal is a request for review, not a guarantee that the original decision will be reversed, reduced, or reconsidered within a particular timeframe.
+`/appeal` opens a private appeal form and later one appeal ticket through the normal ticket system. A member can have only one open appeal ticket at a time.
 
-The Ban Appeal Feature is planned and must not be treated as operational until it has been implemented and verified. Any appeal process that becomes available will be governed by the applicable appeal instructions and Moderation and Enforcement Policy.
+An appeal is a request for review, not a guarantee that the original decision will be reversed, reduced, or reconsidered within a particular timeframe. Appeals are governed by the applicable appeal instructions and the Moderation and Enforcement Policy.
 
 ### 9.4 Separate Discord enforcement
 

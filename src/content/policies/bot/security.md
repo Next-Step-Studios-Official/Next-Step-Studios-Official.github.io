@@ -1,13 +1,13 @@
 ---
 title: "Discord Bot Security and Data Protection Overview"
 shortTitle: "Security and Data Protection Overview"
-version: "0.2.0"
+version: "0.3.0"
 docStatus: "Draft for review. Not yet effective."
 appliesTo: "The Next Step Studios Discord bot operating in the single private Next Step Studios Discord server"
 order: 7
 summary: "The security and data protection practices described for the Discord bot."
 plainSummary: "The overview describes least-privilege access, restricted administrative access, secrets kept out of source, and the current single-server context. It also identifies safeguards that are not yet claimed or verified, rather than presenting them as finished."
-updated: 2026-11-21
+updated: 2026-12-16
 ---
 
 ## 1. Purpose
@@ -34,19 +34,19 @@ Its current testing arrangement involves hosting it on the Operator's own comput
 
 The current understanding is:
 
-- Application answers and staff-related information are stored in a local database.
+- Application, ticket, suggestion, announcement, moderation, staff profile, leave of absence, giveaway, role, leveling, economy, counting, poll and welcome/onboarding records are stored in local SQLite databases under `data/`.
     
-- Some temporary workflow information is stored in JSON files.
+- Some workflow state and temporary information is stored in JSON files, including announcement drafts, staff guide publication state and FAQ panel state.
     
-- Announcement history is intended to be stored in SQLite.
+- Ticket transcripts are generated as plain text files under `data/transcripts/` and their path is stored on the ticket record.
     
-- Ticket transcript generation and persistence have not been fully verified.
+- Moderation recordkeeping is implemented in `data/moderation/moderation.sqlite3` (tables `cases` and `strikes`); decay is off by default, so points count indefinitely unless staff turn decay on.
     
-- Persistent moderation and infraction recordkeeping are planned.
+- Punishment appeals are available through `/appeal`, which opens a ticket in the ticket system.
     
-- A dedicated ban appeal workflow is planned.
+- Backups exist under `data/tickets/backups/`, `data/applications/backups/` and the operator's `backups/db/` folders.
     
-- The encryption-at-rest status of the local database and related files has not been confirmed.
+- The encryption-at-rest status of the local databases and related files has not been confirmed.
     
 - The backup lifecycle and backup-retention schedule have not been finalized.
     

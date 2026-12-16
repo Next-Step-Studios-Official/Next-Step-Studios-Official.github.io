@@ -1,13 +1,13 @@
 ---
 title: "Discord Bot Data Retention and Deletion Policy"
 shortTitle: "Data Retention and Deletion Policy"
-version: "0.2.0"
+version: "0.3.0"
 docStatus: "Draft framework. Retention schedules and deletion procedures require implementation and verification."
 appliesTo: "Information processed by the Next Step Studios Discord bot in the single private Next Step Studios Discord server"
 order: 6
 summary: "How long the Discord bot retains information, and how it is deleted."
 plainSummary: "This is a framework, not a finished schedule. It explains the intent to keep records only as long as they are needed, review them, and delete them on request or when they are no longer required. The specific periods and procedures still need implementation and verification."
-updated: 2026-11-21
+updated: 2026-12-16
 ---
 
 ## 1. Purpose
@@ -68,24 +68,20 @@ The Bot is currently being tested on the Operator's own computer.
 
 The current understanding of its storage arrangements is:
 
-- Application answers and staff-related information are stored in a local database.
+- Application, ticket, suggestion, announcement, moderation, staff profile, leave of absence, giveaway, role, leveling, economy, counting, poll and welcome/onboarding records are stored in local SQLite databases under `data/`.
     
-- Some temporary workflow information is stored in JSON files.
+- Temporary JSON files are used for announcement drafts and for state files such as staff guide publication state and FAQ panel state.
     
-- Announcement history is intended to be stored in SQLite.
+- Ticket transcripts are generated as plain text files under `data/transcripts/`, and the ticket record stores the path in `transcript_path`.
     
-- The ticket Feature exists, but transcript generation and persistence have not been fully verified.
+- Backups exist under `data/tickets/backups/`, `data/applications/backups/` and the operator's `backups/db/` folders.
     
-- Persistent moderation and infraction recordkeeping are planned and are not confirmed as operational.
-    
-- A dedicated ban appeal workflow is planned and is not confirmed as operational.
-    
-- The encryption-at-rest status of the local database and related files has not been confirmed.
+- The encryption-at-rest status of the local databases and related files has not been confirmed.
     
 - The backup lifecycle and backup-retention schedule have not been finalized.
     
 
-This Policy records the known implementation context. It does not claim that every planned storage arrangement is already active.
+This Policy records the known implementation context at the date of this version. It does not promise fixed retention periods.
 
 The Operator must update the internal Bot Data and Feature Register whenever the implementation changes.
 
@@ -97,24 +93,64 @@ The following table identifies the major data categories and the current retenti
 
 |Data category|Current understanding|Retention requirement|
 |---|---|---|
-|Discord User IDs|Used to identify Users and associate interactions with records.|Retain only while needed for the relevant Feature, account association, or legitimate recordkeeping purpose.|
-|Discord Server ID|Used to identify the Server in which the Bot operates.|Retain while required for Bot operation and configuration.|
-|Usernames and display names|May be processed through Discord interactions. Persistent storage is not verified.|Determine whether they are stored. Avoid retaining them where a User ID is sufficient.|
-|Channel, role, message, and interaction identifiers|May be processed where needed by individual Features.|Retain only where necessary for configuration, routing, or record association.|
+|Discord User IDs and Server ID|Used to identify Users and the Server and associate records across Features.|No fixed period promised. Retain only while needed for the relevant Feature, account association, or legitimate recordkeeping purpose.|
+|Usernames and display names|Persistently stored in `announcements.creator_username`, `guild_name` and `channel_name`, and in ticket transcript files. Also processed during interactions.|No fixed period promised. Retain only where needed; avoid retaining them where a User ID is sufficient.|
+|Channel, role, message, and interaction identifiers|Stored where needed by individual Features and configuration.|No fixed period promised. Retain only where necessary for configuration, routing, or record association.|
 |Bot configuration|Includes operational settings and mappings.|Retain while the configuration is needed. Review when Features, roles, or channels change.|
-|Application answers|Stored in a local database during testing.|Establish a schedule based on application status, review needs, and legitimate recordkeeping requirements.|
-|Staff information|Stored with application-related information during testing.|Establish a separate schedule where the purpose and sensitivity differ from ordinary applications.|
-|Ticket conversations|Ticket Feature exists; exact persistence behavior is not verified.|Verify message storage and transcript behavior before production. Define separate rules for open tickets, closed tickets, and transcripts.|
-|Ticket attachments|Exact handling is not verified.|Determine whether files are copied, stored, or retained separately. Define deletion behavior for each location.|
-|Suggestion records|Suggestion functionality exists; storage and cleanup behavior must be verified.|Define retention based on submission status and operational purpose.|
-|Announcement drafts|Some workflow information is understood to use temporary JSON files.|Delete when no longer needed, subject to a defined recovery or review period.|
-|Announcement history|Intended to use SQLite.|Retain only while needed for publication history, administration, and accountability.|
-|Moderation records|Persistent moderation and infraction records are planned.|Define severity-based schedules before enabling persistent records.|
-|Appeal records|Dedicated ban appeal workflow is planned.|Define schedules for open, resolved, withdrawn, and related appeal records before enabling the Feature.|
+|Application answers and staff profiles|Stored in `data/applications/applications.sqlite3` and `data/staff_profiles/staff_profiles.sqlite3`, with backups under `data/applications/backups/`.|No fixed period promised. Define a schedule based on application status, staff needs, and legitimate recordkeeping requirements.|
+|Ticket conversations and metadata|Stored in `data/tickets/tickets.sqlite3` (tables `tickets`, `ticket_audit`, `ticket_counter`, `ticket_counters`).|No fixed period promised for every record. Closed tickets are deleted after 30 days by default; backups exist under `data/tickets/backups/`.|
+|Ticket transcripts|Plain text files under `data/transcripts/`; path stored in `tickets.transcript_path`. Attachment URLs and author names may appear in the transcript.|No fixed period promised. Transcripts are preserved on ticket deletion by default; define deletion behavior for each copy.|
+|Ticket attachments|Attachment files are not copied into the ticket database; attachment URLs may be recorded in transcripts.|No fixed period promised. Define deletion behavior for each location.|
+|Suggestion records|Stored in `data/suggestions/suggestions.sqlite3` with votes, edit/status/vote history and audit tables.|No fixed period promised; subject to `/suggestion-cleanup` and any later approved schedule.|
+|Announcement drafts|JSON files, removed after publication or cancellation and expired after 24 hours by default.|Configured cleanup applies, but no fixed retention promise is made for failures, copies or backups.|
+|Announcement history|Stored in `data/announcements/announcements.sqlite3` (`announcements`, `announcement_deliveries`, `announcement_templates`, schema tables).|No fixed period promised. Retain only while needed for publication history, administration and accountability.|
+|Moderation records|Stored in `data/moderation/moderation.sqlite3` (`cases`, `strikes`). Strike decay is off by default; expired strikes are kept by default.|No fixed period promised; subject to `/moderation-reset` and any later approved schedule.|
+|Appeal records|Available through `/appeal`; stored as tickets in `data/tickets/tickets.sqlite3` and related transcripts.|No fixed period promised; follows the ticket retention position above.|
+|Leave of absence records|Stored in `data/loa/loa.sqlite3` in ten `loa_*` tables.|No fixed period promised; define retention for open, decided, extended and cancelled requests.|
+|Giveaway records and pictures|Stored in `data/giveaways/giveaways.sqlite3`; pictures under `data/giveaways/images/`. Pictures are removed after 7 days by default.|No fixed period promised for every record; configured picture cleanup applies.|
+|Role management records|Stored in `data/roles/database/role_management.sqlite3` (`managed_roles`, `panels`, `role_suggestions`, `role_suggestion_cooldowns`).|No fixed period promised; expired cooldown cleanup has a configured default of 30 days after expiry.|
+|Leveling records|Stored in `data/levels/levels.sqlite3` (`levels`, `level_settings`, `schema_version`).|No fixed period promised; `/level-admin reset` can remove XP from a member or everyone.|
+|Economy records|Stored in `data/economy/economy.sqlite3` (`economy_accounts`, `economy_purchases`, `economy_shop_roles`).|No fixed period promised.|
+|Counting records|Stored in `data/counting/counting.sqlite3` (`counting_channels`, `counting_strikes`).|No fixed period promised.|
+|Poll records|Stored in `data/polls/polls.sqlite3` (`polls`, `poll_votes`, `poll_settings`).|No fixed period promised.|
+|Welcome and onboarding records|Stored in `data/welcome_onboarding/welcome_onboarding.sqlite3` (`onboarding_sessions`, `onboarding_steps`, `schema_version`).|No fixed period promised; `/onboarding-reset` clears one member's progress.|
+|Staff guide publication state|`data/staff_guides/published.json` stores channel and message IDs for the three guides.|No fixed period promised; it contains no member content.|
+|FAQ panel state|`bot/cogs/utilities/faq/faq_panel_state.json` stores channel and message IDs for the two panels.|No fixed period promised; it contains no member content.|
 |Technical logs|Error and operational logs may be generated.|Establish a documented, limited retention period. Exclude credentials and unnecessary User Content.|
-|Backups|Backup system and lifecycle are not fully verified.|Define storage, protection, access, rotation, expiration, and deletion behavior before relying on backups in production.|
+|Backups|Copies exist under `data/tickets/backups/`, `data/applications/backups/` and the operator's `backups/db/` folders; rotation and expiry are not fully verified.|No fixed period promised. Define storage, protection, access, rotation, expiration and deletion behavior before relying on backups in production.|
 
-The table is a working inventory, not a claim that every category is currently stored.
+### 4.1 Confirmed storage locations
+
+- Applications: `data/applications/applications.sqlite3`, with per-type SQLite backups in `data/applications/backups/sqlite/{staff,developer,event_team,creator_media}/` and JSON backups in `data/applications/backups/json/staff/`.
+- Tickets and appeals: `data/tickets/tickets.sqlite3`, plain text transcripts in `data/transcripts/`, and backups in `data/tickets/backups/`.
+- Suggestions: `data/suggestions/suggestions.sqlite3`.
+- Announcements: `data/announcements/announcements.sqlite3`; drafts are JSON files.
+- Moderation: `data/moderation/moderation.sqlite3` (`cases`, `strikes`).
+- Staff profiles: `data/staff_profiles/staff_profiles.sqlite3` (`staff_profiles`, `staff_profile_posts`, `schema_meta`).
+- Leave of absence: `data/loa/loa.sqlite3` (ten `loa_*` tables).
+- Giveaways: `data/giveaways/giveaways.sqlite3`; pictures under `data/giveaways/images/`.
+- Roles: `data/roles/database/role_management.sqlite3`.
+- Leveling: `data/levels/levels.sqlite3`.
+- Economy: `data/economy/economy.sqlite3`.
+- Counting: `data/counting/counting.sqlite3`.
+- Polls: `data/polls/polls.sqlite3`.
+- Welcome and onboarding: `data/welcome_onboarding/welcome_onboarding.sqlite3`.
+- Staff guides: `data/staff_guides/published.json`.
+- FAQ panel state: `bot/cogs/utilities/faq/faq_panel_state.json`.
+
+### 4.2 Deletion and clean-up tools that exist
+
+The Bot source contains these deletion or clean-up controls:
+
+- `/suggestion-cleanup`: bot-owner command with preview and confirmation; removes final-status suggestions, all suggestions in the server, or one selected suggestion.
+- `/moderation-reset`: bot-owner command that deletes a member's cases and strike points (or resets the server), removes the log messages of those cases, and tries to lift an active timeout or ban. It cannot unsend private messages.
+- `/level-admin reset`: staff command that removes all XP from a member, or from everyone.
+- `/onboarding-reset`: staff command that clears one member's onboarding progress.
+- `/applications cleanup` and `/applications reset`: owner-confirmed commands that remove application records.
+- Closed ticket deletion after 30 days by default (`TICKET_DELETE_CLOSED_AFTER_DAYS`), plus `tools/reset_tickets_data.py`, which backs up the ticket database and clears the ticket tables.
+- Announcement drafts are removed after publication or cancellation and expire after 24 hours by default; giveaway pictures are removed after 7 days by default; expired role suggestion cooldowns are cleaned with a configured default of 30 days after expiry.
+
+These controls and defaults do not create a fixed retention promise for every record, copy or backup. No fixed retention periods are promised in this Policy; the Operator must still approve and implement a retention schedule.
 
 ---
 
@@ -143,7 +179,7 @@ The intended lifecycle should address:
 - Recovery following an error.
     
 
-A draft should not remain indefinitely after its purpose has ended unless there is a documented reason to retain it.
+A draft should not remain indefinitely after its purpose has ended unless there is a documented reason to retain it. The shipped config expires announcement drafts after 24 hours and deletes them on publication or cancellation.
 
 ### 5.2 Temporary JSON files
 
@@ -178,7 +214,7 @@ Repeated cleanup failures should be treated as an implementation issue, not as a
 
 ## 6. Applications and Staff Records
 
-Application answers and staff-related information are currently understood to be stored in a local database during testing.
+Application answers are stored in `data/applications/applications.sqlite3`, staff profiles are stored in `data/staff_profiles/staff_profiles.sqlite3`, and backup copies are stored under `data/applications/backups/`.
 
 The Operator must establish separate retention rules for different application states where appropriate.
 
@@ -220,9 +256,9 @@ No specific period is promised by this draft.
 
 ## 7. Tickets and Support Records
 
-The ticket Feature exists, but the actual transcript-generation and persistence behavior has not been fully verified.
+Ticket information is stored in `data/tickets/tickets.sqlite3` (`tickets`, `ticket_audit`, `ticket_counter`, `ticket_counters`). A plain text transcript is stored under `data/transcripts/` and its path is saved in `tickets.transcript_path`. The config auto-sends the transcript when a ticket is closed and preserves it on deletion by default. Ticket records are backed up under `data/tickets/backups/`.
 
-Before production, the Operator must determine exactly what happens to ticket information.
+Before production, the Operator should confirm the transcript delivery target and deletion behavior against the deployed configuration.
 
 ### 7.1 Open tickets
 
@@ -238,23 +274,17 @@ Closing a ticket should not automatically be treated as permanent deletion unles
 
 ### 7.3 Transcripts
 
-The Operator must verify:
+Confirmed behavior:
 
-- Whether transcripts are generated automatically.
+- Transcripts are generated as plain text files saved under `data/transcripts/`, and the path is saved on the ticket record.
     
-- Whether a transcript is sent to a Discord channel.
+- The config auto-sends the transcript when a ticket is closed; `/ticket-transcript` also generates a transcript on demand.
     
-- Whether a transcript is saved to local storage.
+- A transcript can include author names and Discord IDs, message content, timestamps, attachment URLs, embeds and stickers.
     
-- Whether the transcript is stored in a database.
+- The config preserves the transcript on ticket deletion by default and requires a transcript before final deletion.
     
-- Whether multiple copies are created.
-    
-- Whether attachments are included.
-    
-- Who can access the transcript.
-    
-- How each copy can be deleted.
+- Ticket records have backup copies under `data/tickets/backups/`.
     
 
 A transcript sent to a Discord channel may be subject to Discord's platform behavior and the access permissions of that channel. Deleting a local copy does not necessarily delete a Discord message containing the transcript.
@@ -267,7 +297,7 @@ The process must account for each location where a copy may exist.
 
 ### 7.5 Retention schedule required
 
-A defined schedule must be established for open tickets, closed tickets, transcripts, attachments, and related records before the ticket workflow is treated as fully documented for production.
+Closed tickets are deleted after 30 days by default (`TICKET_DELETE_CLOSED_AFTER_DAYS`), and `tools/reset_tickets_data.py` backs up the database and clears the ticket tables. No fixed retention period is promised for other ticket records, transcripts or backups; a defined schedule must still be approved for production.
 
 ---
 
@@ -315,21 +345,17 @@ The Operator should define what happens to:
 
 ### 8.3 Announcement history
 
-Announcement history is intended to be stored in SQLite.
+Announcement history is stored in `data/announcements/announcements.sqlite3` (`announcements`, `announcement_deliveries`, `announcement_templates`, schema tables). The confirmed fields are listed in the Privacy Policy and section 4.1.
 
-The Operator should retain only the information reasonably needed to understand what was published, when it was published, and the relevant administrative context.
-
-The exact fields and retention schedule must be verified.
+The Operator should retain only the information reasonably needed to understand what was published, when it was published, and the relevant administrative context. No fixed retention period is promised.
 
 ---
 
 ## 9. Moderation and Infraction Records
 
-Persistent moderation and infraction recordkeeping are planned.
+Moderation and infraction records are stored in `data/moderation/moderation.sqlite3` in the tables `cases` and `strikes`. The tables store the affected member ID, moderator ID, action, reason, duration, status, timestamps, strike points and whether an action was automatic. Warn, timeout, kick, ban and softban add strike points (1, 2, 3, 5 and 5 by default). At 3 active points the Bot adds an automatic timeout of 1440 minutes; at 15 active points it adds an automatic ban. Strike decay is off by default, so points count indefinitely; if enabled, points stop counting after 30 days. Expired strikes are kept by default. A bot owner can delete a member's cases and points with `/moderation-reset`.
 
-Before implementation, the Operator must establish a retention framework that takes account of the nature of each record.
-
-Potential categories may include:
+The Operator must still establish and approve a retention framework that takes account of the nature of each record. Categories include:
 
 - Warnings.
     
@@ -371,15 +397,15 @@ Relevant considerations may include:
 
 A complete moderation history is not automatically justified merely because it may be convenient.
 
-The actual retention schedule must be approved before persistent moderation records are enabled.
+No fixed retention period is promised for moderation records. The retention schedule must be approved and kept consistent with the code and configuration.
 
 ---
 
 ## 10. Ban Appeals and Review Records
 
-A dedicated ban appeal workflow is planned and is not confirmed as operational.
+Appeals are available through `/appeal` and stored as tickets in `data/tickets/tickets.sqlite3`, with related plain text transcripts under `data/transcripts/` and backups under `data/tickets/backups/`. A member can have only one open appeal ticket at a time.
 
-Before enabling the Feature, the Operator must define retention rules for:
+Retention rules should cover:
 
 - Submitted appeals.
     
@@ -404,7 +430,7 @@ After resolution, the Operator should determine what information remains necessa
 
 Appeal records should not be retained indefinitely simply because the original moderation action was permanent.
 
-The retention schedule must be documented before the Feature is treated as operational.
+Appeals follow the ticket retention position in this Policy. No fixed retention period is promised for appeal records, transcripts or backups.
 
 ---
 
@@ -449,7 +475,7 @@ The actual period must reflect the logging configuration and operational needs. 
 
 ## 12. Backups and Recovery Copies
 
-The backup system and lifecycle have not been fully verified.
+Backup copies exist under `data/tickets/backups/`, `data/applications/backups/` and the operator's `backups/db/` folders. The backup lifecycle, retention, rotation and encryption have not been fully verified.
 
 Before production, the Operator must document:
 
@@ -488,7 +514,7 @@ Where necessary, deletion and correction records should be reapplied after resto
 
 ### 12.3 No unverified backup promises
 
-This Policy does not claim that backups are currently created, encrypted, rotated, or automatically purged.
+This Policy does not claim that backups are encrypted, rotated, or automatically purged.
 
 Those behaviors must be verified before being represented as operational safeguards.
 

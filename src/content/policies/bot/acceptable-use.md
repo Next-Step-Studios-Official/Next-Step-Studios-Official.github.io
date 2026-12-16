@@ -1,13 +1,13 @@
 ---
 title: "Discord Bot Acceptable Use Policy"
 shortTitle: "Acceptable Use Policy"
-version: "0.2.0"
+version: "0.3.0"
 docStatus: "Draft for review. Not yet effective."
 appliesTo: "The Next Step Studios Discord bot operating in the single private Next Step Studios Discord server"
 order: 3
 summary: "What is and is not permitted when using the Discord bot."
 plainSummary: "Use the bot for the private server's community and administrative work, not to abuse, disrupt or break Discord's rules. The policy names prohibited behaviour and explains that access can be limited when someone misuses the bot."
-updated: 2026-11-21
+updated: 2026-12-16
 ---
 
 ## 1. Purpose
@@ -18,7 +18,7 @@ The Bot is operated by Candler Shaw under the public-facing name **Next Step Stu
 
 The Bot is intended exclusively for use within one private Next Step Studios Discord server (the **"Server"**). It is designed to support Server administration and community workflows, which may include applications, staff administration, tickets, suggestions, announcements, moderation-related tools, appeals, and other administrative functions.
 
-Not every Feature described in this Policy is currently implemented or available. Some are partially implemented, subject to verification, or planned for future development.
+Some Features described in this Policy are still in development or testing. A description of a Feature does not promise that it is available to you, and staff can restrict access.
 
 This Policy explains what Users may and may not do when interacting with the Bot. It supplements, but does not replace:
 
@@ -298,13 +298,13 @@ You must not:
 
 The existence of a command name, button, or interface does not mean you are authorized to use it.
 
-The Bot's persistent moderation and infraction recordkeeping is planned and must not be treated as a fully operational Feature until verified.
+The Bot's moderation system records cases and strike points in its local moderation database, as described in the Moderation and Enforcement Policy. Staff must use it only for legitimate moderation purposes.
 
 ---
 
 ## 9. Appeals and Review Requests
 
-If an appeal Feature becomes available, it must be used only for a genuine request to review an eligible moderation decision.
+The appeal Feature is available through `/appeal`. It must be used only for a genuine request to review an eligible moderation decision. Submitting the form opens one appeal ticket through the ticket system; a member can have only one open appeal ticket at a time.
 
 You must not:
 
@@ -327,7 +327,7 @@ You must not:
 
 An appeal does not guarantee that a decision will be reversed or reduced.
 
-The dedicated ban appeal workflow is planned and is not currently confirmed as operational. Any future appeal Feature will be subject to its published instructions and the Moderation and Enforcement Policy.
+Abuse of the appeal process may be handled under this Policy and the Moderation and Enforcement Policy. An appeal ticket is subject to the ticket rules and may be closed or limited where it is misused.
 
 ---
 

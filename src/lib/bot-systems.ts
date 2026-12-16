@@ -219,7 +219,7 @@ export const BOT_SYSTEMS: BotSystem[] = [
       { label: 'Questions per form', value: '16' },
       { label: 'Application types', value: '4' },
       { label: 'Cooldown after a form', value: '7 days for three types, none for Staff' },
-      { label: 'Decision buttons', value: 'Accept, reject, hold, request interview' },
+      { label: 'Decision buttons', value: 'Approve, Deny, Interview, Hold, Staff Note' },
     ],
     related: [
       { href: '/bot/staff-profiles', label: 'Staff profiles' },
@@ -513,8 +513,14 @@ export const BOT_SYSTEMS: BotSystem[] = [
         heading: 'Levels and roles',
         body: [
           'Each new level is announced in the channel where it was earned, or in one fixed channel if staff set one. The message shows the new level and the XP the next level needs.',
-          'A level can give a role. The level to role map is a setting in the leveling config file. Roles can stack, or each new role can replace the last one.',
+          'A level can give a role. The level to role map is a setting in config/leveling.json. The shipped map has 19 tiers:',
         ],
+        list: [
+          '10 to 100 in steps of 10: 10, 20, 30, 40, 50, 60, 70, 80, 90, 100',
+          '200 to 900 in steps of 100: 200, 300, 400, 500, 600, 700, 800, 900',
+          '1000',
+        ],
+        note: 'The shipped setting does not stack level roles (stack_roles is false), so each new level role replaces the last one.',
       },
       {
         heading: 'Commands',
@@ -528,7 +534,7 @@ export const BOT_SYSTEMS: BotSystem[] = [
       { label: 'XP per message', value: '15 to 25' },
       { label: 'Cooldown', value: '60 seconds per member' },
       { label: 'Leaderboard', value: 'Top 10, up to 25' },
-      { label: 'Level roles', value: 'Set in config/leveling.json' },
+      { label: 'Level roles', value: '19 tiers in config/leveling.json: 10 to 100 by 10, 200 to 900 by 100, and 1000' },
     ],
     related: [{ href: '/commands#group-leveling', label: 'Leveling commands' }],
   },
@@ -618,7 +624,7 @@ export const BOT_SYSTEMS: BotSystem[] = [
     name: 'Announcements',
     eyebrow: 'News for everyone',
     summary:
-      'Staff write an announcement in a private panel, check the preview, and publish it to a channel as plain text, an embed, or both.',
+      'Staff write an announcement in a private panel, check the preview, and publish it to a channel as plain text or an embed.',
     commandGroups: ['announcements'],
     sections: [
       {
@@ -643,7 +649,7 @@ export const BOT_SYSTEMS: BotSystem[] = [
         heading: 'Preview and publish',
         body: [
           'Every announcement is shown as a private preview before it goes out. Publishing asks for confirmation, and the bot refuses to publish the same draft twice.',
-          'A draft is kept as a JSON file while it is being written. It is removed after publication or cancellation, and kept if the panel times out, so a long announcement is not lost.',
+          'A draft is kept as a JSON file while it is being written. It is removed after publication or cancellation, and expires after 24 hours.',
         ],
       },
       {
@@ -654,11 +660,11 @@ export const BOT_SYSTEMS: BotSystem[] = [
       },
     ],
     limits: [
-      { label: 'Formats', value: 'Plain text, embed, or both' },
+      { label: 'Formats', value: 'Plain text or embed' },
       { label: 'Colour presets', value: '25, plus custom hex' },
       { label: 'Command cooldown', value: '5 seconds' },
       { label: 'Preview timeout', value: '3 minutes' },
-      { label: 'Drafts', value: 'Saved as JSON files until published or cancelled' },
+      { label: 'Drafts', value: 'JSON files, removed after publish, cancellation or 24 hours' },
     ],
     related: [
       { href: '/guides/announcements', label: 'Announcements guide' },
@@ -736,8 +742,8 @@ export const BOT_SYSTEMS: BotSystem[] = [
           'Member type: humans or bots',
           'Content: messages with links, or with files',
           'Dates: before or after a day, written as YYYY-MM-DD',
-          'Limit: how many messages to inspect, up to 1000',
-          'Pinned messages: kept unless staff ask for them to go',
+          'Limit: 1 to 1000 matching messages when set; leave empty for all matching messages',
+          'Pinned messages: included by default in the shipped config',
         ],
       },
       {
@@ -754,9 +760,9 @@ export const BOT_SYSTEMS: BotSystem[] = [
       },
     ],
     limits: [
-      { label: 'Message limit', value: '1 to 1000 per run' },
+      { label: 'Message limit', value: '1 to 1000 when set; empty means all matching messages' },
       { label: 'Reason', value: 'Required, 3 to 300 characters' },
-      { label: 'Pinned messages', value: 'Kept by default' },
+      { label: 'Pinned messages', value: 'Included by default' },
       { label: 'Log', value: 'Every run, in the ticket log channel' },
     ],
     related: [
@@ -789,7 +795,7 @@ export const BOT_SYSTEMS: BotSystem[] = [
           'Dev updates: how to show progress between releases, with a build number',
           'Leaks: what the community may see early, and what must stay private',
         ],
-        note: 'The bot needs the staff information channel ID in its config before publish can work. With no channel set, it replies with an error instead of failing quietly.',
+        note: 'The publish target is the staff-info channel set as STAFF_INFO_CHANNEL_ID in the bot config. If no channel is set, it replies with an error instead of failing quietly.',
       },
     ],
     limits: [
@@ -802,6 +808,124 @@ export const BOT_SYSTEMS: BotSystem[] = [
       { href: '/guides/dev-updates', label: 'Dev updates guide' },
       { href: '/guides/leaks', label: 'Leaks guide' },
     ],
+  },
+
+  // ------------------------------------------------------------------- roles
+  {
+    id: 'roles',
+    name: 'Roles',
+    eyebrow: 'Self-service roles',
+    summary:
+      'Members pick their own roles from a posted panel. The bot manages the roles in the config, records the published panels and accepts role suggestions for staff review.',
+    commandGroups: ['roles'],
+    sections: [
+      {
+        heading: 'Seven categories',
+        body: [
+          'The categories and role options live in bot/core/config/roles.py. The shipped config defines seven categories and 114 role options.',
+        ],
+        list: [
+          'Gender',
+          'Age Range',
+          'Gaming Platforms',
+          'Region',
+          'Time Zone',
+          'Pronouns',
+          'Hobbies & Interests',
+        ],
+      },
+      {
+        heading: 'How members use it',
+        body: [
+          '/rolepanel publishes or updates the public role panel. /roles opens the selection menu and /myroles shows the roles a member already has.',
+          'Members can choose more than one role, remove roles, and pick roles from more than one category. Selecting a role a member already has removes it. Changes apply immediately.',
+        ],
+        note: 'Members can manage only roles registered to this system. Unmanaged roles are never assigned or removed.',
+      },
+      {
+        heading: 'Role creation and sync',
+        body: [
+          '/rolesync synchronizes the configured roles. The bot also runs a reconciliation on startup. New configured roles are created with the shipped defaults: colour #5865F2, no permissions, not hoisted and not mentionable. Managed roles are placed below the anchor role.',
+          'Roles that are removed from the config are not deleted by default. The system blocks administrative, moderator and staff role names and privileged permissions.',
+        ],
+      },
+      {
+        heading: 'Suggestions',
+        body: [
+          'Members can suggest a new category or role with the Suggest a Role or Category button. The config allows one suggestion per member every 24 hours (86400 seconds) and has a 2 second staff review cooldown. Bots cannot submit suggestions.',
+        ],
+      },
+    ],
+    limits: [
+      { label: 'Categories', value: '7' },
+      { label: 'Role options in config', value: '114' },
+      { label: 'Role colour', value: '#5865F2' },
+      { label: 'Role permissions', value: 'None, not hoisted, not mentionable' },
+      { label: 'Managed roles position', value: 'Below the anchor role' },
+      { label: 'Role suggestions', value: 'Allowed, one per member every 24 hours' },
+      { label: 'Staff review cooldown', value: '2 seconds' },
+      { label: 'Role selection cooldown', value: 'Off (0 seconds)' },
+      { label: 'Panel publish on startup', value: 'Off; staff run /rolepanel' },
+      { label: 'Sync on startup', value: 'On' },
+    ],
+    related: [{ href: '/commands#group-roles', label: 'Role commands' }],
+  },
+
+  // --------------------------------------------------------------------- faq
+  {
+    id: 'faq',
+    name: 'FAQ',
+    eyebrow: 'Answers in Discord',
+    summary:
+      'Two FAQ panels, one for members and one for staff, with category menus, search and reviewed suggestions.',
+    commandGroups: ['faq'],
+    sections: [
+      {
+        heading: 'Two panels',
+        body: [
+          'The bot config defines two panels: User FAQ (public) and Staff FAQ (restricted). The staff panel adds Leave of Absence and Staff Information to the six public topics.',
+        ],
+        list: [
+          'General',
+          'Community',
+          'Support',
+          'Suggestions',
+          'Applications',
+          'Games and Modifications',
+          'Leave of Absence (staff only)',
+          'Staff Information (staff only)',
+        ],
+        note: 'The public panel is open to everyone. The staff panel is for authorized staff roles or named staff users; restricted content is hidden from other members.',
+      },
+      {
+        heading: 'Questions and search',
+        body: [
+          'The config holds 24 questions across the eight categories. Each question can have keywords, aliases and related questions.',
+          '/faq search searches questions, answers, categories, keywords and aliases. The query must be 2 to 100 characters and returns up to 10 results.',
+        ],
+        note: '10 questions per page, 5 search results per page.',
+      },
+      {
+        heading: 'Suggestions and feedback',
+        body: [
+          '/faq suggest lets a member suggest a question or answer. A suggestion needs a question of 5 to 100 characters and an answer of 10 to 2000 characters. Every suggestion goes to staff review and is never published automatically.',
+          'Each panel has a Too Long, Didnt Read (TLDR) button that sends a short summary privately. Questions can be marked Helpful or Not Helpful, with one vote per member per question.',
+        ],
+        note: 'Up to five suggestions per member per day.',
+      },
+    ],
+    limits: [
+      { label: 'Panels', value: '2: public User FAQ and restricted Staff FAQ' },
+      { label: 'Categories', value: '8 (6 public, 2 staff only)' },
+      { label: 'Questions in config', value: '24' },
+      { label: 'Search query', value: '2 to 100 characters, up to 10 results' },
+      { label: 'Questions per page', value: '10' },
+      { label: 'Search results per page', value: '5' },
+      { label: 'Cooldowns', value: '3 seconds (faq and search), 5 seconds (panel), 15 seconds (suggestion)' },
+      { label: 'Suggestions', value: 'Up to 5 per member per day, reviewed by staff' },
+      { label: 'Feedback', value: 'Helpful or Not Helpful, one vote per member per question' },
+    ],
+    related: [{ href: '/commands#group-faq', label: 'FAQ commands' }],
   },
 ];
 

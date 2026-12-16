@@ -99,10 +99,11 @@ const zeroPointRows = MODERATION_ACTIONS.filter((action) => action.points === 0)
           Staff can see anyone.
         </p>
 
-        <h2 id="by-hand">Staff can act by hand</h2>
+        <h2 id="by-hand">Reset by a bot owner</h2>
         <p>
-          Staff can also warn, time out, kick or ban by hand, without the points. A hand action still saves a case,
-          so the history stays complete.
+          <code>/moderation-reset</code> is a bot-owner command. It deletes a member's cases and strike points,
+          removes the log messages of those cases, and tries to lift an active timeout or ban. It cannot unsend
+          private messages the bot already sent.
         </p>
 
         <h2 id="actions">Each action</h2>

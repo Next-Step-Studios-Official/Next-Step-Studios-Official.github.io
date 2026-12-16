@@ -114,7 +114,7 @@ export const MODERATION_LIMITS: { label: string; value: string }[] = [
   { label: 'Case statuses', value: 'active, expired, revoked' },
   { label: 'Automatic timeout', value: 'At 3 points, for 1440 minutes (24 hours)' },
   { label: 'Automatic ban', value: 'At 15 points' },
-  { label: 'Points expire', value: 'Never. There is no reset and no decay.' },
+  { label: 'Points expire', value: 'Never by default: decay is off and points count forever. A bot owner can delete cases and points with /moderation-reset.' },
   { label: 'Strike history page', value: '6 cases per page' },
 ];
 
