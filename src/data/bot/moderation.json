@@ -1,0 +1,67 @@
+{
+  "actionPoints": {
+    "warn": 1,
+    "timeout": 2,
+    "kick": 3,
+    "ban": 5,
+    "softban": 5,
+    "unban": 0,
+    "note": 0,
+    "untimeout": 0,
+    "lock": 0,
+    "unlock": 0,
+    "slowmode": 0
+  },
+  "limits": {
+    "timeoutAt": 3,
+    "timeoutMinutes": 1440,
+    "banAt": 15,
+    "reasonMinLength": 3,
+    "reasonMaxLength": 500,
+    "timeoutMinMinutes": 1,
+    "timeoutMaxMinutes": 40320,
+    "duplicateWindowSeconds": 10,
+    "casePrefix": "NSS",
+    "caseDigits": 5,
+    "caseStatuses": [
+      "active",
+      "expired",
+      "revoked"
+    ],
+    "historyPageSize": 6,
+    "strikeDecayEnabled": false,
+    "strikeDecayDays": 30,
+    "autoTimeoutEnabled": true,
+    "autoBanEnabled": true
+  },
+  "appealQuestions": [
+    {
+      "key": "case_number",
+      "label": "Case number",
+      "hint": "For example NSS-00012",
+      "maxLength": 20,
+      "required": true
+    },
+    {
+      "key": "situation",
+      "label": "What happened?",
+      "hint": "Tell us what you did and what you think is wrong.",
+      "maxLength": 1000,
+      "required": true
+    },
+    {
+      "key": "why_change",
+      "label": "Why should we change it?",
+      "hint": "Give your reason for the appeal.",
+      "maxLength": 1000,
+      "required": true
+    },
+    {
+      "key": "extra",
+      "label": "Anything else?",
+      "hint": "Optional. Proof, links or other details.",
+      "maxLength": 1000,
+      "required": false
+    }
+  ]
+}

@@ -5,6 +5,7 @@
     "allowJs": true,
     "moduleResolution": "Bundler",
     "module": "ESNext",
+    "resolveJsonModule": true,
     "target": "ESNext",
     "jsx": "preserve",
     "jsxImportSource": "astro"

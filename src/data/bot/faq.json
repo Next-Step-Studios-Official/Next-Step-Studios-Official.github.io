@@ -1,0 +1,139 @@
+[
+  {
+    "id": "general",
+    "name": "General",
+    "description": "General information about Next Step Studios.",
+    "questions": [
+      {
+        "id": "general_001",
+        "question": "What is Next Step Studios?",
+        "answer": "Next Step Studios is an independent game development studio focused on creating games and other community projects."
+      },
+      {
+        "id": "general_002",
+        "question": "Where can I find official information?",
+        "answer": "Please refer to the official Next Step Studios website and the announcements published in this Discord server."
+      }
+    ]
+  },
+  {
+    "id": "community",
+    "name": "Community",
+    "description": "Questions about the Next Step Studios community.",
+    "questions": [
+      {
+        "id": "community_001",
+        "question": "How do I become part of the community?",
+        "answer": "Join the Discord server and follow the available community guidelines and onboarding instructions."
+      },
+      {
+        "id": "community_002",
+        "question": "Where can I find the server rules?",
+        "answer": "Please review the server rules in the designated rules channel."
+      },
+      {
+        "id": "community_003",
+        "question": "How do I contact staff?",
+        "answer": "Use the appropriate support or ticket system available in the server."
+      }
+    ]
+  },
+  {
+    "id": "support",
+    "name": "Support",
+    "description": "Help with support requests and technical problems.",
+    "questions": [
+      {
+        "id": "support_001",
+        "question": "How do I open a support ticket?",
+        "answer": "Use the official ticket panel in the server and select the appropriate ticket category."
+      },
+      {
+        "id": "support_002",
+        "question": "What should I include in a support ticket?",
+        "answer": "Describe your issue clearly and include relevant information, screenshots, error messages, and steps to reproduce the problem when applicable."
+      },
+      {
+        "id": "support_003",
+        "question": "What should I do if my ticket is unanswered?",
+        "answer": "Please allow staff time to review your request. Avoid repeatedly opening duplicate tickets."
+      }
+    ]
+  },
+  {
+    "id": "suggestions",
+    "name": "Suggestions",
+    "description": "Information about submitting community suggestions.",
+    "questions": [
+      {
+        "id": "suggestions_001",
+        "question": "How do I submit a suggestion?",
+        "answer": "Use the official suggestions feature in the server to submit your idea."
+      },
+      {
+        "id": "suggestions_002",
+        "question": "Can I submit more than one suggestion?",
+        "answer": "Please make sure each suggestion is meaningful, clearly explained, and not a duplicate of an existing suggestion."
+      },
+      {
+        "id": "suggestions_003",
+        "question": "Does every suggestion get accepted?",
+        "answer": "No. Suggestions are reviewed and may be accepted, declined, or left under consideration."
+      },
+      {
+        "id": "suggestions_004",
+        "question": "Can I edit an existing suggestion?",
+        "answer": "Follow the available suggestion system controls and guidelines for editing or updating your submission."
+      }
+    ]
+  },
+  {
+    "id": "applications",
+    "name": "Applications",
+    "description": "Information about joining the studio team.",
+    "questions": [
+      {
+        "id": "applications_001",
+        "question": "How do I apply to join the team?",
+        "answer": "Check the official application system and follow the instructions for the available positions."
+      },
+      {
+        "id": "applications_002",
+        "question": "Can I apply for multiple positions?",
+        "answer": "Please review the requirements and instructions provided for each available position."
+      },
+      {
+        "id": "applications_003",
+        "question": "How do I check my application status?",
+        "answer": "Use the application system or contact the appropriate staff members if you need assistance."
+      },
+      {
+        "id": "applications_004",
+        "question": "What happens after I submit an application?",
+        "answer": "Your application will be available for review by authorized staff. Further instructions will be provided if necessary."
+      }
+    ]
+  },
+  {
+    "id": "games",
+    "name": "Games and Modifications",
+    "description": "Questions about studio games and modifications.",
+    "questions": [
+      {
+        "id": "games_001",
+        "question": "Where can I find studio games?",
+        "answer": "Check the official Next Step Studios website and announcements for available games."
+      },
+      {
+        "id": "games_002",
+        "question": "How do I report a game bug?",
+        "answer": "Submit a detailed bug report through the appropriate support channel or ticket category."
+      },
+      {
+        "id": "games_003",
+        "question": "Where can I find modifications?",
+        "answer": "Check the official modifications section of the Next Step Studios website or designated community channels."
+      }
+    ]
+  }
+]

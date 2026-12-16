@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 /**
- * Build a printable command cheatsheet from src/lib/commands.ts.
+ * Build a printable command cheatsheet from src/data/bot/commands.json.
  *
- * The register is TypeScript, so this reads it as text rather than importing
- * it: one object per line, which is how the file is maintained. If the shape
- * changes, the check at the end fails loudly instead of shipping an empty PDF.
+ * The command register is generated from the bot source by
+ * tools/sync_website.py in the bot repository. The group labels are still
+ * read from src/lib/commands.ts. If the shape changes, the check at the end
+ * fails loudly instead of shipping an empty PDF.
  */
 import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
 import { readFile, writeFile } from 'node:fs/promises';
@@ -17,9 +18,12 @@ const groupLabels = Object.fromEntries(
   ]),
 );
 
-const commands = [...source.matchAll(
-  /name:\s*'([^']+)',\s*group:\s*'([^']+)',\s*description:\s*'([^']*)'/g,
-)].map((match) => ({ name: match[1], group: match[2], description: match[3] }));
+const botCommands = JSON.parse(await readFile('src/data/bot/commands.json', 'utf8'));
+const commands = botCommands.map((command) => ({
+  name: command.name,
+  group: command.group,
+  description: command.description,
+}));
 
 if (commands.length < 40) {
   throw new Error(`Only parsed ${commands.length} commands — the register format changed.`);

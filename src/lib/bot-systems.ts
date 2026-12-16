@@ -784,11 +784,11 @@ export const BOT_SYSTEMS: BotSystem[] = [
         heading: 'In Discord',
         body: [
           '/staff-guides opens a panel with a button for each guide. A staff member reads the guide without leaving Discord.',
-          '/staff-guides-publish posts the three guides as public messages in the staff information channel, each with a button that links to the full page here.',
+          '/staff-guides-publish posts the four guides as public messages in the staff information channel, each with a button that links to the full page here.',
         ],
       },
       {
-        heading: 'The three guides',
+        heading: 'The four guides',
         body: ['The same text appears in both places, so Discord and the website never disagree.'],
         list: [
           'Announcements: what belongs in an announcement and the shape to use',

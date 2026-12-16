@@ -55,7 +55,7 @@ const rows = [
     name: 'Discord bot',
     state: 'dev',
     detail:
-      'Running in one private community server. Its status publisher is not writing the public feed yet, so the cards above use the build-time fallback.',
+      'Running in one private community server. While the bot is connected, it writes a status check to the public feed every five minutes, with its response time and version.',
     meta: 'In development',
   },
   {
@@ -108,9 +108,9 @@ const stateClass: Record<string, string> = {
         <p class="eyebrow"><a class="text-link" href="/about">Studio</a> · Status</p>
         <h1 class="display display--page">What's up, in plain terms.</h1>
         <p class="lede">
-          The status board is built to read a check from the bot every five minutes. The publisher
-          is not live yet, so it currently shows the build-time fallback and no history. No uptime
-          theatre and no invented green dots: when the feed stops, the page says so.
+          The status board reads a check that the bot writes every five minutes while it is
+          connected. Until the first check is published, it shows the build-time fallback and no
+          history. No uptime theatre and no invented green dots: when the feed stops, the page says so.
         </p>
         <div class="meta-bar" id="status-config"
           data-status-root

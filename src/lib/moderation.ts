@@ -1,9 +1,48 @@
 /**
- * Moderation settings, read from bot/core/config/moderation.py.
+ * Moderation settings, generated from bot/core/config/moderation.py.
  *
- * The strike points, limits and permissions here are the shipped defaults.
- * Staff can change them, so a server may use different numbers.
+ * `tools/sync_website.py` in the bot repository reads the config and writes
+ * `src/data/bot/moderation.json`. The points, limits and appeal questions
+ * come from that file. The plain-language effect, follow-up and order text
+ * stays here.
+ *
+ * The values are the shipped defaults. Staff can change them, so a server
+ * may use different numbers.
  */
+
+import moderationData from '../data/bot/moderation.json';
+
+type GeneratedModeration = {
+  actionPoints: Record<string, number>;
+  limits: {
+    timeoutAt: number;
+    timeoutMinutes: number;
+    banAt: number;
+    reasonMinLength: number;
+    reasonMaxLength: number;
+    timeoutMinMinutes: number;
+    timeoutMaxMinutes: number;
+    duplicateWindowSeconds: number;
+    casePrefix: string;
+    caseDigits: number;
+    caseStatuses: string[];
+    historyPageSize: number;
+    strikeDecayEnabled: boolean;
+    strikeDecayDays: number;
+    autoTimeoutEnabled: boolean;
+    autoBanEnabled: boolean;
+  };
+  appealQuestions: {
+    key: string;
+    label: string;
+    hint: string;
+    maxLength: number;
+    required: boolean;
+  }[];
+};
+
+const moderation = moderationData as GeneratedModeration;
+const limits = moderation.limits;
 
 export type ModerationAction = {
   /** The command as typed in Discord. */
@@ -18,64 +57,71 @@ export type ModerationAction = {
   followUp?: string;
 };
 
-export const MODERATION_ACTIONS: ModerationAction[] = [
+const ACTION_TEXT: (Omit<ModerationAction, 'points'> & { key: string })[] = [
   {
+    key: 'warn',
     command: '/warn',
     effect: 'Records a warning. Nothing changes for the member in the server.',
-    points: 1,
     who: 'Staff',
     followUp: 'Private message with the reason, the case number and the appeal link.',
   },
   {
+    key: 'timeout',
     command: '/timeout',
     effect: 'Stops the member from sending messages for a set number of minutes.',
-    points: 2,
     who: 'Staff',
     followUp: 'Private message with the reason, the case number and the appeal link.',
   },
   {
+    key: 'untimeout',
     command: '/untimeout',
     effect: 'Lifts an active timeout. No points are added.',
-    points: 0,
     who: 'Staff',
     followUp: 'A case is saved so the lift is on record.',
   },
   {
+    key: 'kick',
     command: '/kick',
     effect: 'Removes the member from the server. They can join again.',
-    points: 3,
     who: 'Head admins',
     followUp: 'Private message with the reason, the case number and the appeal link.',
   },
   {
+    key: 'ban',
     command: '/ban',
     effect: 'Removes the member and blocks them from returning.',
-    points: 5,
     who: 'Head admins',
     followUp: 'Private message with the reason, the case number and the appeal link.',
   },
   {
+    key: 'softban',
     command: '/softban',
     effect: 'Bans and unbans at once, which removes the recent messages of the member.',
-    points: 5,
     who: 'Head admins',
     followUp: 'Private message with the reason, the case number and the appeal link.',
   },
   {
+    key: 'unban',
     command: '/unban',
     effect: 'Lifts a ban for a user ID. No points are added.',
-    points: 0,
     who: 'Head admins',
     followUp: 'A case is saved so the lift is on record.',
   },
   {
+    key: 'note',
     command: '/note',
     effect: 'Writes a staff note about a member. The member is not told.',
-    points: 0,
     who: 'Staff',
     followUp: 'A case is saved. Notes add no points.',
   },
 ];
+
+export const MODERATION_ACTIONS: ModerationAction[] = ACTION_TEXT.map(
+  ({ key, ...action }) => ({
+    ...action,
+    points: moderation.actionPoints[key] ?? 0,
+  }),
+);
 
 export const MODERATION_STEPS = [
   {
@@ -101,26 +147,61 @@ export const MODERATION_STEPS = [
 ];
 
 export const STRIKE_LIMITS = {
-  timeoutAt: 3,
-  timeoutMinutes: 1440,
-  banAt: 15,
+  timeoutAt: limits.timeoutAt,
+  timeoutMinutes: limits.timeoutMinutes,
+  banAt: limits.banAt,
 };
 
+const minuteWord = limits.timeoutMinMinutes === 1 ? 'minute' : 'minutes';
+const days = Math.round(limits.timeoutMaxMinutes / 1440);
+const timeoutHours = Math.round(limits.timeoutMinutes / 60);
+const exampleCase = `${limits.casePrefix}-${'1'.padStart(limits.caseDigits, '0')}`;
+
 export const MODERATION_LIMITS: { label: string; value: string }[] = [
-  { label: 'Reason length', value: '3 to 500 characters' },
-  { label: 'Timeout range', value: '1 minute to 40320 minutes (28 days)' },
-  { label: 'Duplicate window', value: '10 seconds, to stop a double click' },
-  { label: 'Case numbers', value: 'NSS-00001 and up, five digits' },
-  { label: 'Case statuses', value: 'active, expired, revoked' },
-  { label: 'Automatic timeout', value: 'At 3 points, for 1440 minutes (24 hours)' },
-  { label: 'Automatic ban', value: 'At 15 points' },
-  { label: 'Points expire', value: 'Never by default: decay is off and points count forever. A bot owner can delete cases and points with /moderation-reset.' },
-  { label: 'Strike history page', value: '6 cases per page' },
+  {
+    label: 'Reason length',
+    value: `${limits.reasonMinLength} to ${limits.reasonMaxLength} characters`,
+  },
+  {
+    label: 'Timeout range',
+    value: `${limits.timeoutMinMinutes} ${minuteWord} to ${limits.timeoutMaxMinutes} minutes (${days} days)`,
+  },
+  {
+    label: 'Duplicate window',
+    value: `${limits.duplicateWindowSeconds} seconds, to stop a double click`,
+  },
+  {
+    label: 'Case numbers',
+    value: `${exampleCase} and up, ${limits.caseDigits} digits`,
+  },
+  { label: 'Case statuses', value: limits.caseStatuses.join(', ') },
+  {
+    label: 'Automatic timeout',
+    value: limits.autoTimeoutEnabled
+      ? `At ${limits.timeoutAt} points, for ${limits.timeoutMinutes} minutes (${timeoutHours} hours)`
+      : 'Off: the automatic timeout is turned off',
+  },
+  {
+    label: 'Automatic ban',
+    value: limits.autoBanEnabled
+      ? `At ${limits.banAt} points`
+      : 'Off: the automatic ban is turned off',
+  },
+  {
+    label: 'Points expire',
+    value: limits.strikeDecayEnabled
+      ? `After ${limits.strikeDecayDays} days. A bot owner can delete cases and points with /moderation-reset.`
+      : 'Never by default: decay is off and points count forever. A bot owner can delete cases and points with /moderation-reset.',
+  },
+  {
+    label: 'Strike history page',
+    value: `${limits.historyPageSize} cases per page`,
+  },
 ];
 
 /**
- * The appeal form questions, from APPEAL_FORM_QUESTIONS in the moderation
- * config. The labels, hints and lengths are the ones the bot shows.
+ * The appeal form questions, generated from APPEAL_FORM_QUESTIONS in the
+ * moderation config. The labels, hints and lengths are the ones the bot shows.
  */
 export const APPEAL_QUESTIONS: {
   key: string;
@@ -128,33 +209,10 @@ export const APPEAL_QUESTIONS: {
   hint: string;
   maxLength: number;
   required: boolean;
-}[] = [
-  {
-    key: 'case_number',
-    label: 'Case number',
-    hint: 'For example NSS-00012',
-    maxLength: 20,
-    required: true,
-  },
-  {
-    key: 'situation',
-    label: 'What happened?',
-    hint: 'Tell us what you did and what you think is wrong.',
-    maxLength: 1000,
-    required: true,
-  },
-  {
-    key: 'why_change',
-    label: 'Why should we change it?',
-    hint: 'Give your reason for the appeal.',
-    maxLength: 1000,
-    required: true,
-  },
-  {
-    key: 'extra',
-    label: 'Anything else?',
-    hint: 'Optional. Proof, links or other details.',
-    maxLength: 1000,
-    required: false,
-  },
-];
+}[] = moderation.appealQuestions.map((question) => ({
+  key: question.key,
+  label: question.label,
+  hint: question.hint,
+  maxLength: question.maxLength,
+  required: question.required,
+}));

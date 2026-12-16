@@ -4,6 +4,7 @@
  */
 
 import { CONTRIBUTORS_CONFIRMED, CONTRIBUTOR_WORD, TEAM_WORD } from './contributors';
+import botFaqData from '../data/bot/faq.json';
 
 export type FaqEntry = {
   question: string;
@@ -11,6 +12,34 @@ export type FaqEntry = {
   /** Optional deeper reading. */
   link?: { href: string; label: string };
 };
+
+export type BotFaqQuestion = {
+  id: string;
+  question: string;
+  answer: string;
+};
+
+export type BotFaqCategory = {
+  id: string;
+  name: string;
+  description: string;
+  questions: BotFaqQuestion[];
+};
+
+/**
+ * The public FAQ questions the bot holds in bot/core/config/faq.py.
+ * `tools/sync_website.py` writes `src/data/bot/faq.json` from that config.
+ */
+export const BOT_FAQ: BotFaqCategory[] = botFaqData.map((category) => ({
+  id: category.id,
+  name: category.name,
+  description: category.description,
+  questions: category.questions.map((question) => ({
+    id: question.id,
+    question: question.question,
+    answer: question.answer,
+  })),
+}));
 
 export const FAQ: FaqEntry[] = [
   {

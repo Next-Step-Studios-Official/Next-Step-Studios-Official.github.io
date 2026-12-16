@@ -1,0 +1,193 @@
+[
+  {
+    "slug": "announcements",
+    "title": "Announcements Guide",
+    "summary": "Rules and format for news that the whole community sees.",
+    "url": "/guides/announcements",
+    "sections": [
+      {
+        "heading": "Purpose",
+        "lines": [
+          "Use announcements for news that the whole community should see."
+        ]
+      },
+      {
+        "heading": "Before you post",
+        "lines": [
+          "Check that the news is final. Do not announce a plan that can change.",
+          "Get owner approval for dates, prices, and partnerships.",
+          "Use the Release Version from the NSS Versioning Standard."
+        ]
+      },
+      {
+        "heading": "Format",
+        "lines": [
+          "Title: short and clear. Six words or fewer.",
+          "First line: what happened, in one sentence.",
+          "Body: the details. Keep it under 200 words.",
+          "Last line: what the reader should do next."
+        ]
+      },
+      {
+        "heading": "Rules",
+        "lines": [
+          "Do not mention @everyone unless an owner agrees.",
+          "Do not post unreleased content or private links.",
+          "Use the announcement panel. Do not type raw text in the channel.",
+          "Read the post once more before you send it."
+        ]
+      },
+      {
+        "heading": "After you post",
+        "lines": [
+          "Check the post on a phone. Long lines look bad there.",
+          "Answer questions in the thread, not in the channel."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "dev-updates",
+    "title": "Dev Updates Guide",
+    "summary": "How to show progress between releases, with a build number.",
+    "url": "/guides/dev-updates",
+    "sections": [
+      {
+        "heading": "Purpose",
+        "lines": [
+          "Show progress on a project between releases."
+        ]
+      },
+      {
+        "heading": "Before you post",
+        "lines": [
+          "Use the Build Version from the NSS Versioning Standard.",
+          "Say only what is already in the build.",
+          "Ask the lead if a feature can be shown."
+        ]
+      },
+      {
+        "heading": "Format",
+        "lines": [
+          "Title: project name and build number.",
+          "What changed since the last update.",
+          "One image or short clip. No large files.",
+          "Known issues, if any.",
+          "What comes next. No dates unless the owner approved them."
+        ]
+      },
+      {
+        "heading": "Rules",
+        "lines": [
+          "Do not promise a release date.",
+          "Do not show placeholder art without a label.",
+          "Keep the post under 250 words.",
+          "Use the same channel every time, so readers can follow the history."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "leaks",
+    "title": "Leaks Guide",
+    "summary": "What the community may see before release, and what stays private.",
+    "url": "/guides/leaks",
+    "sections": [
+      {
+        "heading": "Purpose",
+        "lines": [
+          "Control what the community may see before release."
+        ]
+      },
+      {
+        "heading": "Before you post",
+        "lines": [
+          "Get owner approval for every leak post. No exceptions.",
+          "Check the source. A rumour is not a leak.",
+          "Remove names, user IDs, and private messages."
+        ]
+      },
+      {
+        "heading": "Format",
+        "lines": [
+          "Title: Leak: <subject>.",
+          "Mark the post as UNCONFIRMED unless an owner confirms it.",
+          "Use the Alleged Version from the NSS Versioning Standard.",
+          "Say where the information came from, if that is safe."
+        ]
+      },
+      {
+        "heading": "Rules",
+        "lines": [
+          "Never post source code, account data, or private conversations.",
+          "Never post content that a team member asked to keep private.",
+          "If you are not sure, do not post. Ask an owner first."
+        ]
+      },
+      {
+        "heading": "If a leak is false",
+        "lines": [
+          "Edit the post, mark it as false, and tell the community. Do not delete it without an owner's approval."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "systems",
+    "title": "Staff Systems Guide",
+    "summary": "Strikes, appeals, tickets and LOA in one short guide.",
+    "url": "/guides/systems",
+    "sections": [
+      {
+        "heading": "Purpose",
+        "lines": [
+          "One short guide for the four staff systems: strikes, appeals, tickets and LOA."
+        ]
+      },
+      {
+        "heading": "Strikes",
+        "lines": [
+          "Every case gives points: warn 1, timeout 2, kick 3, ban 5, softban 5.",
+          "3 points gives an automatic 24-hour timeout.",
+          "15 points gives an automatic ban.",
+          "Points stay on the member. They do not stop counting.",
+          "Use /strikes to read the points of a member."
+        ]
+      },
+      {
+        "heading": "Punishments and appeals",
+        "lines": [
+          "Always write a reason. The member gets it in a private message.",
+          "The member runs /appeal. The bot opens a ticket for it.",
+          "Do not punish the server owner, an administrator, a bot owner, or a member with a role equal to or higher than yours.",
+          "Keep the case number. It links the punishment to the appeal."
+        ]
+      },
+      {
+        "heading": "Tickets",
+        "lines": [
+          "Use the ticket panel. Do not type ticket text by hand.",
+          "One ticket for one problem.",
+          "Claim a ticket before you answer it.",
+          "Close a ticket only when the member has no more questions.",
+          "Save the transcript before the channel is removed."
+        ]
+      },
+      {
+        "heading": "Leave of Absence (LOA)",
+        "lines": [
+          "Ask for an LOA with the LOA command, before you leave.",
+          "Give the dates and one sentence about the reason.",
+          "Ask for more time with the same command before the LOA ends.",
+          "Do not answer tickets or run moderation while you are on LOA."
+        ]
+      },
+      {
+        "heading": "If you are not sure",
+        "lines": [
+          "Ask the lead before you act. A late answer is better than a wrong punishment."
+        ]
+      }
+    ]
+  }
+]

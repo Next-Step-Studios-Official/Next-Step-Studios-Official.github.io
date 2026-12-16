@@ -1,15 +1,26 @@
 ---
 import Base from '../layouts/Base.astro';
-import { FAQ } from '../lib/faq';
+import { BOT_FAQ, FAQ } from '../lib/faq';
 import { SITE } from '../lib/site';
+
+const botFaqCount = BOT_FAQ.reduce((total, category) => total + category.questions.length, 0);
 
 const faqSchema = {
   '@type': 'FAQPage',
-  mainEntity: FAQ.map((entry) => ({
-    '@type': 'Question',
-    name: entry.question,
-    acceptedAnswer: { '@type': 'Answer', text: entry.answer },
-  })),
+  mainEntity: [
+    ...FAQ.map((entry) => ({
+      '@type': 'Question',
+      name: entry.question,
+      acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+    })),
+    ...BOT_FAQ.flatMap((category) =>
+      category.questions.map((entry) => ({
+        '@type': 'Question',
+        name: entry.question,
+        acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+      })),
+    ),
+  ],
 };
 ---
 
@@ -30,7 +41,8 @@ const faqSchema = {
           "not yet", it says that; where a document has the detail, it links to it.
         </p>
         <div class="meta-bar">
-          <span>{FAQ.length} questions</span>
+          <span>{FAQ.length} site questions</span>
+          <span>{botFaqCount} bot FAQ answers</span>
           <span>Policy answers link to the source document</span>
         </div>
       </div>
@@ -80,6 +92,46 @@ const faqSchema = {
       </aside>
     </div>
   </section>
+
+  <section class="section section--flush">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">From the Discord FAQ</p>
+          <h2 class="section-title" style="margin-top: 0.65rem;">The questions the bot answers in the server.</h2>
+        </div>
+        <span class="label">{botFaqCount} questions · {BOT_FAQ.length} topics</span>
+      </div>
+
+      <div class="faq">
+        {
+          BOT_FAQ.map((category) => (
+            <div class="bot-faq-topic">
+              <h3 class="bot-faq-topic-title">{category.name}</h3>
+              {category.description && <p class="bot-faq-topic-desc">{category.description}</p>}
+              {category.questions.map((entry, index) => (
+                <details class="faq-item" id={`bot-faq-${entry.id}`}>
+                  <summary>
+                    <span class="faq-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                    <span class="faq-question">{entry.question}</span>
+                    <span class="faq-toggle" aria-hidden="true">+</span>
+                  </summary>
+                  <div class="faq-answer">
+                    <p>{entry.answer}</p>
+                  </div>
+                </details>
+              ))}
+            </div>
+          ))
+        }
+      </div>
+
+      <p class="bot-faq-source">
+        Generated from <code>bot/core/config/faq.py</code> by <code>tools/sync_website.py</code> in the bot
+        repository. Only the public questions appear here. Staff-only topics stay in Discord.
+      </p>
+    </div>
+  </section>
 </Base>
 
 <style>
@@ -89,6 +141,28 @@ const faqSchema = {
     justify-content: flex-end;
     gap: 0.5rem;
     margin-bottom: 0.75rem;
+  }
+
+  .bot-faq-topic {
+    margin-bottom: 1.75rem;
+  }
+
+  .bot-faq-topic-title {
+    font-size: 1.05rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .bot-faq-topic-desc {
+    color: var(--color-muted);
+    font-size: 0.85rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .bot-faq-source {
+    color: var(--color-muted);
+    font-size: 0.85rem;
+    line-height: 1.65;
+    margin-top: 1rem;
   }
 </style>
 

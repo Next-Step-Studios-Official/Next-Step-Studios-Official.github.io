@@ -548,7 +548,7 @@ export const GET: APIRoute = async () => {
       'status',
       'Status',
       ['status', 'is the bot online', 'is the site live', 'status page', 'uptime'],
-      `The status page is built to read a small JSON feed from the bot after each check. The publisher is not live yet, so the page currently uses the build-time fallback and shows no live history; if the feed cannot be read, it says so.`,
+      `The status page reads a small JSON feed that the bot writes after each check while it is connected. Until the first check is published, or if the feed cannot be read, the page uses the build-time fallback and says so.`,
       [link('/status', 'Status page')],
       5,
     ),

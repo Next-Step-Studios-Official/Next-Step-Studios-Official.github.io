@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import { COMMANDS, COMMAND_GROUPS, commandSlug } from '../lib/commands';
 import { BOT_SYSTEMS } from '../lib/bot-systems';
 import { STAFF_GUIDES } from '../lib/staff-guides';
-import { FAQ } from '../lib/faq';
+import { BOT_FAQ, FAQ } from '../lib/faq';
 import { ROADMAP } from '../lib/roadmap';
 import { BOT_MODULES, MODULE_STATUS_LABEL } from '../lib/modules';
 import { GLOSSARY } from '../lib/glossary';
@@ -128,6 +128,15 @@ export const GET: APIRoute = async () => {
       url: '/faq',
       text: entry.answer,
     })),
+    ...BOT_FAQ.flatMap((category) =>
+      category.questions.map((entry) => ({
+        type: 'Bot FAQ',
+        title: entry.question,
+        url: `/faq#bot-faq-${entry.id}`,
+        section: category.name,
+        text: entry.answer,
+      })),
+    ),
     ...ROADMAP.map((item) => ({
       type: 'Roadmap',
       title: item.title,

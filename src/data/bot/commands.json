@@ -1,0 +1,1619 @@
+[
+  {
+    "name": "escalate",
+    "group": "tickets",
+    "description": "Escalate the current ticket to a designated team.",
+    "options": [
+      {
+        "name": "escalation_type",
+        "type": "Choice",
+        "required": true,
+        "description": "No description in the bot source."
+      }
+    ],
+    "note": "Staff only"
+  },
+  {
+    "name": "ticket create",
+    "group": "tickets",
+    "description": "Create a new support ticket.",
+    "options": [
+      {
+        "name": "ticket_type",
+        "type": "Choice",
+        "required": true,
+        "description": "No description in the bot source."
+      }
+    ]
+  },
+  {
+    "name": "ticket force-close",
+    "group": "tickets",
+    "description": "Immediately close a ticket after confirmation. Staff and owners only.",
+    "options": [
+      {
+        "name": "reason",
+        "type": "Text",
+        "required": true,
+        "description": "Explain why this ticket must be force-closed."
+      }
+    ],
+    "note": "Staff and owners only"
+  },
+  {
+    "name": "ticket reset-counter",
+    "group": "tickets",
+    "description": "Reset ticket numbering. Owner only.",
+    "options": [
+      {
+        "name": "ticket_type",
+        "type": "Choice",
+        "required": true,
+        "description": "No description in the bot source."
+      }
+    ],
+    "note": "Owner only"
+  },
+  {
+    "name": "ticket-claim",
+    "group": "tickets",
+    "description": "Claim the current ticket.",
+    "note": "Staff only"
+  },
+  {
+    "name": "ticket-close",
+    "group": "tickets",
+    "description": "Request closure of this ticket, with a configured grace period.",
+    "note": "Staff only"
+  },
+  {
+    "name": "ticket-close-now",
+    "group": "tickets",
+    "description": "Immediately close the current ticket (staff only).",
+    "note": "Staff only"
+  },
+  {
+    "name": "ticket-panel",
+    "group": "tickets",
+    "description": "Post the public ticket creation panel.",
+    "note": "Staff only"
+  },
+  {
+    "name": "ticket-ready",
+    "group": "tickets",
+    "description": "Compatibility alias: mark a ticket as waiting for its creator.",
+    "note": "Staff only"
+  },
+  {
+    "name": "ticket-reopen",
+    "group": "tickets",
+    "description": "Reopen a closed ticket.",
+    "note": "Staff only"
+  },
+  {
+    "name": "ticket-transcript",
+    "group": "tickets",
+    "description": "Generate a transcript for a ticket.",
+    "options": [
+      {
+        "name": "channel",
+        "type": "Text channel",
+        "required": false,
+        "description": "No description in the bot source."
+      }
+    ],
+    "note": "Staff only"
+  },
+  {
+    "name": "ticket-unclaim",
+    "group": "tickets",
+    "description": "Unclaim the current ticket.",
+    "note": "Staff only"
+  },
+  {
+    "name": "ticket-waiting",
+    "group": "tickets",
+    "description": "Start a 24-hour deadline for the ticket creator to respond.",
+    "note": "Staff only"
+  },
+  {
+    "name": "suggest",
+    "group": "suggestions",
+    "description": "Submit a suggestion to the server.",
+    "options": [
+      {
+        "name": "category",
+        "type": "Text",
+        "required": true,
+        "description": "Choose the category for your suggestion."
+      },
+      {
+        "name": "anonymous",
+        "type": "Yes or no",
+        "required": false,
+        "description": "Whether to hide your name from the public embed."
+      }
+    ]
+  },
+  {
+    "name": "suggestion-cleanup",
+    "group": "suggestions",
+    "description": "Permanently remove suggestion records.",
+    "options": [
+      {
+        "name": "mode",
+        "type": "Choice",
+        "required": true,
+        "description": "Choose which suggestion records to clean up."
+      },
+      {
+        "name": "suggestion_id",
+        "type": "Text",
+        "required": false,
+        "description": "Required only for SINGLE mode. Select a public suggestion ID."
+      }
+    ],
+    "note": "Staff only"
+  },
+  {
+    "name": "suggestion-search",
+    "group": "suggestions",
+    "description": "Search suggestions by title or description.",
+    "options": [
+      {
+        "name": "query",
+        "type": "Text",
+        "required": true,
+        "description": "Words or a phrase to search for."
+      }
+    ],
+    "note": "Staff only"
+  },
+  {
+    "name": "suggestion-status",
+    "group": "suggestions",
+    "description": "Change a suggestion's status.",
+    "options": [
+      {
+        "name": "suggestion_id",
+        "type": "Text",
+        "required": true,
+        "description": "Select an existing suggestion."
+      },
+      {
+        "name": "status",
+        "type": "Choice",
+        "required": true,
+        "description": "The new status."
+      },
+      {
+        "name": "reason",
+        "type": "Text",
+        "required": false,
+        "description": "Explanation for the decision, if applicable."
+      },
+      {
+        "name": "publish_reason",
+        "type": "Yes or no",
+        "required": false,
+        "description": "Whether to display the explanation publicly."
+      }
+    ],
+    "note": "Staff only"
+  },
+  {
+    "name": "applications audit",
+    "group": "applications",
+    "description": "View audit history for an application.",
+    "options": [
+      {
+        "name": "application_id",
+        "type": "Integer",
+        "required": true,
+        "description": "No description in the bot source."
+      }
+    ],
+    "note": "Staff only"
+  },
+  {
+    "name": "applications cleanup",
+    "group": "applications",
+    "description": "Remove application records after owner confirmation.",
+    "options": [
+      {
+        "name": "mode",
+        "type": "Choice",
+        "required": true,
+        "description": "Choose which application records to remove."
+      },
+      {
+        "name": "application_type",
+        "type": "Text",
+        "required": false,
+        "description": "Choose an application type; this filters the application IDs."
+      },
+      {
+        "name": "application_id",
+        "type": "Integer",
+        "required": false,
+        "description": "Choose an application ID. Selecting a type first filters these options."
+      }
+    ],
+    "note": "Owner only"
+  },
+  {
+    "name": "applications list",
+    "group": "applications",
+    "description": "List recent applications for authorized staff.",
+    "options": [
+      {
+        "name": "application_type",
+        "type": "Text",
+        "required": false,
+        "description": "Optional application type filter."
+      },
+      {
+        "name": "status",
+        "type": "Choice",
+        "required": false,
+        "description": "Optional application status filter."
+      }
+    ],
+    "note": "Staff only"
+  },
+  {
+    "name": "applications reset",
+    "group": "applications",
+    "description": "Reset application records after owner confirmation.",
+    "note": "Owner only"
+  },
+  {
+    "name": "applications status",
+    "group": "applications",
+    "description": "Privately check the status of your application.",
+    "options": [
+      {
+        "name": "application_id",
+        "type": "Integer",
+        "required": true,
+        "description": "No description in the bot source."
+      }
+    ]
+  },
+  {
+    "name": "applications_panel",
+    "group": "applications",
+    "description": "Publish the applications panel.",
+    "note": "Staff only"
+  },
+  {
+    "name": "interview_confirm",
+    "group": "applications",
+    "description": "Confirm a proposed interview slot.",
+    "options": [
+      {
+        "name": "interview_id",
+        "type": "Integer",
+        "required": true,
+        "description": "The interview slot ID."
+      }
+    ]
+  },
+  {
+    "name": "interview_publish_slot",
+    "group": "applications",
+    "description": "Publish a proposed interview slot for an application.",
+    "note": "Staff only"
+  },
+  {
+    "name": "interview_request",
+    "group": "applications",
+    "description": "Submit availability for an application interview.",
+    "options": [
+      {
+        "name": "application_id",
+        "type": "Integer",
+        "required": true,
+        "description": "The application ID for which you want an interview."
+      }
+    ]
+  },
+  {
+    "name": "staff-profile",
+    "group": "staff-profiles",
+    "description": "Create, view, post or delete your staff profile.",
+    "note": "Staff only"
+  },
+  {
+    "name": "staff-profile-delete",
+    "group": "staff-profiles",
+    "description": "Delete your staff profile.",
+    "note": "Staff only"
+  },
+  {
+    "name": "loa export",
+    "group": "loa",
+    "description": "Export LOA requests to a CSV file.",
+    "note": "Admin only"
+  },
+  {
+    "name": "loa my",
+    "group": "loa",
+    "description": "View your recent LOA requests."
+  },
+  {
+    "name": "loa panel",
+    "group": "loa",
+    "description": "Post the LOA request panel.",
+    "note": "Admin only"
+  },
+  {
+    "name": "loa status",
+    "group": "loa",
+    "description": "View an LOA request's status.",
+    "options": [
+      {
+        "name": "request_id",
+        "type": "Text",
+        "required": true,
+        "description": "The LOA request ID, including its prefix."
+      }
+    ]
+  },
+  {
+    "name": "giveaway attach",
+    "group": "giveaways",
+    "description": "Add up to five pictures to a giveaway. Only staff see them.",
+    "options": [
+      {
+        "name": "giveaway_id",
+        "type": "Integer",
+        "required": true,
+        "description": "The giveaway number."
+      },
+      {
+        "name": "picture_1",
+        "type": "File",
+        "required": false,
+        "description": "A picture, GIF or short video."
+      },
+      {
+        "name": "picture_2",
+        "type": "File",
+        "required": false,
+        "description": "A second picture, if you have one."
+      },
+      {
+        "name": "picture_3",
+        "type": "File",
+        "required": false,
+        "description": "A third picture, if you have one."
+      },
+      {
+        "name": "picture_4",
+        "type": "File",
+        "required": false,
+        "description": "A fourth picture, if you have one."
+      },
+      {
+        "name": "picture_5",
+        "type": "File",
+        "required": false,
+        "description": "A fifth picture, if you have one."
+      }
+    ],
+    "note": "Staff only"
+  },
+  {
+    "name": "giveaway cancel",
+    "group": "giveaways",
+    "description": "Cancel an active giveaway.",
+    "options": [
+      {
+        "name": "giveaway_id",
+        "type": "Integer",
+        "required": true,
+        "description": "No description in the bot source."
+      }
+    ],
+    "note": "Staff only"
+  },
+  {
+    "name": "giveaway claim",
+    "group": "giveaways",
+    "description": "Confirm a giveaway winner's prize claim.",
+    "options": [
+      {
+        "name": "giveaway_id",
+        "type": "Integer",
+        "required": true,
+        "description": "No description in the bot source."
+      },
+      {
+        "name": "winner",
+        "type": "User",
+        "required": true,
+        "description": "No description in the bot source."
+      }
+    ],
+    "note": "Staff only"
+  },
+  {
+    "name": "giveaway create",
+    "group": "giveaways",
+    "description": "Create a giveaway in the giveaway channel.",
+    "note": "Staff only"
+  },
+  {
+    "name": "giveaway end",
+    "group": "giveaways",
+    "description": "End an active giveaway immediately.",
+    "options": [
+      {
+        "name": "giveaway_id",
+        "type": "Integer",
+        "required": true,
+        "description": "No description in the bot source."
+      }
+    ],
+    "note": "Staff only"
+  },
+  {
+    "name": "giveaway images",
+    "group": "giveaways",
+    "description": "View the pictures stored for a giveaway. Staff only.",
+    "options": [
+      {
+        "name": "giveaway_id",
+        "type": "Integer",
+        "required": true,
+        "description": "No description in the bot source."
+      }
+    ],
+    "note": "Staff only"
+  },
+  {
+    "name": "giveaway info",
+    "group": "giveaways",
+    "description": "View information about a giveaway.",
+    "options": [
+      {
+        "name": "giveaway_id",
+        "type": "Integer",
+        "required": true,
+        "description": "No description in the bot source."
+      }
+    ],
+    "note": "Staff only"
+  },
+  {
+    "name": "giveaway list",
+    "group": "giveaways",
+    "description": "View giveaways in this server.",
+    "note": "Staff only"
+  },
+  {
+    "name": "giveaway reroll",
+    "group": "giveaways",
+    "description": "Reroll an eligible winner position.",
+    "options": [
+      {
+        "name": "giveaway_id",
+        "type": "Integer",
+        "required": true,
+        "description": "No description in the bot source."
+      },
+      {
+        "name": "position",
+        "type": "Integer",
+        "required": true,
+        "description": "No description in the bot source."
+      }
+    ],
+    "note": "Staff only"
+  },
+  {
+    "name": "giveaway settings",
+    "group": "giveaways",
+    "description": "Edit the text that blocks other staff from the pictures.",
+    "note": "Staff only"
+  },
+  {
+    "name": "counting-setup",
+    "group": "counting",
+    "description": "Open the counting setup panel.",
+    "note": "Admin only"
+  },
+  {
+    "name": "balance",
+    "group": "economy",
+    "description": "Show your coins or the coins of another member.",
+    "options": [
+      {
+        "name": "member",
+        "type": "Member",
+        "required": false,
+        "description": "The member to look at. Default: you."
+      }
+    ]
+  },
+  {
+    "name": "buy",
+    "group": "economy",
+    "description": "Buy an item from the coin shop.",
+    "options": [
+      {
+        "name": "item",
+        "type": "Text",
+        "required": true,
+        "description": "The item you want to buy."
+      }
+    ]
+  },
+  {
+    "name": "daily",
+    "group": "economy",
+    "description": "Claim your daily coins."
+  },
+  {
+    "name": "economy-admin",
+    "group": "economy",
+    "description": "Staff only: add coins to or remove coins from a member.",
+    "options": [
+      {
+        "name": "action",
+        "type": "Choice",
+        "required": true,
+        "description": "Add or remove coins."
+      },
+      {
+        "name": "member",
+        "type": "Member",
+        "required": true,
+        "description": "The member to change."
+      },
+      {
+        "name": "amount",
+        "type": "Integer",
+        "required": true,
+        "description": "How many coins."
+      }
+    ],
+    "note": "Staff only"
+  },
+  {
+    "name": "inventory",
+    "group": "economy",
+    "description": "Show the items you bought."
+  },
+  {
+    "name": "leaderboard",
+    "group": "economy",
+    "description": "Show the members with the most coins."
+  },
+  {
+    "name": "pay",
+    "group": "economy",
+    "description": "Give some of your coins to another member.",
+    "options": [
+      {
+        "name": "member",
+        "type": "Member",
+        "required": true,
+        "description": "The member who gets the coins."
+      },
+      {
+        "name": "amount",
+        "type": "Integer",
+        "required": true,
+        "description": "How many coins to give."
+      }
+    ]
+  },
+  {
+    "name": "shop",
+    "group": "economy",
+    "description": "Show the items you can buy with coins."
+  },
+  {
+    "name": "shop-set-role",
+    "group": "economy",
+    "description": "Staff only: choose the role that a shop item gives.",
+    "options": [
+      {
+        "name": "item",
+        "type": "Choice",
+        "required": true,
+        "description": "The shop item."
+      },
+      {
+        "name": "role",
+        "type": "Role",
+        "required": true,
+        "description": "The role that buyers get."
+      }
+    ],
+    "note": "Staff only"
+  },
+  {
+    "name": "level-admin add",
+    "group": "leveling",
+    "description": "Add XP to a member.",
+    "options": [
+      {
+        "name": "member",
+        "type": "Text",
+        "required": true,
+        "description": "Start typing a member name, or paste the user ID."
+      },
+      {
+        "name": "xp",
+        "type": "Integer",
+        "required": true,
+        "description": "The amount of XP to add."
+      }
+    ],
+    "note": "Staff only"
+  },
+  {
+    "name": "level-admin remove",
+    "group": "leveling",
+    "description": "Remove XP from a member.",
+    "options": [
+      {
+        "name": "member",
+        "type": "Text",
+        "required": true,
+        "description": "Start typing a member name, or paste the user ID."
+      },
+      {
+        "name": "xp",
+        "type": "Integer",
+        "required": true,
+        "description": "The amount of XP to remove."
+      }
+    ],
+    "note": "Staff only"
+  },
+  {
+    "name": "level-admin reset",
+    "group": "leveling",
+    "description": "Remove all XP from a member, or from everyone.",
+    "options": [
+      {
+        "name": "member",
+        "type": "Text",
+        "required": false,
+        "description": "Start typing a member name, or paste the user ID. Leave it empty to reset every member with XP or a…"
+      }
+    ],
+    "note": "Staff only"
+  },
+  {
+    "name": "level-leaderboard",
+    "group": "leveling",
+    "description": "Show the members with the most level XP."
+  },
+  {
+    "name": "rank",
+    "group": "leveling",
+    "description": "Show XP and level for you or another member.",
+    "options": [
+      {
+        "name": "member",
+        "type": "Text",
+        "required": false,
+        "description": "Start typing a member name, or paste the user ID."
+      }
+    ]
+  },
+  {
+    "name": "polls-setup",
+    "group": "polls",
+    "description": "Set the polls channel and post the polls panel.",
+    "options": [
+      {
+        "name": "channel",
+        "type": "Text channel",
+        "required": true,
+        "description": "The channel for the polls panel."
+      }
+    ],
+    "note": "Staff only"
+  },
+  {
+    "name": "onboarding",
+    "group": "welcome",
+    "description": "Start or continue your server onboarding."
+  },
+  {
+    "name": "onboarding-reset",
+    "group": "welcome",
+    "description": "Clear onboarding progress for one member.",
+    "options": [
+      {
+        "name": "member",
+        "type": "Member",
+        "required": true,
+        "description": "No description in the bot source."
+      }
+    ],
+    "note": "Staff only"
+  },
+  {
+    "name": "onboarding-start",
+    "group": "welcome",
+    "description": "Start or restart onboarding for one member.",
+    "options": [
+      {
+        "name": "member",
+        "type": "Member",
+        "required": true,
+        "description": "No description in the bot source."
+      }
+    ],
+    "note": "Staff only"
+  },
+  {
+    "name": "onboarding-status",
+    "group": "welcome",
+    "description": "Show the onboarding status of one member.",
+    "options": [
+      {
+        "name": "member",
+        "type": "Member",
+        "required": true,
+        "description": "No description in the bot source."
+      }
+    ],
+    "note": "Staff only"
+  },
+  {
+    "name": "welcome-setup",
+    "group": "welcome",
+    "description": "Set the welcome, goodbye and onboarding channels and roles.",
+    "options": [
+      {
+        "name": "channel",
+        "type": "Text channel",
+        "required": false,
+        "description": "Where new members see the welcome message."
+      },
+      {
+        "name": "member_role",
+        "type": "Role",
+        "required": false,
+        "description": "The role every new member gets."
+      },
+      {
+        "name": "onboarding_channel",
+        "type": "Text channel",
+        "required": false,
+        "description": "Where the onboarding message is posted."
+      },
+      {
+        "name": "goodbye_channel",
+        "type": "Text channel",
+        "required": false,
+        "description": "Where the goodbye message is posted."
+      },
+      {
+        "name": "completion_role",
+        "type": "Role",
+        "required": false,
+        "description": "The role given when onboarding is complete."
+      }
+    ],
+    "note": "Staff only"
+  },
+  {
+    "name": "welcome-show",
+    "group": "welcome",
+    "description": "Show the current welcome and onboarding setup.",
+    "note": "Staff only"
+  },
+  {
+    "name": "welcome-test",
+    "group": "welcome",
+    "description": "Show what the welcome message looks like.",
+    "note": "Staff only"
+  },
+  {
+    "name": "announce",
+    "group": "announcements",
+    "description": "Create and publish an announcement.",
+    "note": "Staff only"
+  },
+  {
+    "name": "rules",
+    "group": "rules",
+    "description": "Publish or synchronize the official Next Step Studios rules.",
+    "note": "Admin only"
+  },
+  {
+    "name": "purge",
+    "group": "purge",
+    "description": "Delete messages from a selected server channel.",
+    "options": [
+      {
+        "name": "reason",
+        "type": "Text",
+        "required": true,
+        "description": "Why are you deleting these messages? This is written to the log."
+      },
+      {
+        "name": "channel",
+        "type": "Text channel",
+        "required": false,
+        "description": "The text channel to purge. Defaults to the current channel."
+      },
+      {
+        "name": "user",
+        "type": "User",
+        "required": false,
+        "description": "Only delete messages from this member."
+      },
+      {
+        "name": "role",
+        "type": "Role",
+        "required": false,
+        "description": "Only delete messages from members with this role."
+      },
+      {
+        "name": "member_type",
+        "type": "Choice",
+        "required": false,
+        "description": "Only delete messages from humans, or only from bots."
+      },
+      {
+        "name": "before",
+        "type": "Text",
+        "required": false,
+        "description": "Only delete messages sent before this day (YYYY-MM-DD)."
+      },
+      {
+        "name": "after",
+        "type": "Text",
+        "required": false,
+        "description": "Only delete messages sent on or after this day (YYYY-MM-DD)."
+      },
+      {
+        "name": "content",
+        "type": "Choice",
+        "required": false,
+        "description": "Only delete messages with links, or only messages with files."
+      },
+      {
+        "name": "limit",
+        "type": "Integer",
+        "required": false,
+        "description": "Maximum number of matching messages to delete. Leave empty for all."
+      },
+      {
+        "name": "include_pinned",
+        "type": "Yes or no",
+        "required": false,
+        "description": "Also delete pinned messages."
+      }
+    ],
+    "note": "Admin only"
+  },
+  {
+    "name": "appeal",
+    "group": "moderation",
+    "description": "Ask staff to review a punishment."
+  },
+  {
+    "name": "ban",
+    "group": "moderation",
+    "description": "Ban a user from the server.",
+    "options": [
+      {
+        "name": "user",
+        "type": "User",
+        "required": true,
+        "description": "The user to ban. It works for a user who already left."
+      },
+      {
+        "name": "reason",
+        "type": "Text",
+        "required": true,
+        "description": "Why you ban this user. It goes in the case and the log."
+      }
+    ],
+    "note": "Head admins only"
+  },
+  {
+    "name": "case",
+    "group": "moderation",
+    "description": "Show one moderation case.",
+    "options": [
+      {
+        "name": "number",
+        "type": "Integer",
+        "required": true,
+        "description": "The case number, for example 12."
+      }
+    ],
+    "note": "Staff only"
+  },
+  {
+    "name": "case-edit",
+    "group": "moderation",
+    "description": "Change the reason or the status of a case.",
+    "options": [
+      {
+        "name": "number",
+        "type": "Integer",
+        "required": true,
+        "description": "The case number."
+      },
+      {
+        "name": "field",
+        "type": "Choice",
+        "required": true,
+        "description": "What to change."
+      },
+      {
+        "name": "value",
+        "type": "Text",
+        "required": true,
+        "description": "The new reason or status."
+      }
+    ],
+    "note": "Staff only"
+  },
+  {
+    "name": "cases",
+    "group": "moderation",
+    "description": "List moderation cases, newest first.",
+    "options": [
+      {
+        "name": "member",
+        "type": "Member",
+        "required": false,
+        "description": "Only show the cases of this member."
+      },
+      {
+        "name": "action",
+        "type": "Choice",
+        "required": false,
+        "description": "Only show this type of action."
+      },
+      {
+        "name": "page",
+        "type": "Integer",
+        "required": false,
+        "description": "The page number. Starts at 1."
+      }
+    ],
+    "note": "Staff only"
+  },
+  {
+    "name": "kick",
+    "group": "moderation",
+    "description": "Remove a member from the server.",
+    "options": [
+      {
+        "name": "member",
+        "type": "Member",
+        "required": true,
+        "description": "The member to remove."
+      },
+      {
+        "name": "reason",
+        "type": "Text",
+        "required": true,
+        "description": "Why you remove this member. It goes in the case and the log."
+      }
+    ],
+    "note": "Head admins only"
+  },
+  {
+    "name": "lock",
+    "group": "moderation",
+    "description": "Stop members from sending messages in a channel.",
+    "options": [
+      {
+        "name": "channel",
+        "type": "Text channel",
+        "required": false,
+        "description": "The channel to lock. Defaults to this channel."
+      },
+      {
+        "name": "reason",
+        "type": "Text",
+        "required": false,
+        "description": "Why do you lock it? This goes to the log."
+      }
+    ],
+    "note": "Staff only"
+  },
+  {
+    "name": "moderation-reset",
+    "group": "moderation",
+    "description": "Delete cases and strike points. Bot owners only.",
+    "options": [
+      {
+        "name": "member",
+        "type": "Member",
+        "required": false,
+        "description": "Reset only this member. Leave empty to reset the server."
+      }
+    ],
+    "note": "Owner only"
+  },
+  {
+    "name": "note",
+    "group": "moderation",
+    "description": "Write a staff note about a member. Notes give no points.",
+    "options": [
+      {
+        "name": "member",
+        "type": "Member",
+        "required": true,
+        "description": "The member the note is about."
+      },
+      {
+        "name": "text",
+        "type": "Text",
+        "required": true,
+        "description": "The note. Only staff can read it."
+      }
+    ],
+    "note": "Staff only"
+  },
+  {
+    "name": "slowmode",
+    "group": "moderation",
+    "description": "Set the slowmode of a channel. 0 turns it off.",
+    "options": [
+      {
+        "name": "seconds",
+        "type": "Integer",
+        "required": true,
+        "description": "Seconds between two messages. 0 turns slowmode off."
+      },
+      {
+        "name": "channel",
+        "type": "Text channel",
+        "required": false,
+        "description": "The channel to change. Defaults to this channel."
+      }
+    ],
+    "note": "Staff only"
+  },
+  {
+    "name": "softban",
+    "group": "moderation",
+    "description": "Ban and unban a member at once to remove their messages.",
+    "options": [
+      {
+        "name": "member",
+        "type": "Member",
+        "required": true,
+        "description": "The member to softban."
+      },
+      {
+        "name": "reason",
+        "type": "Text",
+        "required": true,
+        "description": "Why you softban this member. It goes in the case and the log."
+      }
+    ],
+    "note": "Head admins only"
+  },
+  {
+    "name": "strikes",
+    "group": "moderation",
+    "description": "Show your strike history, or another member's.",
+    "options": [
+      {
+        "name": "member",
+        "type": "Member",
+        "required": false,
+        "description": "Leave empty to see your own strikes."
+      }
+    ],
+    "note": "Staff only"
+  },
+  {
+    "name": "timeout",
+    "group": "moderation",
+    "description": "Time out a member and save a case with strike points.",
+    "options": [
+      {
+        "name": "member",
+        "type": "Member",
+        "required": true,
+        "description": "The member to time out."
+      },
+      {
+        "name": "minutes",
+        "type": "Integer",
+        "required": true,
+        "description": "How long the timeout lasts, in minutes."
+      },
+      {
+        "name": "reason",
+        "type": "Text",
+        "required": true,
+        "description": "Why the member is timed out. Staff see this text."
+      }
+    ],
+    "note": "Staff only"
+  },
+  {
+    "name": "unban",
+    "group": "moderation",
+    "description": "Remove a ban from a user ID.",
+    "options": [
+      {
+        "name": "user_id",
+        "type": "Text",
+        "required": true,
+        "description": "The ID of the banned user."
+      },
+      {
+        "name": "reason",
+        "type": "Text",
+        "required": true,
+        "description": "Why you remove this ban. It goes in the case and the log."
+      }
+    ],
+    "note": "Head admins only"
+  },
+  {
+    "name": "unlock",
+    "group": "moderation",
+    "description": "Let members send messages in a channel again.",
+    "options": [
+      {
+        "name": "channel",
+        "type": "Text channel",
+        "required": false,
+        "description": "The channel to unlock. Defaults to this channel."
+      },
+      {
+        "name": "reason",
+        "type": "Text",
+        "required": false,
+        "description": "Why do you unlock it? This goes to the log."
+      }
+    ],
+    "note": "Staff only"
+  },
+  {
+    "name": "untimeout",
+    "group": "moderation",
+    "description": "Remove a member's timeout and save a case.",
+    "options": [
+      {
+        "name": "member",
+        "type": "Member",
+        "required": true,
+        "description": "The member whose timeout to remove."
+      },
+      {
+        "name": "reason",
+        "type": "Text",
+        "required": true,
+        "description": "Why the timeout is removed. Staff see this text."
+      }
+    ],
+    "note": "Staff only"
+  },
+  {
+    "name": "warn",
+    "group": "moderation",
+    "description": "Warn a member and save a case with strike points.",
+    "options": [
+      {
+        "name": "member",
+        "type": "Member",
+        "required": true,
+        "description": "The member to warn."
+      },
+      {
+        "name": "reason",
+        "type": "Text",
+        "required": true,
+        "description": "Why the member is warned. Staff see this text."
+      }
+    ],
+    "note": "Staff only"
+  },
+  {
+    "name": "staff-guides",
+    "group": "staff-guides",
+    "description": "Open the staff guides for announcements, updates, leaks and staff systems.",
+    "note": "Staff only"
+  },
+  {
+    "name": "staff-guides-publish",
+    "group": "staff-guides",
+    "description": "Post the staff guides as public messages.",
+    "note": "Staff only"
+  },
+  {
+    "name": "myroles",
+    "group": "roles",
+    "description": "View your self-service roles."
+  },
+  {
+    "name": "rolepanel",
+    "group": "roles",
+    "description": "Publish or update the public role panel.",
+    "note": "Staff only"
+  },
+  {
+    "name": "roles",
+    "group": "roles",
+    "description": "Open the self-service role selection system."
+  },
+  {
+    "name": "rolesync",
+    "group": "roles",
+    "description": "Synchronize configured self-service roles.",
+    "note": "Staff only"
+  },
+  {
+    "name": "faq panel staff",
+    "group": "faq",
+    "description": "Publish or update the staff FAQ panel.",
+    "options": [
+      {
+        "name": "channel",
+        "type": "Text channel",
+        "required": false,
+        "description": "The channel where the staff FAQ panel should be published."
+      }
+    ],
+    "note": "Owner only"
+  },
+  {
+    "name": "faq panel users",
+    "group": "faq",
+    "description": "Publish or update the public FAQ panel.",
+    "options": [
+      {
+        "name": "channel",
+        "type": "Text channel",
+        "required": false,
+        "description": "The channel where the public FAQ panel should be published."
+      }
+    ],
+    "note": "Owner only"
+  },
+  {
+    "name": "faq search",
+    "group": "faq",
+    "description": "Search the FAQ for a question.",
+    "options": [
+      {
+        "name": "query",
+        "type": "Text",
+        "required": true,
+        "description": "The question or keywords you want to search for."
+      },
+      {
+        "name": "category",
+        "type": "Text",
+        "required": false,
+        "description": "Optionally limit the search to one category."
+      }
+    ]
+  },
+  {
+    "name": "faq staff",
+    "group": "faq",
+    "description": "Open the staff FAQ.",
+    "note": "Admin only"
+  },
+  {
+    "name": "faq suggest",
+    "group": "faq",
+    "description": "Submit a suggestion for the FAQ."
+  },
+  {
+    "name": "faq users",
+    "group": "faq",
+    "description": "Open the public FAQ."
+  },
+  {
+    "name": "cat",
+    "group": "fun",
+    "description": "Get a random cat picture."
+  },
+  {
+    "name": "choose",
+    "group": "fun",
+    "description": "Randomly choose from a list of options.",
+    "options": [
+      {
+        "name": "options",
+        "type": "Text",
+        "required": true,
+        "description": "Separate your options with commas."
+      }
+    ]
+  },
+  {
+    "name": "coinflip",
+    "group": "fun",
+    "description": "Flip a coin."
+  },
+  {
+    "name": "compliment",
+    "group": "fun",
+    "description": "Give someone a compliment.",
+    "options": [
+      {
+        "name": "member",
+        "type": "Member",
+        "required": false,
+        "description": "The person to compliment"
+      }
+    ]
+  },
+  {
+    "name": "dice",
+    "group": "fun",
+    "description": "Roll one or more dice.",
+    "options": [
+      {
+        "name": "quantity",
+        "type": "Integer",
+        "required": false,
+        "description": "Number of dice, from 1 to 20"
+      },
+      {
+        "name": "sides",
+        "type": "Integer",
+        "required": false,
+        "description": "Number of sides per die, from 2 to 100"
+      }
+    ]
+  },
+  {
+    "name": "dog",
+    "group": "fun",
+    "description": "Get a random dog picture."
+  },
+  {
+    "name": "eightball",
+    "group": "fun",
+    "description": "Ask the magic 8-ball a question.",
+    "options": [
+      {
+        "name": "question",
+        "type": "Text",
+        "required": true,
+        "description": "Your question"
+      }
+    ]
+  },
+  {
+    "name": "fact",
+    "group": "fun",
+    "description": "Search the web for an interesting fact.",
+    "options": [
+      {
+        "name": "topic",
+        "type": "Text",
+        "required": false,
+        "description": "What kind of fact should I find?"
+      }
+    ]
+  },
+  {
+    "name": "fortune",
+    "group": "fun",
+    "description": "Receive a random fortune."
+  },
+  {
+    "name": "gif",
+    "group": "fun",
+    "description": "Search for a GIF.",
+    "options": [
+      {
+        "name": "query",
+        "type": "Text",
+        "required": true,
+        "description": "What GIF should I find?"
+      }
+    ]
+  },
+  {
+    "name": "joke",
+    "group": "fun",
+    "description": "Get a joke from the built-in joke collection.",
+    "options": [
+      {
+        "name": "category",
+        "type": "Choice",
+        "required": false,
+        "description": "Optional joke category"
+      }
+    ]
+  },
+  {
+    "name": "meme",
+    "group": "fun",
+    "description": "Generate a meme using Imgflip.",
+    "options": [
+      {
+        "name": "top_text",
+        "type": "Text",
+        "required": true,
+        "description": "Text at the top of the meme"
+      },
+      {
+        "name": "bottom_text",
+        "type": "Text",
+        "required": false,
+        "description": "Text at the bottom of the meme"
+      }
+    ]
+  },
+  {
+    "name": "mock",
+    "group": "fun",
+    "description": "Repeat text in mixed capitals.",
+    "options": [
+      {
+        "name": "text",
+        "type": "Text",
+        "required": true,
+        "description": "The text to repeat"
+      }
+    ]
+  },
+  {
+    "name": "photo",
+    "group": "fun",
+    "description": "Search for a photograph.",
+    "options": [
+      {
+        "name": "query",
+        "type": "Text",
+        "required": true,
+        "description": "What photograph should I find?"
+      }
+    ]
+  },
+  {
+    "name": "pickup",
+    "group": "fun",
+    "description": "Get a random pickup line."
+  },
+  {
+    "name": "quote",
+    "group": "fun",
+    "description": "Find an interesting quote.",
+    "options": [
+      {
+        "name": "topic",
+        "type": "Text",
+        "required": false,
+        "description": "A subject or author"
+      }
+    ]
+  },
+  {
+    "name": "rate",
+    "group": "fun",
+    "description": "Rate a person or a short piece of text.",
+    "options": [
+      {
+        "name": "member",
+        "type": "Member",
+        "required": false,
+        "description": "The person to rate"
+      },
+      {
+        "name": "text",
+        "type": "Text",
+        "required": false,
+        "description": "Or enter text to rate"
+      }
+    ]
+  },
+  {
+    "name": "reverse",
+    "group": "fun",
+    "description": "Reverse a piece of text.",
+    "options": [
+      {
+        "name": "text",
+        "type": "Text",
+        "required": true,
+        "description": "The text to reverse"
+      }
+    ]
+  },
+  {
+    "name": "riddle",
+    "group": "fun",
+    "description": "Get a riddle and reveal its answer privately."
+  },
+  {
+    "name": "roast",
+    "group": "fun",
+    "description": "Give someone a playful roast.",
+    "options": [
+      {
+        "name": "member",
+        "type": "Member",
+        "required": false,
+        "description": "The person to roast"
+      }
+    ]
+  },
+  {
+    "name": "ship",
+    "group": "fun",
+    "description": "Check how well two people match.",
+    "options": [
+      {
+        "name": "first",
+        "type": "User",
+        "required": true,
+        "description": "The first person"
+      },
+      {
+        "name": "second",
+        "type": "User",
+        "required": false,
+        "description": "The second person. Defaults to you."
+      }
+    ]
+  },
+  {
+    "name": "trivia",
+    "group": "fun",
+    "description": "Play a multiple-choice trivia question.",
+    "options": [
+      {
+        "name": "difficulty",
+        "type": "Choice",
+        "required": false,
+        "description": "Question difficulty"
+      }
+    ]
+  },
+  {
+    "name": "wyr",
+    "group": "fun",
+    "description": "Play Would You Rather with the server."
+  },
+  {
+    "name": "about-us",
+    "group": "admin",
+    "description": "Publish or synchronize the official Next Step Studios About Us message.",
+    "note": "Admin only"
+  },
+  {
+    "name": "links",
+    "group": "admin",
+    "description": "View the official Next Step Studios links.",
+    "note": "Admin only"
+  },
+  {
+    "name": "ping",
+    "group": "admin",
+    "description": "Check the bot's response time."
+  },
+  {
+    "name": "restart",
+    "group": "admin",
+    "description": "Reload the bot's extensions and synchronize commands.",
+    "note": "Owner only"
+  },
+  {
+    "name": "versioning",
+    "group": "admin",
+    "description": "Publish or check the official NSS Versioning Standard.",
+    "note": "Admin only"
+  }
+]

@@ -1,0 +1,147 @@
+{
+  "sections": [
+    {
+      "id": "website",
+      "title": "Official Website",
+      "description": "Our official website and online presence."
+    },
+    {
+      "id": "social",
+      "title": "Social Media",
+      "description": "Follow Next Step Studios on our social platforms."
+    },
+    {
+      "id": "community",
+      "title": "Gaming Community",
+      "description": "Join our gaming community and Roblox group."
+    },
+    {
+      "id": "development",
+      "title": "Development",
+      "description": "Explore our development work and projects."
+    },
+    {
+      "id": "policies",
+      "title": "Policies",
+      "description": "Review the official Next Step Studios policies, including our Terms of Service and Privacy Policy."
+    },
+    {
+      "id": "contact",
+      "title": "Business Contact",
+      "description": "Contact Next Step Studios for inquiries."
+    }
+  ],
+  "entries": [
+    {
+      "id": "website",
+      "name": "Official Website",
+      "section": "website",
+      "type": "link",
+      "description": "Visit the official Next Step Studios website.",
+      "enabled": true,
+      "url": "/",
+      "accent": "#5865F2"
+    },
+    {
+      "id": "tiktok",
+      "name": "TikTok",
+      "section": "social",
+      "type": "link",
+      "description": "Follow Next Step Studios on TikTok.",
+      "enabled": true,
+      "url": "https://www.tiktok.com/@next_step_studios",
+      "accent": "#25F4EE"
+    },
+    {
+      "id": "instagram",
+      "name": "Instagram",
+      "section": "social",
+      "type": "link",
+      "description": "Follow Next Step Studios on Instagram.",
+      "enabled": true,
+      "url": "https://www.instagram.com/nextstepstudiosofficial",
+      "accent": "#E1306C"
+    },
+    {
+      "id": "facebook",
+      "name": "Facebook",
+      "section": "social",
+      "type": "link",
+      "description": "Visit the official Next Step Studios Facebook page.",
+      "enabled": true,
+      "url": "https://www.facebook.com/share/151VGE88U9i/?mibextid=wwXIfr",
+      "accent": "#0866FF"
+    },
+    {
+      "id": "x",
+      "name": "X (formerly known as Twitter)",
+      "section": "social",
+      "type": "link",
+      "description": "Follow Next Step Studios on X.",
+      "enabled": true,
+      "url": "https://x.com/nextstepstudioo?s=11",
+      "accent": "#000000"
+    },
+    {
+      "id": "youtube",
+      "name": "YouTube",
+      "section": "social",
+      "type": "link",
+      "description": "Subscribe to Next Step Studios on YouTube.",
+      "enabled": true,
+      "url": "https://www.youtube.com/channel/UCaZNwC-pgVxTDk654m7I33A",
+      "accent": "#FF0000"
+    },
+    {
+      "id": "roblox",
+      "name": "Roblox Group",
+      "section": "community",
+      "type": "link",
+      "description": "Join the official Next Step Studios Roblox group.",
+      "enabled": true,
+      "url": "https://www.roblox.com/share/g/35922994",
+      "accent": "#393B3D"
+    },
+    {
+      "id": "discord",
+      "name": "Discord Community",
+      "section": "community",
+      "type": "link",
+      "description": "Join the official Next Step Studios Discord server.",
+      "enabled": true,
+      "url": "https://discord.gg/KVnnEnsN3N",
+      "accent": "#5865F2"
+    },
+    {
+      "id": "github",
+      "name": "GitHub Organization",
+      "section": "development",
+      "type": "link",
+      "description": "Explore Next Step Studios' official GitHub organization.",
+      "enabled": true,
+      "url": "https://github.com/Next-Step-Studios-Official",
+      "accent": "#24292F"
+    },
+    {
+      "id": "official_policies",
+      "name": "Official Policies",
+      "section": "policies",
+      "type": "link",
+      "description": "View the official Next Step Studios policies.",
+      "enabled": true,
+      "url": "/policies",
+      "accent": "#5865F2"
+    },
+    {
+      "id": "email",
+      "name": "Business Email",
+      "section": "contact",
+      "type": "email",
+      "description": "Contact Next Step Studios via email.",
+      "enabled": true,
+      "url": "nextstepstudiosofficial.contact@gmail.com",
+      "notice": "This email address is a temporary contact point. Until further notice, please use the support ticket channel in the Discord server for all inquiries, and make sure to select the correct ticket type.",
+      "accent": "#393B3D"
+    }
+  ]
+}
