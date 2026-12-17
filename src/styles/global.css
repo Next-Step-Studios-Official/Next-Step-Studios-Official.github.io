@@ -1789,6 +1789,7 @@ body.palette-open {
   position: relative;
   display: flex;
   flex-direction: column;
+  min-width: 0;
   gap: 0.55rem;
   padding: clamp(1.25rem, 2.6vw, 1.65rem);
   min-height: 12rem;
@@ -2016,6 +2017,14 @@ body.palette-open {
   text-transform: uppercase;
   color: #93a0b3;
   white-space: nowrap;
+}
+
+/* Long metadata lines in narrow route cards must wrap rather than push the
+   page sideways on phones. */
+.route-card .read-time {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
 }
 
 .filter-note {

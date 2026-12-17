@@ -15,7 +15,7 @@
 import { readFile, writeFile, mkdir, access, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 
-const SOURCES = ['bot', 'website', 'game'];
+const SOURCES = ['bot', 'website'];
 const TARGET = 'src/data/policy-snapshots';
 
 let recorded = 0;

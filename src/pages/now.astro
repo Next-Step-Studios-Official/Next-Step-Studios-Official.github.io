@@ -5,18 +5,15 @@ import { SITE } from '../lib/site';
 import { COMMANDS } from '../lib/commands';
 import { BOT_MODULES } from '../lib/modules';
 import { isDraftDocument, scopeOf } from '../lib/documents';
-import { countPlacesDocs, getPlacesDocs } from '../lib/placesDocs';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const featured = projects.find((project) => project.data.featured) ?? projects[0];
-const scopeRank = { bot: 0, website: 1, game: 2 } as const;
+const scopeRank = { bot: 0, website: 1 } as const;
 const policies = (await getCollection('policies')).sort(
   (a, b) => scopeRank[scopeOf(a.id)] - scopeRank[scopeOf(b.id)] || a.data.order - b.data.order,
 );
 const draftPolicyCount = policies.filter((policy) => isDraftDocument(policy.data.docStatus)).length;
 const currentPolicyCount = policies.length - draftPolicyCount;
-const placesDocs = await getPlacesDocs();
-const placesCounts = countPlacesDocs(placesDocs);
 
 const threads = [
   {
@@ -31,13 +28,13 @@ const threads = [
     cta: 'Read the project',
   },
   {
-    state: 'In Development',
+    state: 'In development',
     tone: 'dev',
-    title: 'Places Left Behind',
+    title: 'NOVA OS',
     body:
-      'A first-person exploration and mystery game, being built from scratch in C# with a custom Vulkan and Silk.NET engine. The current build has a Vulkan foundation, indexed mesh rendering, first-person movement and mouse camera control; environment loading, investigation systems and complete locations are still to be built.',
-    meta: 'C# · custom engine · In Development',
-    href: '/projects/places-left-behind',
+      'An experimental x86-64 operating system written from scratch in Rust (Rust, no_std) with x86-64 assembly. It boots through UEFI and Limine and runs preemptive ring-3 processes, capability handles, IPC and a native Terminal. Tested in QEMU with OVMF; physical hardware and much more are still ahead.',
+    meta: 'Rust, no_std · x86-64 · In development',
+    href: '/projects/nova-os',
     cta: 'Read the project',
   },
   {
@@ -45,10 +42,10 @@ const threads = [
     tone: 'draft',
     title: 'Public documentation',
     body:
-      `The ${policies.length} website and bot documents are published in full, versioned and downloadable across two scopes. ${draftPolicyCount} are still drafts under review; ${currentPolicyCount} describe the published site and are marked current. Places Left Behind's ${placesCounts.total} licensing, policy and engineering documents now live in their own section: ${placesCounts.current} current, ${placesCounts.draft} draft or future draft.`,
-    meta: `2 policy scopes · ${placesCounts.total} game documents · ${draftPolicyCount} policy drafts`,
-    href: '/docs/places-left-behind',
-    cta: 'Open the game documentation',
+      `The ${policies.length} website and bot documents are published in full, versioned and downloadable across two scopes. ${draftPolicyCount} are still drafts under review; ${currentPolicyCount} describe the published site and are marked current.`,
+    meta: `2 policy scopes · ${draftPolicyCount} policy drafts`,
+    href: '/policies',
+    cta: 'Open the policies',
   },
   {
     state: 'Live',
@@ -91,14 +88,14 @@ const notStarted = [
 
 <Base
   title="Now"
-  description="Dated November 2026 snapshot: the Discord bot, Places Left Behind, the public documents, this website, Press & brand, and what has deliberately not started."
+  description="Dated December 2026 snapshot: the Discord bot, NOVA OS, the public documents, this website, Press & brand, and what has deliberately not started."
   path="/now"
   ogImage="og/now.png"
 >
   <section class="page-head">
     <div class="container">
       <div class="page-head-stack">
-        <p class="eyebrow">Now · November 2026</p>
+        <p class="eyebrow">Now · December 2026</p>
         <h1 class="display display--page">What is being worked on now.</h1>
         <p class="lede">
           A dated snapshot, not a promise. It records what is actually in progress, what is
@@ -106,7 +103,7 @@ const notStarted = [
           honest signal — not a reason to invent progress.
         </p>
         <div class="meta-bar">
-          <span>Updated <time datetime="2026-11-24">24 November 2026</time></span>
+          <span>Updated <time datetime="2026-12-17">17 December 2026</time></span>
           <span>Statuses, not dates</span>
           <span>{threads.length} active threads</span>
         </div>

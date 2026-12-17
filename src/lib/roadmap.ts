@@ -30,17 +30,17 @@ export const ROADMAP: RoadmapItem[] = [
     link: { href: '/projects/next-step-bot', label: 'Project state and module register' },
   },
   {
-    title: 'Places Left Behind',
+    title: 'NOVA OS',
     status: 'In development',
     summary:
-      'An independently developed first-person 3D exploration and mystery game, being built from scratch in C# with a custom Vulkan and Silk.NET engine. It is in development, not released.',
+      'An experimental x86-64 operating system written from scratch in Rust (Rust, no_std) with x86-64 assembly. It boots through UEFI and Limine and is tested in QEMU with OVMF; physical hardware is the next validation target.',
     points: [
-      'The current build has a Vulkan swapchain, depth buffering, indexed mesh drawing, shader compilation, cube rendering and first-person camera and player movement.',
-      'The environment-loading pipeline, investigation and photography mechanics, complete locations, saves and much of the gameplay remain to be built.',
-      'The project page shows early concept studies, not in-game screenshots. No release date or storefront is promised.',
-      '43 licensing, policy and engineering documents are published in their own section: 11 current, 29 draft or future draft, and 3 engineering references. None of the custom agreements has been reviewed by a lawyer.',
+      'The kernel owns its page tables, has a 4 KiB frame allocator, a locked bootstrap heap and a preemptive single-core scheduler with ring-3 processes.',
+      'Syscall ABI 0x0410 adds capability handles, bounded IPC, a trusted ring-3 read-only storage service and a native Terminal with ten commands.',
+      'The read-only storage path covers GPT and FAT12/FAT16/FAT32. Writable storage, networking, audio, GPU, a desktop, an installer and physical-hardware validation are not built yet.',
+      'No public ISO, installer or release exists. The source is public on GitHub.',
     ],
-    link: { href: '/projects/places-left-behind', label: 'The game project' },
+    link: { href: '/projects/nova-os', label: 'The operating system project' },
   },
   {
     title: 'Everworks',
@@ -77,7 +77,6 @@ export const ROADMAP: RoadmapItem[] = [
       'Website set: privacy and security are current; terms and copyright remain drafts for review.',
       'Missing: legal review. That is why the draft documents are drafts rather than a 1.0.',
       'Every document is versioned, and the GitHub mirror makes each bot-document change visible.',
-      'Places Left Behind\u2019s documents are not part of this policy set; they now sit inside the game\u2019s roadmap entry.',
     ],
     link: { href: '/policies', label: 'Read the documents' },
   },

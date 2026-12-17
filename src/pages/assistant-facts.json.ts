@@ -22,7 +22,6 @@ import {
   policyPath,
   scopeOf,
 } from '../lib/documents';
-import { countPlacesDocs, getPlacesDocs } from '../lib/placesDocs';
 
 export const prerender = true;
 
@@ -43,11 +42,10 @@ const FOLLOW_UPS: Record<string, string[]> = {
   team: ['Who runs the studio?', 'Are there open roles?', 'What are you building?'],
   company: ['Who runs the studio?', 'What is Next Step Studios?', 'How do I contact the studio?'],
   careers: ['Who is on the team?', 'Can I volunteer?', 'How do I contact the studio?'],
-  projects: ['What is Next Step Bot?', 'What is Places Left Behind?', 'What is on the roadmap?'],
+  projects: ['What is Next Step Bot?', 'What is NOVA OS?', 'What is on the roadmap?'],
   bot: ['Is the bot public?', 'Which modules does it have?', 'What policies cover the bot?'],
   tickets: ['How do I contact support?', 'Which modules are tested?', 'What data does the bot store?'],
   'bot-public': ['What is Next Step Bot?', 'When will it be released?', 'Can I join the Discord?'],
-  games: ['What does C# mean?', 'Is there a release date?', 'What is on the roadmap?'],
   tools: ['What projects are planned?', 'What is Next Step Bot?', 'What is on the roadmap?'],
   policies: ['What does the Privacy Policy cover?', 'Why are the policies still drafts?', 'How do I request my data?'],
   'privacy-overview': ['Does the website track me?', 'Does Step store my questions?', 'How do I request data deletion?'],
@@ -84,7 +82,8 @@ const FOLLOW_UPS: Record<string, string[]> = {
   changelog: ['What is the latest devlog?', 'What is on the roadmap?', 'What is the status?'],
   source: ['What is this site built with?', 'Why are the policies drafts?', 'What can you do?'],
   'project-next-step-bot': ['Is the bot public?', 'Which modules does it have?', 'What policies cover the bot?'],
-  'project-places-left-behind': ['What engine does it use?', 'Where is the documentation?', 'What projects exist?'],
+  'project-everworks': ['Where can I download Everworks?', 'What is on the roadmap?', 'What projects exist?'],
+  'project-nova-os': ['What kernel language does it use?', 'Where is the source code?', 'What projects exist?'],
   'project-studio-tools': ['What projects are planned?', 'What is on the roadmap?', 'What is Next Step Bot?'],
 };
 
@@ -103,16 +102,14 @@ const formatDate = (date: Date) =>
   new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(date);
 
 export const GET: APIRoute = async () => {
-  const [policies, projects, posts, placesDocs] = await Promise.all([
+  const [policies, projects, posts] = await Promise.all([
     getCollection('policies'),
     getCollection('projects'),
     getCollection('devlog'),
-    getPlacesDocs(),
   ]);
-  const placesCounts = countPlacesDocs(placesDocs);
 
   projects.sort((a, b) => a.data.order - b.data.order);
-  const scopeRank = { bot: 0, website: 1, game: 2 } as const;
+  const scopeRank = { bot: 0, website: 1 } as const;
   policies.sort(
     (a, b) => scopeRank[scopeOf(a.id)] - scopeRank[scopeOf(b.id)] || a.data.order - b.data.order,
   );
@@ -151,7 +148,7 @@ export const GET: APIRoute = async () => {
         'who is next step studios',
         'what does the studio do',
       ],
-      `Next Step Studios is an independent creative and software studio run by ${SITE.operator}, with volunteer contributors whose credits are still being confirmed. It is a public-facing name rather than a registered company. The current work is Next Step Bot and the Places Left Behind game, which is in development; studio tools are planned, not released.`,
+      `Next Step Studios is an independent creative and software studio run by ${SITE.operator}, with volunteer contributors whose credits are still being confirmed. It is a public-facing name rather than a registered company. The current work includes Next Step Bot, the game Everworks and the NOVA OS operating system, all in development; studio tools are planned, not released.`,
       [link('/about', 'About the studio'), link('/team', 'Team')],
       8,
     ),
@@ -201,7 +198,7 @@ export const GET: APIRoute = async () => {
       'projects',
       'Projects',
       ['projects', 'what are you building', 'what is being built', 'current projects', 'all projects', 'portfolio'],
-      `The site lists ${projects.length} projects: ${projectNames.join(', ')}. Next Step Bot, this website and Places Left Behind are in development; First App and Studio Tools are planned. No game or app is released.`,
+      `The site lists ${projects.length} projects: ${projectNames.join(', ')}. Every project carries the status it has actually reached, and none is described as released.`,
       [link('/projects', 'All projects'), ...projects.map((project) => link(projectPath(project.id), project.data.title))],
       7,
     ),
@@ -230,33 +227,6 @@ export const GET: APIRoute = async () => {
       8,
     ),
     fact(
-      'games',
-      'Games',
-      [
-        'games',
-        'game',
-        'first game',
-        'places left behind',
-        'what game are you making',
-        'what is places left behind',
-        'c#',
-        'c sharp',
-        'csharp',
-        'what does c# mean',
-        'is c# a hashtag',
-        'custom engine',
-        'vulkan',
-        'silk.net',
-        'unreal',
-        'unity',
-        'godot',
-        'roblox studio',
-      ],
-      `Places Left Behind is an independently developed first-person 3D exploration and mystery game, being built from scratch in C# with a custom engine. It uses Vulkan for graphics and Silk.NET for the .NET bindings, and is not being made in Unity, Unreal Engine or Godot. It is In Development. The current build has a Vulkan swapchain, depth buffering, indexed mesh drawing, shader compilation, cube rendering and first-person camera and player movement. Environment loading, investigation and photography mechanics, complete locations, saves and distribution remain unfinished. There is no release date, and the project page shows concept studies rather than gameplay screenshots. C# is pronounced “C-sharp”; the # is the musical sharp sign, not a hashtag. Its ${placesCounts.total} licensing, policy and engineering documents are published at /docs/places-left-behind.`,
-      [link('/projects/places-left-behind', 'Places Left Behind'), link('/docs/places-left-behind', 'Places Left Behind documentation'), link('/projects', 'Projects')],
-      7,
-    ),
-    fact(
       'tools',
       'Studio Tools',
       ['studio tools', 'tools', 'software tools', 'utilities'],
@@ -268,8 +238,8 @@ export const GET: APIRoute = async () => {
       'policies',
       'Policies',
       ['policies', 'policy', 'documents', 'terms', 'terms of service', 'community guidelines', 'acceptable use', 'moderation policy', 'data retention', 'security overview'],
-      `The site publishes ${policies.length} policy documents in two published scopes: ${policies.filter((policy) => scopeOf(policy.id) === 'bot').length} cover the Discord bot, and ${policies.filter((policy) => scopeOf(policy.id) === 'website').length} cover this website. The documents are: ${policyNames.join('; ')}. Drafts and current documents are labelled individually. Places Left Behind has ${placesCounts.total} separate licensing, policy and engineering documents in its own section: ${placesCounts.current} current, ${placesCounts.draft} draft or future draft.`,
-      [link('/policies', 'All policies'), link('/docs/places-left-behind', 'Places Left Behind documentation'), ...policies.map((policy) => link(policyPath(policy.id), policy.data.shortTitle))],
+      `The site publishes ${policies.length} policy documents in two published scopes: ${policies.filter((policy) => scopeOf(policy.id) === 'bot').length} cover the Discord bot, and ${policies.filter((policy) => scopeOf(policy.id) === 'website').length} cover this website. The documents are: ${policyNames.join('; ')}. Drafts and current documents are labelled individually.`,
+      [link('/policies', 'All policies'), ...policies.map((policy) => link(policyPath(policy.id), policy.data.shortTitle))],
       7,
     ),
     fact(
@@ -476,8 +446,8 @@ export const GET: APIRoute = async () => {
         'dates',
         'roadmap dates',
       ],
-      'The roadmap deliberately uses statuses, not dates. Next Step Bot and Places Left Behind are in development, and the bot status feed is still being built. This website is live, the public documentation remains a draft set, studio tools and analytics and accounts are planned without a timeframe, and no release date is published. Places Left Behind\u2019s 43 game documents are published in their own section.',
-      [link('/roadmap', 'Roadmap'), link('/projects/places-left-behind', 'Places Left Behind')],
+      'The roadmap deliberately uses statuses, not dates. Next Step Bot, Everworks, NOVA OS and the bot status feed are in development. This website is live, the public documentation remains a draft set, studio tools and analytics and accounts are planned without a timeframe, and no release date is published.',
+      [link('/roadmap', 'Roadmap'), link('/projects', 'Projects')],
       7,
     ),
     fact(
@@ -556,24 +526,24 @@ export const GET: APIRoute = async () => {
       'roadmap',
       'Roadmap',
       ['roadmap', 'what is next', 'future plans', 'planned', 'what are you working on next'],
-      `The roadmap uses statuses, not dates. It lists Next Step Bot, Places Left Behind and the bot status feed as in development; the public documentation as a draft; studio tools and analytics and accounts as planned; and this website as live. No release date is published.`,
-      [link('/roadmap', 'Roadmap'), link('/docs/places-left-behind', 'Places Left Behind documentation')],
+      `The roadmap uses statuses, not dates. It lists Next Step Bot, NOVA OS, Everworks and the bot status feed as in development; the public documentation as a draft; studio tools and analytics and accounts as planned; and this website as live. No release date is published.`,
+      [link('/roadmap', 'Roadmap')],
       6,
     ),
     fact(
       'now',
       'Now',
       ['now', 'what are you working on now', 'current work', 'current focus', 'this month'],
-      `The Now page is a dated snapshot of current work, not a promise. As of 24 November 2026: Next Step Bot and Places Left Behind are in development, the public policies and the 43 Places Left Behind documents are published with their statuses, the bot status feed is still being built, the website and Press & brand page are live, and studio tools and analytics and accounts are planned rather than started.`,
-      [link('/now', 'Now'), link('/roadmap', 'Roadmap'), link('/docs/places-left-behind', 'Game documentation')],
+      `The Now page is a dated snapshot of current work, not a promise. As of 17 December 2026: Next Step Bot, Everworks and NOVA OS are in development, the public policies are published with their statuses, the bot status feed is still being built, the website and Press & brand page are live, and studio tools and analytics and accounts are planned rather than started.`,
+      [link('/now', 'Now'), link('/roadmap', 'Roadmap')],
       6,
     ),
     fact(
       'search',
       'Search',
       ['search', 'site search', 'find something', 'where can i search'],
-      `The Search page searches a generated local index of every policy, Places Left Behind document, devlog entry, command, FAQ answer, roadmap item, module, glossary term and page. The query stays in the browser; there is no search service.`,
-      [link('/search', 'Search the site'), link('/docs/places-left-behind', 'Game documentation')],
+      `The Search page searches a generated local index of every policy, project, devlog entry, command, FAQ answer, roadmap item, module, glossary term and page. The query stays in the browser; there is no search service.`,
+      [link('/search', 'Search the site')],
       4,
     ),
     fact(
@@ -629,12 +599,17 @@ export const GET: APIRoute = async () => {
       fact(
         `project-${project.id}`,
         project.data.title,
-        [project.data.title, `${project.data.title} project`, project.data.category],
+        [
+          project.data.title,
+          `${project.data.title} project`,
+          `what is ${project.data.title.toLowerCase()}`,
+          project.data.category,
+        ],
         `${project.data.title} is listed as ${project.data.status === 'In development' ? 'In Development' : project.data.status} in ${project.data.category}. ${project.data.tagline} ${project.data.summary}`,
         [
           link(projectPath(project.id), `${project.data.title} project page`),
-          ...(project.id === 'places-left-behind'
-            ? [link('/docs/places-left-behind', 'Places Left Behind documentation')]
+          ...(project.id === 'nova-os'
+            ? [link('https://github.com/Pandagamerteen08/NOVA-OS-Forge', 'NOVA OS on GitHub', true)]
             : []),
         ],
         5,

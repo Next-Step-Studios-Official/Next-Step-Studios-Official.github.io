@@ -332,15 +332,10 @@ for (const file of files) {
   const source = fs.readFileSync(file, 'utf8');
   const { data, body } = parseFrontmatter(source);
   const relative = path.relative(ROOT, file).replace(/\\/g, '/');
-  const scope = relative.startsWith('website/')
-    ? 'website'
-    : relative.startsWith('game/')
-      ? 'game'
-      : 'bot';
+  const scope = relative.startsWith('website/') ? 'website' : 'bot';
   const slug = path.basename(file, '.md');
   const key = scope === 'bot' ? slug : `${scope}-${slug}`;
-  const scopeLabel =
-    scope === 'bot' ? 'Discord bot' : scope === 'website' ? 'Website' : 'Places Left Behind';
+  const scopeLabel = scope === 'bot' ? 'Discord bot' : 'Website';
 
   const document = {
     slug,

@@ -102,7 +102,7 @@ https://next-step-studios-official.github.io
 - [2.3 Projects pages](#23-projects-pages)
 - [2.4 Devlog pages](#24-devlog-pages)
 - [2.5 Policy pages](#25-policy-pages)
-- [2.6 Places Left Behind documentation pages](#26-places-left-behind-documentation-pages)
+- [2.6 NOVA OS project page](#26-nova-os-project-page)
 - [2.7 Downloads pages](#27-downloads-pages)
 - [2.8 Bot pages](#28-bot-pages)
 - [2.9 Studio pages](#29-studio-pages)
@@ -199,7 +199,7 @@ Three more folders exist, and you should leave them alone:
 | Folder | What is in it |
 | --- | --- |
 | `src/pages/` | One file per page. The file name becomes the address. |
-| `src/content/` | Markdown files: projects, devlog entries, policies, game documents |
+| `src/content/` | Markdown files: projects, devlog entries, policies |
 | `src/components/` | Reusable pieces of a page: header, footer, cards, gallery |
 | `src/layouts/` | The page shell that wraps every page (`Base.astro`) |
 | `src/lib/` | Shared lists and helpers: links, commands, modules, team, roadmap |
@@ -252,7 +252,7 @@ You do not need to memorise these. Come back when a word is unclear.
 | **Layout** | The shell around a page: `<head>`, header, footer, scripts. Here it is `Base.astro`. |
 | **Frontmatter** | The block between two `---` lines at the top of a Markdown file. It holds settings such as the title and status. |
 | **Markdown** | Plain text with simple symbols: `##` for a heading, `-` for a list, `**bold**`. |
-| **Content collection** | A folder of Markdown files that Astro reads as data. Here: projects, devlog, policies, game documents. |
+| **Content collection** | A folder of Markdown files that Astro reads as data. Here: projects, devlog, policies. |
 | **Schema** | The rules for frontmatter. If a value is not allowed, the build fails. |
 | **Token** | A named colour or size in CSS, for example `--color-ink`. |
 | **CSS** | The file that sets how things look. |
@@ -1122,58 +1122,42 @@ Editing a sentence that contains a count. Change the list, not the sentence.
 
 ---
 
-## 14. Edit the NOVA OS page
+## 14. Edit the NOVA OS project page
 
 **The file:**
-`D:\NextStepStudios\next-step-studios-website\src\pages\nova.astro`
+`D:\NextStepStudios\next-step-studios-website\src\content\projects\nova-os.md`
 
-This page describes the operating system project. It is one file. All the text is
-inside it.
-
-The page has four lists at the top of the file:
-
-| List | What it holds |
-| --- | --- |
-| `bootChain` | The boot steps that were seen working |
-| `notBuilt` | The work that does not exist yet |
-| `nextPhases` | The six planned phases |
-| `platform` | The platform facts table |
-
-### Change a boot step
-
-1. Open `nova.astro`.
-2. Find `bootChain`.
-3. Change the `step` or `detail` text of one entry.
-4. Save.
-
-The page numbers the steps automatically. Do not type “Step 1” into the text.
+The page is a project entry, so it appears in the projects list, the Studio menu, search
+and the assistant. The frontmatter holds the title, status, category, cover, gallery,
+order and updated date. The body is Markdown.
 
 ### Change the status
 
-The badge is set in one place:
+Set `status: In development` in the frontmatter. The allowed values are in
+[5.1](#51-status-values). Do not invent a new one.
 
-```astro
-<StatusBadge status="In development" />
-```
+### Change the pictures
 
-The allowed values are in [5.1](#51-status-values). Do not invent a new one.
+The pictures live in `public/images/nova-os/`. The gallery list in the frontmatter names
+the file, alt text, caption, width and height of each one. Keep the captions honest: the
+pictures are QEMU/OVMF captures, not physical hardware photos.
 
 ### When the kernel does more
 
-When a new milestone is verified, add a step to `bootChain` and remove the matching
-item from `notBuilt`. When a phase is finished, move it out of `nextPhases`. Keep the
-page honest: “Implemented” and “Verified” are different words, and the page says so.
+Update the “What works today”, “What is not built yet” and “Where it runs” sections only
+with verified facts from the NOVA OS repository. “Implemented” and “QEMU-tested” are
+different claims, and the page says so.
 
 ### Check it
 
-- `/nova` shows the change.
-- The Studio menu still opens the page.
+- `/projects/nova-os` shows the change.
+- `/nova` redirects to the project page.
 - `npm run build` passes.
 
 ### Common mistake
 
-Adding a claim that was not tested. The page says “seen in QEMU” on purpose. Do not
-change that sentence until it is true.
+Adding a claim that was not tested. The page says “tested in QEMU/OVMF” on purpose. Do
+not change that sentence until something has actually run on physical hardware.
 
 ---
 
@@ -1245,8 +1229,6 @@ brackets, such as `[slug]`, are placeholders: one file serves many addresses.
 | `/devlog` | `src/pages/devlog/index.astro` | All devlog entries |
 | `/devlog/<slug>` | `src/pages/devlog/[slug].astro` | One devlog entry |
 | `/devlog/tag/<tag>` | `src/pages/devlog/tag/[tag].astro` | Entries with one tag |
-| `/docs/places-left-behind` | `src/pages/docs/places-left-behind/index.astro` | Game documentation hub |
-| `/docs/places-left-behind/<slug>` | `src/pages/docs/places-left-behind/[slug].astro` | One game document |
 | `/downloads` | `src/pages/downloads/index.astro` | Everything downloadable |
 | `/downloads/print/<slug>` | `src/pages/downloads/print/[slug].astro` | Print layout of one download |
 | `/faq` | `src/pages/faq.astro` | Questions and answers |
@@ -1254,7 +1236,7 @@ brackets, such as `[slug]`, are placeholders: one file serves many addresses.
 | `/links` | `src/pages/links.astro` | Every official link |
 | `/modules` | `src/pages/modules/index.astro` | Bot modules |
 | `/modules/<id>` | `src/pages/modules/[id].astro` | One bot module |
-| `/nova` | `src/pages/nova.astro` | NOVA OS, the operating system project |
+| `/nova` | redirect → `/projects/nova-os` | Old NOVA OS address |
 | `/now` | `src/pages/now.astro` | What is being worked on now |
 | `/policies` | `src/pages/policies/index.astro` | Policy hub with filters |
 | `/policies/<scope>/<slug>` | `src/pages/policies/[scope]/[slug].astro` | One policy document |
@@ -1305,8 +1287,7 @@ These are set in `astro.config.mjs`, not in a page file.
 | `/website-privacy` | `/policies/website/privacy` |
 | `/policies/bot` | `/policies#bot` |
 | `/policies/website` | `/policies#website` |
-| `/policies/game` | `/docs/places-left-behind` |
-| `/projects/first-game` | `/projects/places-left-behind` |
+| `/nova` | `/projects/nova-os` |
 
 ---
 
@@ -1372,15 +1353,14 @@ The square brackets are part of the real file name. Type them exactly.
 **What it shows:** the title, tagline, status badge, category, the cover or gallery,
 the project body, and a closing panel.
 
-**What you edit here:** the shared closing panel, and the special blocks for the bot,
-Places Left Behind and Everworks. The body text lives in the Markdown file, not here.
+**What you edit here:** the shared closing panel, and the special blocks for the bot
+and Everworks. The body text lives in the Markdown file, not here.
 
 **Special blocks in this file:**
 
 | Block | Shows when |
 | --- | --- |
 | `EverworksDownloads` | The project is `everworks` |
-| Places documentation callout | The project is `places-left-behind` |
 | Module register | The project is `next-step-bot` |
 
 ---
@@ -1454,36 +1434,24 @@ the download links and the GitHub mirror link for bot documents.
 
 ---
 
-## 2.6 Places Left Behind documentation pages
+## 2.6 NOVA OS project page
 
-These pages are generated from the game's own repository. Do not edit the generated
-copies by hand.
+### `/projects/nova-os` — NOVA OS
 
-### `/docs/places-left-behind` — Documentation hub
+**File:** `src/content/projects/nova-os.md`
+**Full path:** `D:\NextStepStudios\next-step-studios-website\src\content\projects\nova-os.md`
 
-**File:** `src/pages/docs/places-left-behind/index.astro`
-**Full path:** `D:\NextStepStudios\next-step-studios-website\src\pages\docs\places-left-behind\index.astro`
+**What it shows:** the project title, tagline, status badge, category, cover and picture
+gallery, the Markdown body, and the shared closing panel.
 
-**What it shows:** every game document, grouped by category, with its status and
-source version.
+**What you edit here:** the frontmatter (title, status, category, cover, gallery, order and
+updated date) and the Markdown body.
 
-**What you edit here:** the heading, the lede and the source record panel.
+**The pictures:** `public/images/nova-os/`. They are QEMU/OVMF captures, not physical
+hardware photos. The source repository is read-only; copy new images in rather than
+editing them here.
 
-### `/docs/places-left-behind/<slug>` — One game document
-
-**File:** `src/pages/docs/places-left-behind/[slug].astro`
-**Full path:** `D:\NextStepStudios\next-step-studios-website\src\pages\docs\places-left-behind\[slug].astro`
-
-**What it shows:** one document, its source path, its commit and its status.
-
-**The documents themselves:** `src/content/places-left-behind-docs/`. These are copies.
-Refresh them with:
-
-```powershell
-npm run docs:sync -- "C:\Users\Panda\Documents\CustomGames\Places Left Behind"
-```
-
-The full workflow is in `PLACES_LEFT_BEHIND_EDITING.md`.
+**The old address:** `/nova` redirects to `/projects/nova-os`, set in `astro.config.mjs`.
 
 ---
 
@@ -1712,7 +1680,6 @@ are in `src/content.config.ts`.
 | `src/content/devlog/` | `devlog` | One devlog entry | `/devlog/<file-name>` |
 | `src/content/policies/bot/` | `policies` | One bot policy | `/policies/bot/<file-name>` |
 | `src/content/policies/website/` | `policies` | One website policy | `/policies/website/<file-name>` |
-| `src/content/places-left-behind-docs/` | `placesDocs` | One game document (generated copy) | `/docs/places-left-behind/<file-name>` |
 
 ### The rules file
 
@@ -1727,16 +1694,9 @@ the build stops with a schema error. That is the guard that keeps the site hones
 | `projects` | `title`, `tagline`, `status`, `category`, `summary` |
 | `devlog` | `title`, `date`, `summary` |
 | `policies` | `title`, `shortTitle`, `version`, `docStatus`, `appliesTo`, `summary`, `plainSummary`, `updated` |
-| `placesDocs` | `title`, `version`, `docStatus`, `summary`, `sourceId`, `sourcePath`, `category`, `sourceCommit` |
 
 **Do not add a new status or category** without changing this file and the badge
 styles. The build will reject it otherwise.
-
-### The game documents are copies
-
-`src/content/places-left-behind-docs/` is written by `npm run docs:sync`. It reads the
-game repository and copies its documents. Do not edit these files by hand: the next
-sync overwrites them. Edit the document in the game repository, then sync.
 
 ---
 
@@ -1758,7 +1718,6 @@ every page follows.
 | `src/lib/faq.ts` | Questions and answers | `/faq`, search |
 | `src/lib/glossary.ts` | Terms and definitions | `/glossary`, search |
 | `src/lib/documents.ts` | Policy scopes, paths, download keys, file bodies | Policy pages, downloads, versions |
-| `src/lib/placesDocs.ts` | Game document categories, statuses, paths, counts | Game documentation pages |
 | `src/lib/assistant.ts` | Step's matching, topics and starters | Assistant, `/step` |
 | `src/lib/palette.ts` | The Ctrl+K destination list | Command palette |
 | `src/lib/status.ts` | Status feed address and timings | `/status` |
@@ -1786,7 +1745,7 @@ it changes.
 | `src/components/Header.astro` | Top bar, dropdowns, mobile menu, theme button | Every page |
 | `src/components/Footer.astro` | Footer navigation, contact, copyright | Every page |
 | `src/components/Breadcrumbs.astro` | The small path above a detail page title | Policy, project, module, devlog pages |
-| `src/components/StatusBadge.astro` | The coloured status badge | Projects, NOVA OS |
+| `src/components/StatusBadge.astro` | The coloured status badge | Projects, roadmap |
 | `src/components/ProjectCard.astro` | One project card | `/projects`, home |
 | `src/components/ProjectGallery.astro` | Picture gallery with thumbnails and a viewer | Project pages with a gallery |
 | `src/components/EverworksDownloads.astro` | The Everworks download block | The Everworks project page |
@@ -1794,7 +1753,6 @@ it changes.
 | `src/components/CommandPalette.astro` | The `Ctrl+K` jump menu | Every page |
 | `src/components/Shortcuts.astro` | The keyboard shortcut sheet | Every page |
 | `src/components/DraftNotice.astro` | The draft warning box | Policy pages |
-| `src/components/PlacesDocNotice.astro` | The source notice for game documents | Game document pages |
 
 ### The page shell
 
@@ -1872,8 +1830,6 @@ style silently does nothing.
 | `src/data/downloads.json` | Hand-written download entries | No. Edit it. |
 | `src/data/releases.json` | GitHub releases | Yes, by `npm run releases` |
 | `src/data/brand-assets.json` | The list of generated brand files | Yes, by `npm run brand` |
-| `src/data/places-left-behind-categories.json` | Game document categories | No. Edit with care. |
-| `src/data/places-left-behind-docs-source.json` | The game repository, commit and sync date | Yes, by `npm run docs:sync` |
 | `src/data/policy-snapshots/` | Recorded policy versions | Yes, by `npm run snapshot` |
 
 ---
@@ -1914,7 +1870,6 @@ next build replaces it.
 | `scripts/make-banners.mjs` | Builds the two page banners | `npm run banners` |
 | `scripts/make-og-pages.mjs` | Builds the share cards | `npm run og` |
 | `scripts/snapshot-policies.mjs` | Records policy versions | `npm run snapshot` |
-| `scripts/sync-places-left-behind-docs.mjs` | Copies the game documents | `npm run docs:sync` |
 | `scripts/status-publish.mjs` | Writes the status file | `npm run status` |
 
 ### The commands
@@ -1931,7 +1886,6 @@ npm run pdfs         # policy PDFs and command cheatsheet
 npm run policies:zip # complete policy set ZIP
 npm run snapshot     # record policy version snapshots
 npm run releases     # refresh the GitHub Releases manifest
-npm run docs:sync    # copy the game documents
 npm run contact      # local Node contact service
 npm run hash-password -- "password"            # Node scrypt hash
 npm run hash-password -- --worker "password"   # Worker PBKDF2 hash
@@ -2537,19 +2491,19 @@ schema and the badge styles.
 | --- | --- |
 | Policy `docStatus` | `Current`, `Draft for review` (any value containing “draft” is a draft) |
 | Bot module status | `tested`, `testing`, `wip`, `planned`, `not-implemented` |
-| Game document status | `Current…`, `Draft…`, `Future Draft…`, or a reference value |
 | Roadmap | Uses the project status values |
 
 ## 5.2 Categories and scopes
 
 ### Project categories
 
-Exactly four. The build rejects a fifth.
+Exactly five. The build rejects a sixth.
 
 | Category | Used for |
 | --- | --- |
 | `Discord bot` | The bot |
 | `Games` | Games |
+| `Operating system` | NOVA OS |
 | `Apps & tools` | Small software |
 | `Website` | This site |
 
@@ -2562,7 +2516,6 @@ one. Adding a category means changing `src/content.config.ts` and the filter lis
 | --- | --- | --- |
 | `bot` | `src/content/policies/bot/` | `/policies/bot/<slug>` |
 | `website` | `src/content/policies/website/` | `/policies/website/<slug>` |
-| `game` | Empty. The game has its own section. | `/docs/places-left-behind` |
 
 Do not put a website document in the bot folder to avoid a new folder.
 
@@ -2599,8 +2552,8 @@ Good:
 ```text
 Add a NOVA OS section to the site
 
-Add /nova with the verified boot steps and the planned phases, and link it
-from the Studio menu.
+Add /projects/nova-os with the verified boot steps and the planned phases,
+and link it from the Studio menu.
 ```
 
 Bad:
@@ -2631,9 +2584,8 @@ The most-used files, with the full path on this computer.
 | What | Full path |
 | --- | --- |
 | This guide | `D:\NextStepStudios\next-step-studios-website\EDITING.md` |
-| Game page guide | `D:\NextStepStudios\next-step-studios-website\PLACES_LEFT_BEHIND_EDITING.md` |
 | Home page | `D:\NextStepStudios\next-step-studios-website\src\pages\index.astro` |
-| NOVA OS page | `D:\NextStepStudios\next-step-studios-website\src\pages\nova.astro` |
+| NOVA OS page | `D:\NextStepStudios\next-step-studios-website\src\content\projects\nova-os.md` |
 | Projects list | `D:\NextStepStudios\next-step-studios-website\src\pages\projects\index.astro` |
 | One project | `D:\NextStepStudios\next-step-studios-website\src\pages\projects\[slug].astro` |
 | Devlog list | `D:\NextStepStudios\next-step-studios-website\src\pages\devlog\index.astro` |
@@ -2682,7 +2634,6 @@ The most-used files, with the full path on this computer.
 | Devlog content | `D:\NextStepStudios\next-step-studios-website\src\content\devlog\` |
 | Bot policies | `D:\NextStepStudios\next-step-studios-website\src\content\policies\bot\` |
 | Website policies | `D:\NextStepStudios\next-step-studios-website\src\content\policies\website\` |
-| Game documents | `D:\NextStepStudios\next-step-studios-website\src\content\places-left-behind-docs\` |
 | Manual downloads | `D:\NextStepStudios\next-step-studios-website\src\data\downloads.json` |
 | Dark colours | `D:\NextStepStudios\next-step-studios-website\src\styles\global.css` |
 | Light colours | `D:\NextStepStudios\next-step-studios-website\src\styles\theme.css` |

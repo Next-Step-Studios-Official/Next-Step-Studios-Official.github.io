@@ -13,6 +13,20 @@ export type ChangelogEntry = {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: '2026-12-17',
+    version: '3.18',
+    title: 'The NOVA OS edition',
+    summary:
+      'NOVA OS becomes a project on the site, the retired game project is removed from every page and document, and narrow screens no longer scroll sideways.',
+    changes: [
+      'NOVA OS is listed as an Operating system project, with its boot chain, kernel and user-space features, limits, licence and QEMU/OVMF captures, plus a link to its public GitHub repository.',
+      'The old NOVA OS page at /nova now redirects to /projects/nova-os, and the Studio menu, search index, assistant, roadmap, Now page and studio pages point at the project page.',
+      'Every page, document, download reference, search entry, roadmap item, assistant fact and policy link for the retired game project has been removed.',
+      'The Website Copyright and Takedown Notice is version 0.4.0 and no longer mentions another product scope.',
+      'Long metadata lines in the home-page route cards now wrap instead of pushing the page wider than a phone screen.',
+    ],
+  },
+  {
     date: '2026-12-08',
     version: '3.17',
     title: 'The Everworks testing build edition',
@@ -38,51 +52,6 @@ export const CHANGELOG: ChangelogEntry[] = [
       'Technical decisions are recorded too: Godot 4.7.2, GDScript only, the Steam editor, the planned folder structure, Windows and Linux first with Android, macOS, iOS and iPadOS later, and performance targets measured from exported builds.',
       'Eleven milestones are listed and every one is unmarked. No Godot project has been created, so there is no build, screenshot or download, and the page says so.',
       'The roadmap now lists Everworks as In development, and the project has its own share card.',
-    ],
-  },
-  {
-    date: '2026-11-24',
-    version: '3.15',
-    title: 'The Places Left Behind documentation edition',
-    summary:
-      'Places Left Behind gains a dedicated documentation section, its gallery becomes compact and square-thumbnailed, and its status now reflects the actual In Development build.',
-    changes: [
-      'A separate Places Left Behind documentation section now publishes 43 source documents at /docs/places-left-behind: 40 licensing and policy documents plus 3 engineering references. Eleven are marked Current, 29 are drafts or future drafts, and every page shows the source status and version.',
-      'The documents are grouped into 11 categories, from project foundations and prototype access to modding, contributors, compliance, future terms and engineering. The index carries status keys, source-file exclusions and the exact source commit, add0a5f.',
-      'Wording is reproduced from the game repository; only relative link addresses are rewritten. Root LICENSE and LICENSE.md, engine and game-scope licence notices, THIRD-PARTY-NOTICES.txt and asset-folder notes are deliberately not separate entries.',
-      'A local docs:sync command imports a clean documentation tree from the game folder and records the commit. The website does not read the private game repository at runtime, and the game files remain untouched.',
-      'The shared project gallery now uses compact square thumbnails, a 16:9 preview stage and a responsive larger viewer. HTML height attributes can no longer stretch thumbnails into tall strips, and the same component applies the change to every existing project gallery.',
-      'Places Left Behind is marked In Development throughout the site. Its page now records the actual build: a Vulkan swapchain, depth buffering, indexed mesh drawing, shader compilation, cube rendering and first-person camera and player movement. Environment loading, investigation, complete locations, saves and distribution remain unfinished.',
-      'The project page carries a clear “View all documentation” callout, and the policy hub, home page, Now, Status, Trust centre, Roadmap, Search, sitemap, assistant facts and downloads point to the separate game section rather than describing it as a scope in preparation.',
-    ],
-  },
-  {
-    date: '2026-11-24',
-    version: '3.14',
-    title: 'The Places Left Behind edition',
-    summary:
-      'The first-game page becomes Places Left Behind, with the gallery moved to the top, an early-prototype status, exact copyright attribution and a separate game policy scope in preparation.',
-    changes: [
-      'The project is renamed Places Left Behind and the old /projects/first-game address redirects to the new page. The page now describes the first-person exploration and mystery game, the custom C# engine, Vulkan, Silk.NET, .NET 10, Blender and the glTF 2.0 / GLB pipeline.',
-      'The gallery now sits directly under the project title instead of in a separate “A closer look” section. The large picture, thumbnails, previous/next controls, count and full-screen viewer are unchanged in behaviour.',
-      'The project is marked Prototype. The page states that WASD movement and mouse camera control work, while the environment pipeline, full rendering, investigation mechanics, complete locations and much gameplay remain under development.',
-      'The exact attribution “Copyright © 2026 Candler Shaw. All rights reserved. Developed under the name Next Step Studios.” now appears in the shared footer, the game page, the website copyright notice and generated document headers, PDF footers, print editions and the policy ZIP.',
-      'The policy system now supports a separate Places Left Behind game scope. It is shown on /policies as in preparation, with no game document presented as effective. Website, Discord bot and game policies remain distinct.',
-      'PLACES_LEFT_BEHIND_EDITING.md replaces the old first-game guide and explains the top gallery, the project facts, the copyright wording and how to add the real game documents later.',
-    ],
-  },
-  {
-    date: '2026-11-24',
-    version: '3.13',
-    title: 'The first-game gallery edition',
-    summary:
-      'First Game moves from planned to in development with its C# background and a three-picture gallery, plus a full-screen viewer and a separate editing guide.',
-    changes: [
-      'First Game now states that it is being written from scratch in C# and moves to In development. The page explains that C# is pronounced “C-sharp” and that the # is a musical sharp sign, not a hashtag.',
-      'A reusable picture gallery now sits below the project text. It has a large image, thumbnails, previous/next controls, a 1 / N counter and a native full-screen viewer with arrow-key and Escape support.',
-      'Three visual studies are live on the page. They are labelled concept art, not gameplay screenshots.',
-      'The assistant, roadmap, Now page, About page, home page and press facts now agree that the first game is in development rather than planned.',
-      'The separate editing guide in the project root explains how to add pictures, edit the gallery, update the C# copy, test the viewer and keep the other pages in step. It is now PLACES_LEFT_BEHIND_EDITING.md.',
     ],
   },
   {

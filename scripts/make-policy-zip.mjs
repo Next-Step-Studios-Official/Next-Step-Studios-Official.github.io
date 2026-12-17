@@ -34,7 +34,7 @@ function parseFrontmatter(source) {
   return { data, body: match[2] };
 }
 
-const scopeRank = { bot: 0, website: 1, game: 2 };
+const scopeRank = { bot: 0, website: 1 };
 
 const files = fs
   .readdirSync(ROOT, { recursive: true })
@@ -44,18 +44,13 @@ const files = fs
     const source = fs.readFileSync(full, 'utf8');
     const { data, body } = parseFrontmatter(source);
     const relative = file.replace(/\\/g, '/');
-    const scope = relative.startsWith('website/')
-      ? 'website'
-      : relative.startsWith('game/')
-        ? 'game'
-        : 'bot';
+    const scope = relative.startsWith('website/') ? 'website' : 'bot';
     const slug = path.basename(file, '.md');
     return {
       slug,
       key: scope === 'bot' ? slug : `${scope}-${slug}`,
       scope,
-      scopeLabel:
-        scope === 'bot' ? 'Discord bot' : scope === 'website' ? 'Website' : 'Places Left Behind',
+      scopeLabel: scope === 'bot' ? 'Discord bot' : 'Website',
       data,
       body,
       order: Number(data.order) || 100,
@@ -154,9 +149,6 @@ WHAT IS IN HERE
   bot/<slug>.md           The Discord bot documents.
   website/<slug>.md       The website documents.
 
-Places Left Behind documents are not in this archive. They are published in
-their own section at /docs/places-left-behind.
-
 DOCUMENTS
 
 ${files.map((file) => `  ${file.scope.padEnd(8)} ${file.slug.padEnd(24)} ${file.data.shortTitle ?? file.data.title ?? file.slug} — v${file.data.version ?? '—'}`).join('\n')}
@@ -172,10 +164,8 @@ SCOPES
 
 These documents cover separate things. The bot set covers the Next Step
 Studios Discord bot operating in one private server. The website set covers
-this public site. Places Left Behind's licensing, policy and engineering
-documents are published separately at /docs/places-left-behind and are not
-included here. They are not interchangeable, and one is not a substitute for
-another.
+this public site. They are not interchangeable, and one is not a substitute
+for another.
 
 The authoritative version of each document is the page at
 https://next-step-studios-official.github.io/policies/<scope>/<slug>, and

@@ -3,7 +3,6 @@ import Base from '../layouts/Base.astro';
 import { COMMANDS } from '../lib/commands';
 import { FAQ } from '../lib/faq';
 import { getDocuments, isDraftDocument } from '../lib/documents';
-import { countPlacesDocs, getPlacesDocs } from '../lib/placesDocs';
 import {
   STATUS_FALLBACK_URL,
   STATUS_FEED_URL,
@@ -14,8 +13,6 @@ import {
 } from '../lib/status';
 
 const documents = await getDocuments();
-const placesDocs = await getPlacesDocs();
-const placesCounts = countPlacesDocs(placesDocs);
 const draftDocuments = documents.filter((document) => isDraftDocument(document.docStatus)).length;
 const currentDocuments = documents.length - draftDocuments;
 const buildDate = new Intl.DateTimeFormat('en-GB', {
@@ -41,15 +38,8 @@ const rows = [
   {
     name: 'Policy documents',
     state: 'mixed',
-    detail: `${documents.length} website and bot documents in two published scopes: ${currentDocuments} current, ${draftDocuments} draft. Places Left Behind's ${placesCounts.total} game documents are published separately: ${placesCounts.current} current, ${placesCounts.draft} draft or future draft. Not legally reviewed.`,
+    detail: `${documents.length} website and bot documents in two published scopes: ${currentDocuments} current, ${draftDocuments} draft. Not legally reviewed.`,
     meta: 'Draft & current',
-  },
-  {
-    name: 'Places Left Behind',
-    state: 'dev',
-    detail:
-      'In Development. The engine has a Vulkan foundation, swapchain, depth buffering, indexed mesh drawing, shader compilation, cube rendering, and first-person camera and player movement. Environment loading, investigation, complete locations, saves and distribution are unfinished.',
-    meta: 'In Development',
   },
   {
     name: 'Discord bot',
@@ -98,7 +88,7 @@ const stateClass: Record<string, string> = {
 
 <Base
   title="Status"
-  description="The state of the website, documents and Places Left Behind, plus the bot status feed and its build-time fallback."
+  description="The state of the website, documents and bot, plus the bot status feed and its build-time fallback."
   path="/status"
   ogImage="og/status.png"
 >
@@ -250,8 +240,8 @@ const stateClass: Record<string, string> = {
 
       <p class="live-note" style="margin-top: 1.25rem;">
         This lower table is written at build time. {documents.length} website and bot documents,
-        {placesCounts.total} game documents, {COMMANDS.length} commands and {FAQ.length} answered
-        questions feed it, so the counts cannot drift from the pages they describe.
+        {COMMANDS.length} commands and {FAQ.length} answered questions feed it, so the counts
+        cannot drift from the pages they describe.
       </p>
     </div>
   </section>

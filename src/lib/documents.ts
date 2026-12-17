@@ -14,32 +14,24 @@ import { DOCS_POLICIES_URL, DOCS_REPO_URL } from './links';
  * Documents live in separate sets:
  *   - `bot/`     — the Discord bot, at /policies/bot/<slug>
  *   - `website/` — this website, at /policies/website/<slug>
- *   - `game/`    — Places Left Behind, at /policies/game/<slug>
- *
- * The game's own documents are published in a separate collection and route,
- * `/docs/places-left-behind`. The `game/` policy scope remains empty; it is
- * not used as a shortcut around the game's source-controlled documentation.
  *
  * File downloads and version snapshots use one flat key. Bot documents keep
- * their existing filenames (`privacy.md`); other scopes are prefixed
- * (`website-privacy.md`, `game-privacy.md`) so documents called "privacy"
- * cannot collide.
+ * their existing filenames (`privacy.md`); website documents are prefixed
+ * (`website-privacy.md`) so documents called "privacy" cannot collide.
  */
 
-export type PolicyScope = 'bot' | 'website' | 'game';
+export type PolicyScope = 'bot' | 'website';
 
-export const POLICY_SCOPES: PolicyScope[] = ['bot', 'website', 'game'];
+export const POLICY_SCOPES: PolicyScope[] = ['bot', 'website'];
 
 export const POLICY_SCOPE_LABELS: Record<PolicyScope, string> = {
   bot: 'Discord bot',
   website: 'Website',
-  game: 'Places Left Behind',
 };
 
 export const POLICY_SCOPE_DESCRIPTIONS: Record<PolicyScope, string> = {
   bot: 'The bot operating in one private Discord server, and the records it keeps.',
   website: 'This public site: what it collects, the rules for using it, copyright and security.',
-  game: 'The game as a separate product. Its documents are published separately at /docs/places-left-behind.',
 };
 
 /** The directory in `src/content/policies` a document belongs to. */
@@ -220,7 +212,7 @@ export function buildPlainTextFile(document: DownloadableDocument): string {
 
 export async function getDocuments(): Promise<DownloadableDocument[]> {
   const policies = await getCollection('policies');
-  const scopeRank: Record<PolicyScope, number> = { bot: 0, website: 1, game: 2 };
+  const scopeRank: Record<PolicyScope, number> = { bot: 0, website: 1 };
 
   return policies
     .sort(

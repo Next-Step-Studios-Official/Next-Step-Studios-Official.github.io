@@ -27,8 +27,7 @@ export default defineConfig({
     '/website-privacy': '/policies/website/privacy',
     '/policies/bot': '/policies#bot',
     '/policies/website': '/policies#website',
-    '/policies/game': '/docs/places-left-behind',
-    '/projects/first-game': '/projects/places-left-behind',
+    '/nova': '/projects/nova-os',
     '/guides': '/bot/staff-guides',
   },
   build: {

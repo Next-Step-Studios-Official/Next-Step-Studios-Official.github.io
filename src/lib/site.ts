@@ -16,8 +16,8 @@ export const SITE = {
   contactEmail: 'nextstepstudiosofficial.contact@gmail.com',
   /**
    * Exact attribution for original studio-created work. Used in the footer,
-   * generated documents and the Places Left Behind project page. Do not apply
-   * this to third-party material or community-created work.
+   * generated documents and the project pages. Do not apply this to
+   * third-party material or community-created work.
    */
   copyright:
     'Copyright © 2026 Candler Shaw. All rights reserved. Developed under the name Next Step Studios.',

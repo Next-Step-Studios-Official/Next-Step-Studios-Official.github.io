@@ -49,7 +49,6 @@ export async function getPaletteItems(): Promise<PaletteItem[]> {
   return [
     { title: 'Home', href: '/', kind: 'Page', meta: 'Studio overview' },
     { title: 'Now', href: '/now', kind: 'Page', meta: 'What is being built this month' },
-    { title: 'NOVA OS', href: '/nova', kind: 'Page', meta: 'Operating system project' },
     { title: 'Projects', href: '/projects', kind: 'Page', meta: 'Current work' },
     { title: 'Devlog', href: '/devlog', kind: 'Page', meta: 'Notes from the work' },
     { title: 'Command reference', href: '/commands', kind: 'Page', meta: `${COMMANDS.length} commands` },
