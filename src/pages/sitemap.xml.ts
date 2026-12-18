@@ -24,6 +24,7 @@ const STATIC_ROUTES = [
   '/changelog',
   '/status',
   '/stack',
+  '/lumel',
   '/search',
   '/step',
   '/contact',

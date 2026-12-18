@@ -5,44 +5,68 @@ const modules = [
   {
     name: 'math',
     file: 'math.lml',
-    summary: 'Clamping, totals, averages, greatest common divisor and parity checks.',
-    tasks: ['clamp(x, lo, hi)', 'sum(xs)', 'average(xs)', 'gcd(a, b)', 'is_even(n)'],
+    summary: 'Clamping, totals, averages, greatest common divisor, least common multiple, primes, factorials, Fibonacci numbers, powers and angles.',
+    tasks: ['clamp(x, lo, hi)', 'sum(xs)', 'average(xs)', 'gcd(a, b)', 'lcm(a, b)', 'is_prime(n)', 'factorial(n)', 'fibonacci(n)', 'sign(n)', 'square(x)', 'cube(x)', 'hypotenuse(a, b)', 'deg_to_rad(d)', 'rad_to_deg(r)'],
   },
   {
     name: 'list',
     file: 'list.lml',
-    summary: 'List totals, smallest and largest items, ranges, unique items and flattening.',
-    tasks: ['sum_list(xs)', 'min_list(xs)', 'max_list(xs)', 'range_list(n)', 'unique_list(xs)', 'flatten_list(xs)'],
+    summary: 'Totals, smallest and largest items, ranges, unique items, flattening, takes, drops, rotation and chunks.',
+    tasks: ['sum_list(xs)', 'min_list(xs)', 'max_list(xs)', 'range_list(n)', 'unique_list(xs)', 'flatten_list(xs)', 'take_list(xs, n)', 'drop_list(xs, n)', 'rotate_list(xs, n)', 'chunk_list(xs, size)'],
   },
   {
     name: 'text',
     file: 'text.lml',
-    summary: 'Repeating text, counting characters, splitting words and lines, and joining words.',
-    tasks: ['repeat_text(s, n)', 'count_char(s, ch)', 'words(s)', 'text_lines(s)', 'unwords(xs)'],
+    summary: 'Repeating text, counting characters, splitting words and lines, joining, padding, titles and character checks.',
+    tasks: ['repeat_text(s, n)', 'count_char(s, ch)', 'words(s)', 'text_lines(s)', 'unwords(xs)', 'pad_left(s, n, ch)', 'pad_right(s, n, ch)', 'capitalize(s)', 'title_case(s)', 'is_digits(s)', 'is_alpha(s)'],
   },
   {
     name: 'record',
     file: 'record.lml',
-    summary: 'Combining two records into one.',
-    tasks: ['merge_records(a, b)'],
+    summary: 'Combining, picking, omitting, listing and checking records.',
+    tasks: ['merge_records(a, b)', 'pick_record(r, wanted)', 'omit_record(r, unwanted)', 'record_pairs(r)', 'has_all(r, wanted)'],
   },
   {
-    name: 'file',
-    file: 'file.lml',
-    summary: 'Adding a line to a file and making sure a folder exists.',
-    tasks: ['append_line(path, line)', 'ensure_dir(path)'],
+    name: 'stats',
+    file: 'stats.lml',
+    summary: 'Mean, median, spread, variance and standard deviation. This module imports math and list itself.',
+    tasks: ['mean(xs)', 'median(xs)', 'spread(xs)', 'variance(xs)', 'std_dev(xs)'],
   },
   {
-    name: 'time',
-    file: 'time.lml',
-    summary: 'Reading the millisecond clock and waiting for a short time.',
-    tasks: ['now_ms()', 'wait_ms(ms)'],
+    name: 'sorting',
+    file: 'sorting.lml',
+    summary: 'Insertion sort, merge sort, binary search and a sorted-list check.',
+    tasks: ['insertion_sort(xs)', 'merge_sort(xs)', 'merge_lists(a, b)', 'binary_search(xs, target)', 'is_sorted(xs)'],
   },
   {
-    name: 'random',
-    file: 'random.lml',
-    summary: 'Whole-number random values inside a range.',
-    tasks: ['random_int(lo, hi)'],
+    name: 'set',
+    file: 'set.lml',
+    summary: 'Set operations over lists: add, union, intersection, difference and subset checks.',
+    tasks: ['set_add(xs, x)', 'set_union(a, b)', 'set_intersection(a, b)', 'set_difference(a, b)', 'set_is_subset(a, b)'],
+  },
+  {
+    name: 'matrix',
+    file: 'matrix.lml',
+    summary: 'Making, adding, transposing and multiplying matrices.',
+    tasks: ['make_matrix(rows, cols, value)', 'matrix_add(a, b)', 'matrix_transpose(m)', 'matrix_multiply(a, b)'],
+  },
+  {
+    name: 'datetime',
+    file: 'datetime.lml',
+    summary: 'Leap years, month lengths, day of year and days in a year.',
+    tasks: ['leap_year(y)', 'days_in_month(y, m)', 'day_of_year(y, m, d)', 'days_in_year(y)'],
+  },
+  {
+    name: 'geometry',
+    file: 'geometry.lml',
+    summary: 'Circle, rectangle and triangle areas, circumference and distance.',
+    tasks: ['circle_area(r)', 'circle_circumference(r)', 'rectangle_area(w, h)', 'triangle_area(base, height)', 'distance(x1, y1, x2, y2)'],
+  },
+  {
+    name: 'paths',
+    file: 'paths.lml',
+    summary: 'Reading extensions, stems and absolute paths from path text.',
+    tasks: ['path_extension(p)', 'path_stem(p)', 'path_without_ext(p)', 'path_is_absolute(p)'],
   },
   {
     name: 'json',
@@ -51,10 +75,22 @@ const modules = [
     tasks: ['json_text(s)', 'json_encode(v)'],
   },
   {
-    name: 'stats',
-    file: 'stats.lml',
-    summary: 'Mean, median and spread. This module imports math and list itself.',
-    tasks: ['mean(xs)', 'median(xs)', 'spread(xs)'],
+    name: 'file',
+    file: 'file.lml',
+    summary: 'Appending lines, making folders and reading or writing text files.',
+    tasks: ['append_line(path, line)', 'ensure_dir(path)', 'write_text(path, text_value)', 'read_text(path)', 'has_ext(path, ext)'],
+  },
+  {
+    name: 'time',
+    file: 'time.lml',
+    summary: 'Reading the millisecond clock, waiting and finding elapsed time.',
+    tasks: ['now_ms()', 'wait_ms(ms)', 'ms_to_seconds(ms)', 'elapsed_ms(start)'],
+  },
+  {
+    name: 'random',
+    file: 'random.lml',
+    summary: 'Whole-number random values, random booleans and random choices.',
+    tasks: ['random_int(lo, hi)', 'random_bool()', 'choice(xs)'],
   },
 ];
 
@@ -62,7 +98,7 @@ const builtins = [
   { group: 'Core', calls: 'say, err, exit, text, number, type, count, args, exe_path, env, run_tool, input' },
   { group: 'Math', calls: 'abs, sqrt, power, ceil, floor, round, min, max, sin, cos, tan, log, exp, random' },
   { group: 'Text', calls: 'split, join, trim, lower, upper, starts_with, ends_with, contains, replace, reverse, slice, find' },
-  { group: 'List', calls: 'append, remove, find, sort, reverse, slice, join, count' },
+  { group: 'List', calls: 'append, remove, find, sort, reverse, slice, join, count, index' },
   { group: 'Record', calls: 'put, get, has, drop, keys, count' },
   { group: 'File and path', calls: 'read_path, write_path, file_exists, remove_file, make_dir, list_dir, path_join, file_name, dir_name, temp_dir, temp_path, copy_file, file_size, read_lines, write_lines' },
   { group: 'Time and system', calls: 'clock_ms, sleep_ms, env, run_tool, c_compile' },
@@ -70,23 +106,23 @@ const builtins = [
 ---
 
 <Base
-  title="Lumel library"
-  description="The built-in library and module reference for lumel, the Next Step Studios scripting and programming language."
+  title="Lumel"
+  description="Lumel is the Next Step Studios scripting and programming language: one lumel.exe file with its own compiler, runtime and standard library inside."
   path="/lumel"
-  noindex={true}
 >
   <section class="page-head">
     <div class="container">
       <div class="page-head-stack">
-        <p class="eyebrow">Lumel · Library</p>
-        <h1 class="display display--page">A small language with its own library.</h1>
+        <p class="eyebrow">Studio · Lumel</p>
+        <h1 class="display display--page">A small language with its own library inside.</h1>
         <p class="lede">
           lumel is a scripting and programming language compiled to native Windows programs.
-          Its standard library is built in, and its extra modules are written in lumel itself.
+          Everything needed to use it ships as one lowercase file: <code>lumel.exe</code>.
+          The compiler, runtime and 15 library modules are all inside that one file.
         </p>
         <div class="meta-bar">
-          <span>Native Windows programs</span>
-          <span>Built-in calls and `.lml` modules</span>
+          <span>One file: <code>lumel.exe</code></span>
+          <span>15 built-in modules</span>
           <span>Own compiler and runtime</span>
         </div>
       </div>
@@ -96,21 +132,36 @@ const builtins = [
   <section class="section section--flush">
     <div class="container">
       <div class="prose">
+        <h2>One file</h2>
+        <p>
+          The <code>bin</code> folder holds only <code>lumel.exe</code>. There is no installer file,
+          no payload folder and no loose library folder. The runtime used to build programs and all
+          module files are stored inside the executable.
+        </p>
+        <pre><code>{`lumel.exe install
+lumel.exe build hello.lml -o hello.exe
+hello.exe`}</code></pre>
+        <p>
+          <code>lumel.exe install</code> copies the same file to
+          <code>%USERPROFILE%\.lumel\bin\lumel.exe</code>, adds that folder to the user PATH and sets
+          the <code>.lml</code> file link. <code>lumel.exe uninstall</code> removes it.
+        </p>
+
         <h2>Using the library</h2>
         <p>
           Built-in calls work in every program. Module tasks need one import line at the top of
-          the file. The module file sits beside <code>lumel.exe</code>.
+          the file. The module files are carried inside <code>lumel.exe</code>.
         </p>
         <pre><code>{`import "math"
-import "list"
+import "sorting"
 import "json"
 
-say(clamp(15, 0, 10))
-say(sum(range_list(4)))
+say(is_prime(29))
+say(join(merge_sort([5, 1, 4, 2, 3]), ","))
 say(json_encode({ name: "Ada", nums: [1, 2] }))`}</code></pre>
         <p>
-          The installer copies the compiler, runtime, seed and library files into
-          <code>%USERPROFILE%\.lumel\bin</code>. There is no payload folder.
+          <code>lumel.exe modules</code> lists every built-in module. Repeated imports are loaded
+          once, and modules may import other modules.
         </p>
 
         <h2>Language shape</h2>
@@ -118,7 +169,8 @@ say(json_encode({ name: "Ada", nums: [1, 2] }))`}</code></pre>
           <li>Values: numbers, text, true/false, nothing, lists and records.</li>
           <li>Statements: <code>make</code>, <code>set</code>, <code>if</code>/<code>else</code>, <code>while</code>, <code>for each</code>, <code>task</code> and <code>return</code>.</li>
           <li>Expressions: arithmetic, comparisons, <code>and</code>, <code>or</code>, <code>not</code>, list and record literals, field access and indexing.</li>
-          <li>Modules: <code>import "name"</code> loads <code>name.lml</code> from the compiler folder. Repeated imports are loaded once, and modules may import other modules.</li>
+          <li>Modules: <code>import "name"</code> loads <code>name</code> from the library inside <code>lumel.exe</code>.</li>
+          <li>Commands: <code>build</code>, <code>check</code>, <code>modules</code>, <code>install</code>, <code>uninstall</code>, <code>version</code> and <code>help</code>.</li>
         </ul>
 
         <h2>Built-in calls</h2>
@@ -135,13 +187,13 @@ say(json_encode({ name: "Ada", nums: [1, 2] }))`}</code></pre>
 
       <div class="prose">
         <h2>Modules</h2>
-        <p>Each module is a small lumel file. Import it by its name without the `.lml` ending.</p>
+        <p>Each module is a lumel file stored inside the executable. Import it by its name without the <code>.lml</code> ending.</p>
       </div>
 
       <div class="stack-grid">
         {modules.map((mod) => (
           <div class="panel panel--pad">
-            <p class="label">{mod.name}.lml</p>
+            <p class="label">{mod.name}</p>
             <p>{mod.summary}</p>
             <ul>
               {mod.tasks.map((task) => (
@@ -155,16 +207,15 @@ say(json_encode({ name: "Ada", nums: [1, 2] }))`}</code></pre>
       <div class="prose">
         <h2>Install and build</h2>
         <p>
-          Run <code>lumel-installer.exe</code> from the <code>bin</code> folder to install lumel for
-          one user. It adds <code>bin</code> to the user PATH and sets the <code>.lml</code> file
-          link. Run it with <code>--uninstall</code> to remove it.
+          The compiler is self-hosted. A plain-C seed builds the first stage, and the language
+          then builds itself. The runtime and library are embedded during the build, so the
+          result is one <code>lumel.exe</code> file.
         </p>
-        <pre><code>{`lumel build hello.lml -o hello.exe
+        <pre><code>{`lumel.exe build hello.lml -o hello.exe
 hello.exe`}</code></pre>
         <p>
-          The compiler is self-hosted. A plain-C seed builds the first stage, and the language
-          then builds itself. This is an early version; the library and language are still
-          growing toward the full range of features found in larger languages.
+          lumel is still growing. It does not yet match every feature of larger languages, and
+          its library is deliberately built from real, tested tasks rather than padded data.
         </p>
       </div>
     </div>
