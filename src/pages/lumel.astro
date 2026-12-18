@@ -95,7 +95,7 @@ const modules = [
 ];
 
 const builtins = [
-  { group: 'Core', calls: 'say, err, exit, text, number, type, count, text_at, text_find, text_part, args, exe_path, env, run_tool, input' },
+  { group: 'Core', calls: 'say, err, exit, text, sha256, number, type, count, text_at, text_find, text_part, args, exe_path, env, run_tool, input' },
   { group: 'Math', calls: 'abs, sqrt, power, ceil, floor, round, min, max, sin, cos, tan, log, exp, random' },
   { group: 'Text', calls: 'split, join, trim, lower, upper, starts_with, ends_with, contains, replace, reverse, slice, find' },
   { group: 'List', calls: 'append, remove, find, sort, reverse, slice, join, count, index' },
@@ -125,6 +125,7 @@ const builtins = [
           <span>One file: <code>lumel.exe</code></span>
           <span>Setup wizard included</span>
           <span>15 modules and Unicode 16</span>
+          <span>Lumel icon and Windows file details</span>
         </div>
       </div>
     </div>
@@ -165,7 +166,15 @@ hello.exe`}</code></pre>
           <code>lumel.exe</code> is over 16 MB because it carries real content inside it: the
           compiler, the runtime, 15 standard library modules, the full terms and a Unicode 16
           database with 294,579 character records. There is no padding. Programs that you compile
-          do not carry the Unicode database, so they stay small.
+          do not carry the Unicode database, so they stay small. The exe has the Lumel icon and
+          Windows file properties: product name Lumel, version 1.3.0.0 and Next Step Studios.
+        </p>
+        <p>
+          You can see and check the contents yourself. <code>lumel.exe contents</code> lists all 18
+          embedded parts with their live sizes, line or record counts and SHA-256 hashes.
+          <code>lumel.exe verify</code> recomputes each hash and compares it with the build-time
+          manifest inside the exe. The embedded audit found no unused library modules, runtime
+          functions, compiler tasks or globals.
         </p>
 
         <h2>Using the library</h2>
@@ -191,9 +200,10 @@ say(json_encode({ name: "Ada", nums: [1, 2] }))`}</code></pre>
           <li>Statements: <code>make</code>, <code>set</code>, <code>if</code>/<code>else</code>, <code>while</code>, <code>for each</code>, <code>task</code> and <code>return</code>.</li>
           <li>Expressions: arithmetic, comparisons, <code>and</code>, <code>or</code>, <code>not</code>, list and record literals, field access and indexing.</li>
           <li>Modules: <code>import "name"</code> loads a built-in module from inside <code>lumel.exe</code>. If no built-in module has that name, it loads <code>name.lml</code> beside the source file.</li>
-          <li>Commands: <code>build</code>, <code>check</code>, <code>modules</code>, <code>install</code>, <code>uninstall</code>, <code>terms</code>, <code>settings</code>, <code>unicode info</code>, <code>unicode search</code>, <code>version</code> and <code>help</code>.</li>
+          <li>Commands: <code>build</code>, <code>check</code>, <code>modules</code>, <code>install</code>, <code>uninstall</code>, <code>terms</code>, <code>settings</code>, <code>contents</code>, <code>verify</code>, <code>unicode info</code>, <code>unicode search</code>, <code>version</code> and <code>help</code>.</li>
           <li>Setup wizard: terms review, install folder, PATH choice, file link choice, review step, progress and verification. It supports <code>--dry-run</code> and <code>--yes</code>.</li>
           <li>Built-in Unicode lookup: <code>lumel.exe unicode info U+1F600</code> and <code>lumel.exe unicode search snowflake</code> use Unicode 16 data stored inside the file.</li>
+          <li>Contents proof: <code>lumel.exe contents</code> shows every embedded part with size and SHA-256; <code>lumel.exe verify</code> checks all 18 parts against the manifest.</li>
         </ul>
 
         <h2>Built-in calls</h2>
