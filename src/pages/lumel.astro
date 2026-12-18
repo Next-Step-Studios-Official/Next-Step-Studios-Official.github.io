@@ -169,7 +169,7 @@ say(json_encode({ name: "Ada", nums: [1, 2] }))`}</code></pre>
           <li>Values: numbers, text, true/false, nothing, lists and records.</li>
           <li>Statements: <code>make</code>, <code>set</code>, <code>if</code>/<code>else</code>, <code>while</code>, <code>for each</code>, <code>task</code> and <code>return</code>.</li>
           <li>Expressions: arithmetic, comparisons, <code>and</code>, <code>or</code>, <code>not</code>, list and record literals, field access and indexing.</li>
-          <li>Modules: <code>import "name"</code> loads <code>name</code> from the library inside <code>lumel.exe</code>.</li>
+          <li>Modules: <code>import "name"</code> loads a built-in module from inside <code>lumel.exe</code>. If no built-in module has that name, it loads <code>name.lml</code> beside the source file.</li>
           <li>Commands: <code>build</code>, <code>check</code>, <code>modules</code>, <code>install</code>, <code>uninstall</code>, <code>version</code> and <code>help</code>.</li>
         </ul>
 
@@ -213,6 +213,12 @@ say(json_encode({ name: "Ada", nums: [1, 2] }))`}</code></pre>
         </p>
         <pre><code>{`lumel.exe build hello.lml -o hello.exe
 hello.exe`}</code></pre>
+        <p>
+          <code>lumel build</code> needs MSVC on the machine. Set <code>LUMEL_VCVARS</code> to the
+          full path of <code>vcvars64.bat</code> if Visual Studio is in a different place.
+          <code>lumel version</code>, <code>lumel modules</code> and <code>lumel check</code> work
+          without MSVC.
+        </p>
         <p>
           lumel is still growing. It does not yet match every feature of larger languages, and
           its library is deliberately built from real, tested tasks rather than padded data.
