@@ -50,6 +50,12 @@ const modules = [
     summary: 'Turning text, numbers, lists and records into JSON text.',
     tasks: ['json_text(s)', 'json_encode(v)'],
   },
+  {
+    name: 'stats',
+    file: 'stats.lml',
+    summary: 'Mean, median and spread. This module imports math and list itself.',
+    tasks: ['mean(xs)', 'median(xs)', 'spread(xs)'],
+  },
 ];
 
 const builtins = [
@@ -112,7 +118,7 @@ say(json_encode({ name: "Ada", nums: [1, 2] }))`}</code></pre>
           <li>Values: numbers, text, true/false, nothing, lists and records.</li>
           <li>Statements: <code>make</code>, <code>set</code>, <code>if</code>/<code>else</code>, <code>while</code>, <code>for each</code>, <code>task</code> and <code>return</code>.</li>
           <li>Expressions: arithmetic, comparisons, <code>and</code>, <code>or</code>, <code>not</code>, list and record literals, field access and indexing.</li>
-          <li>Modules: <code>import "name"</code> loads <code>name.lml</code> from the compiler folder.</li>
+          <li>Modules: <code>import "name"</code> loads <code>name.lml</code> from the compiler folder. Repeated imports are loaded once, and modules may import other modules.</li>
         </ul>
 
         <h2>Built-in calls</h2>
