@@ -66,7 +66,7 @@ const PAGES: IndexEntry[] = [
   { type: 'Page', title: 'Changelog', url: '/changelog', text: 'What changed on this website, version by version.' },
   { type: 'Page', title: 'Status', url: '/status', text: 'The current state of the website, the documents and the bot.' },
   { type: 'Page', title: 'Stack', url: '/stack', text: 'What the website and the bot are built with, and what is deliberately absent.' },
-  { type: 'Page', title: 'Lumel', url: '/lumel', text: 'Lumel is a scripting and programming language compiled to native Windows programs. One lowercase lumel.exe file holds its compiler, runtime and 15 built-in standard library modules: math, list, text, record, stats, sorting, set, matrix, datetime, geometry, paths, json, file, time and random.' },
+  { type: 'Page', title: 'Lumel', url: '/lumel', text: 'Lumel is a scripting and programming language compiled to native Windows programs. One lowercase lumel.exe file holds a setup wizard, compiler, runtime, 15 built-in standard library modules, terms of service and a Unicode 16 database with 294,579 records. The setup wizard works like Rust setup: terms, options, review and install. Modules: math, list, text, record, stats, sorting, set, matrix, datetime, geometry, paths, json, file, time and random.' },
   { type: 'Page', title: 'Contact', url: '/contact', text: 'Email, privacy requests and support ticket guidance.' },
   { type: 'Page', title: 'Module register', url: '/modules', text: 'Every module in the Next Step Bot source with its commands, status and data touchpoints.' },
   { type: 'Page', title: 'Trust centre', url: '/trust', text: 'Policies, security, retention, data requests, status and how to verify the claims.' },

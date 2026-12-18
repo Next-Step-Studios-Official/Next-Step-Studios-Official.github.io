@@ -107,7 +107,7 @@ const builtins = [
 
 <Base
   title="Lumel"
-  description="Lumel is the Next Step Studios scripting and programming language: one lumel.exe file with its own compiler, runtime and standard library inside."
+  description="Lumel is the Next Step Studios scripting and programming language: one lumel.exe file with a setup wizard, compiler, runtime, 15 modules and a Unicode 16 database inside."
   path="/lumel"
 >
   <section class="page-head">
@@ -117,13 +117,14 @@ const builtins = [
         <h1 class="display display--page">A small language with its own library inside.</h1>
         <p class="lede">
           lumel is a scripting and programming language compiled to native Windows programs.
-          Everything needed to use it ships as one lowercase file: <code>lumel.exe</code>.
-          The compiler, runtime and 15 library modules are all inside that one file.
+          Everything needed to install and use it ships as one lowercase file: <code>lumel.exe</code>.
+          The setup wizard, compiler, runtime, 15 library modules and a Unicode 16 database are
+          all inside that one file.
         </p>
         <div class="meta-bar">
           <span>One file: <code>lumel.exe</code></span>
-          <span>15 built-in modules</span>
-          <span>Own compiler and runtime</span>
+          <span>Setup wizard included</span>
+          <span>15 modules and Unicode 16</span>
         </div>
       </div>
     </div>
@@ -132,19 +133,34 @@ const builtins = [
   <section class="section section--flush">
     <div class="container">
       <div class="prose">
-        <h2>One file</h2>
+        <h2>One file and a setup wizard</h2>
         <p>
-          The <code>bin</code> folder holds only <code>lumel.exe</code>. There is no installer file,
-          no payload folder and no loose library folder. The runtime used to build programs and all
-          module files are stored inside the executable.
+          The <code>bin</code> folder holds only <code>lumel.exe</code>. There is no separate installer
+          file, no payload folder and no loose library folder. Running <code>lumel.exe</code> with no
+          arguments, or running <code>lumel.exe install</code>, opens the setup wizard. It works like
+          the Rust setup tool: it shows the terms, asks for options, shows a review and then installs.
         </p>
-        <pre><code>{`lumel.exe install
+        <pre><code>{`lumel.exe
 lumel.exe build hello.lml -o hello.exe
 hello.exe`}</code></pre>
         <p>
-          <code>lumel.exe install</code> copies the same file to
-          <code>%USERPROFILE%\.lumel\bin\lumel.exe</code>, adds that folder to the user PATH and sets
-          the <code>.lml</code> file link. <code>lumel.exe uninstall</code> removes it.
+          The wizard shows the Terms of Service and Terms of Use and asks you to type <code>yes</code>
+          to accept them. Then it asks for the install folder, whether to add the folder to your user
+          PATH and whether to set the <code>.lml</code> file link. The default install folder is
+          <code>%USERPROFILE%\.lumel</code>.
+        </p>
+        <p>
+          The wizard copies the same file to <code>%USERPROFILE%\.lumel\bin\lumel.exe</code>,
+          verifies it, adds the PATH entry and sets the file link. <code>lumel.exe install --dry-run</code>
+          shows what it would do without changing anything. <code>lumel.exe install --yes</code> uses
+          the accepted terms and defaults without questions. <code>lumel.exe terms</code> prints the
+          full terms. <code>lumel.exe uninstall</code> removes the install.
+        </p>
+        <p>
+          <code>lumel.exe</code> is over 16 MB because it carries real content inside it: the
+          compiler, the runtime, 15 standard library modules, the full terms and a Unicode 16
+          database with 294,579 character records. There is no padding. Programs that you compile
+          do not carry the Unicode database, so they stay small.
         </p>
 
         <h2>Using the library</h2>
@@ -170,7 +186,9 @@ say(json_encode({ name: "Ada", nums: [1, 2] }))`}</code></pre>
           <li>Statements: <code>make</code>, <code>set</code>, <code>if</code>/<code>else</code>, <code>while</code>, <code>for each</code>, <code>task</code> and <code>return</code>.</li>
           <li>Expressions: arithmetic, comparisons, <code>and</code>, <code>or</code>, <code>not</code>, list and record literals, field access and indexing.</li>
           <li>Modules: <code>import "name"</code> loads a built-in module from inside <code>lumel.exe</code>. If no built-in module has that name, it loads <code>name.lml</code> beside the source file.</li>
-          <li>Commands: <code>build</code>, <code>check</code>, <code>modules</code>, <code>install</code>, <code>uninstall</code>, <code>version</code> and <code>help</code>.</li>
+          <li>Commands: <code>build</code>, <code>check</code>, <code>modules</code>, <code>install</code>, <code>uninstall</code>, <code>terms</code>, <code>unicode info</code>, <code>unicode search</code>, <code>version</code> and <code>help</code>.</li>
+          <li>Setup wizard: terms review, install folder, PATH choice, file link choice, review step, progress and verification. It supports <code>--dry-run</code> and <code>--yes</code>.</li>
+          <li>Built-in Unicode lookup: <code>lumel.exe unicode info U+1F600</code> and <code>lumel.exe unicode search snowflake</code> use Unicode 16 data stored inside the file.</li>
         </ul>
 
         <h2>Built-in calls</h2>
@@ -216,13 +234,26 @@ hello.exe`}</code></pre>
         <p>
           <code>lumel build</code> needs MSVC on the machine. Set <code>LUMEL_VCVARS</code> to the
           full path of <code>vcvars64.bat</code> if Visual Studio is in a different place.
-          <code>lumel version</code>, <code>lumel modules</code> and <code>lumel check</code> work
-          without MSVC.
+          <code>lumel version</code>, <code>lumel modules</code>, <code>lumel check</code>,
+          <code>lumel terms</code> and <code>lumel unicode</code> work without MSVC.
         </p>
         <p>
           lumel is still growing. It does not yet match every feature of larger languages, and
-          its library is deliberately built from real, tested tasks rather than padded data.
+          its library is built from real, tested tasks rather than padded data.
         </p>
+
+        <h2 id="terms">Terms of Service and Terms of Use</h2>
+        <p><strong>Effective date:</strong> 18 December 2026. lumel is provided by Next Step Studios. By installing or using lumel, you agree to these terms. If you do not agree, do not install or use lumel.</p>
+        <p><strong>1. What lumel is.</strong> lumel is a scripting and programming language. The <code>lumel.exe</code> file contains the compiler, runtime, standard library, Unicode database and setup wizard. Programs and source files that you write with lumel belong to you.</p>
+        <p><strong>2. Your licence to use lumel.</strong> We give you a personal, worldwide, royalty-free, non-exclusive licence to download, install and use lumel for personal, educational and commercial work. You may share the original <code>lumel.exe</code> file without changes. You may not sell lumel by itself as your own product or claim that you wrote it.</p>
+        <p><strong>3. What the installer changes.</strong> The setup wizard can copy <code>lumel.exe</code> to the install folder that you choose (default <code>%USERPROFILE%\.lumel\bin</code>), add that folder to your user PATH, and create a user file link for <code>.lml</code> files. It removes those changes when you run <code>lumel uninstall</code>. It does not collect personal data and does not send telemetry.</p>
+        <p><strong>4. Acceptable use.</strong> You agree not to use lumel to break the law, harm other people or computers, spread malware, or attack systems without permission. You are responsible for the programs you write and how you use them.</p>
+        <p><strong>5. Other software.</strong> lumel can call tools on your computer, such as PowerShell and the Microsoft C compiler. Those tools have their own terms. You need MSVC build tools to compile programs with <code>lumel build</code>.</p>
+        <p><strong>6. No warranty.</strong> lumel is provided "as is" and "as available". We do not promise that it will be free of errors, always available, or fit for a particular purpose. To the fullest extent allowed by law, we give no warranties, express or implied.</p>
+        <p><strong>7. Limit of liability.</strong> To the fullest extent allowed by law, Next Step Studios is not liable for indirect, incidental, special or consequential damages, or for lost data, lost profits or lost work, that come from using or not being able to use lumel.</p>
+        <p><strong>8. Changes.</strong> We may update lumel and these terms. A new version of the terms will show a new effective date. If you continue to use lumel after a change, the new terms apply. If you do not agree, stop using lumel and run <code>lumel uninstall</code>.</p>
+        <p><strong>9. Ending use.</strong> You may stop using lumel at any time. Run <code>lumel uninstall</code> or delete the install folder and remove the PATH entry and <code>.lml</code> link yourself.</p>
+        <p><strong>10. Contact.</strong> Questions can go through the <a class="text-link" href="/contact">contact page</a>. The full terms are stored inside <code>lumel.exe</code> and can be printed with <code>lumel terms</code>.</p>
       </div>
     </div>
   </section>
