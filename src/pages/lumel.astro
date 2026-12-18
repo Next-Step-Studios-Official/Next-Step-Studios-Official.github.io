@@ -95,7 +95,7 @@ const modules = [
 ];
 
 const builtins = [
-  { group: 'Core', calls: 'say, err, exit, text, number, type, count, args, exe_path, env, run_tool, input' },
+  { group: 'Core', calls: 'say, err, exit, text, number, type, count, text_at, text_find, text_part, args, exe_path, env, run_tool, input' },
   { group: 'Math', calls: 'abs, sqrt, power, ceil, floor, round, min, max, sin, cos, tan, log, exp, random' },
   { group: 'Text', calls: 'split, join, trim, lower, upper, starts_with, ends_with, contains, replace, reverse, slice, find' },
   { group: 'List', calls: 'append, remove, find, sort, reverse, slice, join, count, index' },
@@ -152,9 +152,11 @@ hello.exe`}</code></pre>
         <p>
           The wizard copies the same file to <code>%USERPROFILE%\.lumel\bin\lumel.exe</code>,
           verifies it, adds the PATH entry and sets the file link. <code>lumel.exe install --dry-run</code>
-          shows what it would do without changing anything. <code>lumel.exe install --yes</code> uses
-          the accepted terms and defaults without questions. <code>lumel.exe terms</code> prints the
-          full terms. <code>lumel.exe uninstall</code> removes the install.
+          shows what it would do without changing anything. <code>lumel.exe install --yes</code> prints
+          the terms, accepts them and uses the defaults without questions. <code>--no-path</code> and
+          <code>--no-link</code> skip the PATH and file link changes. <code>--dir path</code> sets a
+          different install folder. <code>lumel.exe terms</code> prints the full terms.
+          <code>lumel.exe uninstall</code> removes the install.
         </p>
         <p>
           <code>lumel.exe</code> is over 16 MB because it carries real content inside it: the
