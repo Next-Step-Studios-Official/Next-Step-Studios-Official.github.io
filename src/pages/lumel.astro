@@ -173,8 +173,10 @@ hello.exe`}</code></pre>
           You can see and check the contents yourself. <code>lumel.exe contents</code> lists all 18
           embedded parts with their live sizes, line or record counts and SHA-256 hashes.
           <code>lumel.exe verify</code> recomputes each hash and compares it with the build-time
-          manifest inside the exe. The embedded audit found no unused library modules, runtime
-          functions, compiler tasks or globals.
+          manifest inside the exe. This checks consistency inside the file, not who built it:
+          rebuild from source or compare the exe SHA-256 with a trusted copy to check provenance.
+          The embedded audit found no unused library modules, runtime functions, compiler tasks
+          or globals.
         </p>
 
         <h2>Using the library</h2>
