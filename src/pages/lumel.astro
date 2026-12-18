@@ -240,6 +240,29 @@ say(json_encode({ name: "Ada", nums: [1, 2] }))`}</code></pre>
       </div>
 
       <div class="prose">
+        <h2>Use in VS Code and RS Code</h2>
+        <p>
+          The Lumel extension adds colors, the Lumel file icon, snippets, error checks and a
+          <strong>Build and Run File</strong> button to any <code>.lml</code> file. It works in VS Code,
+          RS Code, Cursor and other editors that use VS Code extensions.
+        </p>
+        <ol>
+          <li>Download <a class="text-link" href="https://github.com/Next-Step-Studios-Official/lumel/raw/main/editors/vscode/lumel-1.3.0.vsix">lumel-1.3.0.vsix</a>.</li>
+          <li>Open the Extensions view with <code>Ctrl+Shift+X</code>.</li>
+          <li>Select the <code>...</code> menu and select <strong>Install from VSIX...</strong>, then choose the file.</li>
+          <li>Open a <code>.lml</code> file. Click the play button on the tab bar, or right-click and choose <strong>Lumel: Build and Run File</strong>.</li>
+        </ol>
+        <p>
+          From a terminal, install it with <code>code --install-extension lumel-1.3.0.vsix</code>. For RS Code,
+          use <code>"%LOCALAPPDATA%\Programs\RSCode\bin\rscode.cmd" --install-extension lumel-1.3.0.vsix</code>.
+          Set <code>lumel.compilerPath</code> to the full path of <code>lumel.exe</code>, or run
+          <strong>Lumel: Choose lumel.exe</strong>. If the setting is empty, the extension looks for
+          <code>bin\lumel.exe</code> in the open folder, <code>%USERPROFILE%\.lumel\bin\lumel.exe</code> and
+          <code>lumel.exe</code> on PATH. The extension has no npm dependencies. The
+          <a class="text-link" href="https://github.com/Next-Step-Studios-Official/lumel/blob/main/editors/vscode/README.md">extension guide</a>
+          has the full steps and other editor notes.
+        </p>
+
         <h2>Install and build</h2>
         <p>
           The compiler is self-hosted. A plain-C seed builds the first stage, and the language
