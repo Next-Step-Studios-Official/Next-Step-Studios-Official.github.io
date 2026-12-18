@@ -1,0 +1,166 @@
+---
+import Base from '../layouts/Base.astro';
+
+const modules = [
+  {
+    name: 'math',
+    file: 'math.lml',
+    summary: 'Clamping, totals, averages, greatest common divisor and parity checks.',
+    tasks: ['clamp(x, lo, hi)', 'sum(xs)', 'average(xs)', 'gcd(a, b)', 'is_even(n)'],
+  },
+  {
+    name: 'list',
+    file: 'list.lml',
+    summary: 'List totals, smallest and largest items, ranges, unique items and flattening.',
+    tasks: ['sum_list(xs)', 'min_list(xs)', 'max_list(xs)', 'range_list(n)', 'unique_list(xs)', 'flatten_list(xs)'],
+  },
+  {
+    name: 'text',
+    file: 'text.lml',
+    summary: 'Repeating text, counting characters, splitting words and lines, and joining words.',
+    tasks: ['repeat_text(s, n)', 'count_char(s, ch)', 'words(s)', 'text_lines(s)', 'unwords(xs)'],
+  },
+  {
+    name: 'record',
+    file: 'record.lml',
+    summary: 'Combining two records into one.',
+    tasks: ['merge_records(a, b)'],
+  },
+  {
+    name: 'file',
+    file: 'file.lml',
+    summary: 'Adding a line to a file and making sure a folder exists.',
+    tasks: ['append_line(path, line)', 'ensure_dir(path)'],
+  },
+  {
+    name: 'time',
+    file: 'time.lml',
+    summary: 'Reading the millisecond clock and waiting for a short time.',
+    tasks: ['now_ms()', 'wait_ms(ms)'],
+  },
+  {
+    name: 'random',
+    file: 'random.lml',
+    summary: 'Whole-number random values inside a range.',
+    tasks: ['random_int(lo, hi)'],
+  },
+  {
+    name: 'json',
+    file: 'json.lml',
+    summary: 'Turning text, numbers, lists and records into JSON text.',
+    tasks: ['json_text(s)', 'json_encode(v)'],
+  },
+];
+
+const builtins = [
+  { group: 'Core', calls: 'say, err, exit, text, number, type, count, args, exe_path, env, run_tool, input' },
+  { group: 'Math', calls: 'abs, sqrt, power, ceil, floor, round, min, max, sin, cos, tan, log, exp, random' },
+  { group: 'Text', calls: 'split, join, trim, lower, upper, starts_with, ends_with, contains, replace, reverse, slice, find' },
+  { group: 'List', calls: 'append, remove, find, sort, reverse, slice, join, count' },
+  { group: 'Record', calls: 'put, get, has, drop, keys, count' },
+  { group: 'File and path', calls: 'read_path, write_path, file_exists, remove_file, make_dir, list_dir, path_join, file_name, dir_name, temp_dir, temp_path, copy_file, file_size, read_lines, write_lines' },
+  { group: 'Time and system', calls: 'clock_ms, sleep_ms, env, run_tool, c_compile' },
+];
+---
+
+<Base
+  title="Lumel library"
+  description="The built-in library and module reference for lumel, the Next Step Studios scripting and programming language."
+  path="/lumel"
+  noindex={true}
+>
+  <section class="page-head">
+    <div class="container">
+      <div class="page-head-stack">
+        <p class="eyebrow">Lumel · Library</p>
+        <h1 class="display display--page">A small language with its own library.</h1>
+        <p class="lede">
+          lumel is a scripting and programming language compiled to native Windows programs.
+          Its standard library is built in, and its extra modules are written in lumel itself.
+        </p>
+        <div class="meta-bar">
+          <span>Native Windows programs</span>
+          <span>Built-in calls and `.lml` modules</span>
+          <span>Own compiler and runtime</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--flush">
+    <div class="container">
+      <div class="prose">
+        <h2>Using the library</h2>
+        <p>
+          Built-in calls work in every program. Module tasks need one import line at the top of
+          the file. The module file sits beside <code>lumel.exe</code>.
+        </p>
+        <pre><code>{`import "math"
+import "list"
+import "json"
+
+say(clamp(15, 0, 10))
+say(sum(range_list(4)))
+say(json_encode({ name: "Ada", nums: [1, 2] }))`}</code></pre>
+        <p>
+          The installer copies the compiler, runtime, seed and library files into
+          <code>%USERPROFILE%\.lumel\bin</code>. There is no payload folder.
+        </p>
+
+        <h2>Language shape</h2>
+        <ul>
+          <li>Values: numbers, text, true/false, nothing, lists and records.</li>
+          <li>Statements: <code>make</code>, <code>set</code>, <code>if</code>/<code>else</code>, <code>while</code>, <code>for each</code>, <code>task</code> and <code>return</code>.</li>
+          <li>Expressions: arithmetic, comparisons, <code>and</code>, <code>or</code>, <code>not</code>, list and record literals, field access and indexing.</li>
+          <li>Modules: <code>import "name"</code> loads <code>name.lml</code> from the compiler folder.</li>
+        </ul>
+
+        <h2>Built-in calls</h2>
+      </div>
+
+      <div class="stack-grid">
+        {builtins.map((row) => (
+          <div class="panel panel--pad">
+            <p class="label">{row.group}</p>
+            <p>{row.calls}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="prose">
+        <h2>Modules</h2>
+        <p>Each module is a small lumel file. Import it by its name without the `.lml` ending.</p>
+      </div>
+
+      <div class="stack-grid">
+        {modules.map((mod) => (
+          <div class="panel panel--pad">
+            <p class="label">{mod.name}.lml</p>
+            <p>{mod.summary}</p>
+            <ul>
+              {mod.tasks.map((task) => (
+                <li><code>{task}</code></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      <div class="prose">
+        <h2>Install and build</h2>
+        <p>
+          Run <code>lumel-installer.exe</code> from the <code>bin</code> folder to install lumel for
+          one user. It adds <code>bin</code> to the user PATH and sets the <code>.lml</code> file
+          link. Run it with <code>--uninstall</code> to remove it.
+        </p>
+        <pre><code>{`lumel build hello.lml -o hello.exe
+hello.exe`}</code></pre>
+        <p>
+          The compiler is self-hosted. A plain-C seed builds the first stage, and the language
+          then builds itself. This is an early version; the library and language are still
+          growing toward the full range of features found in larger languages.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>
