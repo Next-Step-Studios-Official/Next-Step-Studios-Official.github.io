@@ -150,8 +150,11 @@ hello.exe`}</code></pre>
           <code>%USERPROFILE%\.lumel</code>.
         </p>
         <p>
-          The wizard copies the same file to <code>%USERPROFILE%\.lumel\bin\lumel.exe</code>,
-          verifies it, adds the PATH entry and sets the file link. <code>lumel.exe install --dry-run</code>
+          The wizard uses a layout like the Rust setup tool. It creates
+          <code>%USERPROFILE%\.lumel\settings.toml</code>, <code>bin\lumel.exe</code>,
+          <code>toolchains\1.3.0-x86_64-pc-windows-msvc\bin\lumel.exe</code>, and the
+          <code>cache</code>, <code>downloads</code> and <code>tmp</code> folders. It verifies the
+          files, adds the PATH entry and sets the file link. <code>lumel.exe install --dry-run</code>
           shows what it would do without changing anything. <code>lumel.exe install --yes</code> prints
           the terms, accepts them and uses the defaults without questions. <code>--no-path</code> and
           <code>--no-link</code> skip the PATH and file link changes. <code>--dir path</code> sets a
@@ -188,7 +191,7 @@ say(json_encode({ name: "Ada", nums: [1, 2] }))`}</code></pre>
           <li>Statements: <code>make</code>, <code>set</code>, <code>if</code>/<code>else</code>, <code>while</code>, <code>for each</code>, <code>task</code> and <code>return</code>.</li>
           <li>Expressions: arithmetic, comparisons, <code>and</code>, <code>or</code>, <code>not</code>, list and record literals, field access and indexing.</li>
           <li>Modules: <code>import "name"</code> loads a built-in module from inside <code>lumel.exe</code>. If no built-in module has that name, it loads <code>name.lml</code> beside the source file.</li>
-          <li>Commands: <code>build</code>, <code>check</code>, <code>modules</code>, <code>install</code>, <code>uninstall</code>, <code>terms</code>, <code>unicode info</code>, <code>unicode search</code>, <code>version</code> and <code>help</code>.</li>
+          <li>Commands: <code>build</code>, <code>check</code>, <code>modules</code>, <code>install</code>, <code>uninstall</code>, <code>terms</code>, <code>settings</code>, <code>unicode info</code>, <code>unicode search</code>, <code>version</code> and <code>help</code>.</li>
           <li>Setup wizard: terms review, install folder, PATH choice, file link choice, review step, progress and verification. It supports <code>--dry-run</code> and <code>--yes</code>.</li>
           <li>Built-in Unicode lookup: <code>lumel.exe unicode info U+1F600</code> and <code>lumel.exe unicode search snowflake</code> use Unicode 16 data stored inside the file.</li>
         </ul>
@@ -248,7 +251,7 @@ hello.exe`}</code></pre>
         <p><strong>Effective date:</strong> 18 December 2026. lumel is provided by Next Step Studios. By installing or using lumel, you agree to these terms. If you do not agree, do not install or use lumel.</p>
         <p><strong>1. What lumel is.</strong> lumel is a scripting and programming language. The <code>lumel.exe</code> file contains the compiler, runtime, standard library, Unicode database and setup wizard. Programs and source files that you write with lumel belong to you.</p>
         <p><strong>2. Your licence to use lumel.</strong> We give you a personal, worldwide, royalty-free, non-exclusive licence to download, install and use lumel for personal, educational and commercial work. You may share the original <code>lumel.exe</code> file without changes. You may not sell lumel by itself as your own product or claim that you wrote it.</p>
-        <p><strong>3. What the installer changes.</strong> The setup wizard can copy <code>lumel.exe</code> to the install folder that you choose (default <code>%USERPROFILE%\.lumel\bin</code>), add that folder to your user PATH, and create a user file link for <code>.lml</code> files. It removes those changes when you run <code>lumel uninstall</code>. It does not collect personal data and does not send telemetry.</p>
+        <p><strong>3. What the installer changes.</strong> The setup wizard creates the install folder that you choose (default <code>%USERPROFILE%\.lumel</code>), copies <code>lumel.exe</code> to <code>bin</code> and to a versioned <code>toolchains</code> folder, writes <code>settings.toml</code>, creates <code>cache</code>, <code>downloads</code> and <code>tmp</code> folders, adds the <code>bin</code> folder to your user PATH, and creates a user file link for <code>.lml</code> files. It removes those changes when you run <code>lumel uninstall</code>. It does not collect personal data and does not send telemetry.</p>
         <p><strong>4. Acceptable use.</strong> You agree not to use lumel to break the law, harm other people or computers, spread malware, or attack systems without permission. You are responsible for the programs you write and how you use them.</p>
         <p><strong>5. Other software.</strong> lumel can call tools on your computer, such as PowerShell and the Microsoft C compiler. Those tools have their own terms. You need MSVC build tools to compile programs with <code>lumel build</code>.</p>
         <p><strong>6. No warranty.</strong> lumel is provided "as is" and "as available". We do not promise that it will be free of errors, always available, or fit for a particular purpose. To the fullest extent allowed by law, we give no warranties, express or implied.</p>
