@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" role="img" aria-labelledby="arch-title arch-desc" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">
+  <title id="arch-title">NOVA OS current architecture (conceptual diagram)</title>
+  <desc id="arch-desc">Conceptual diagram of the current QEMU-verified NOVA OS pre-desktop stack: six ring-3 applications, trusted ring-3 services, the syscall boundary ABI 0x0410, the ring-0 kernel and drivers, and QEMU/OVMF hardware. Dashed service boxes have partial validation.</desc>
+  <defs>
+    <style>
+      .eyebrow { font: 600 12px ui-monospace, 'Cascadia Mono', Consolas, monospace; letter-spacing: 2px; fill: #66ffe0; }
+      .title { font: 700 30px 'Segoe UI', system-ui, Arial, sans-serif; fill: #f4f6ff; }
+      .sub { font: 400 14px 'Segoe UI', system-ui, Arial, sans-serif; fill: #a4a9ba; }
+      .layer { fill: #12141c; stroke: #1e2235; stroke-width: 1.5; }
+      .ring { font: 700 13px ui-monospace, Consolas, monospace; letter-spacing: 1.6px; fill: #66ffe0; }
+      .ringsub { font: 400 12px 'Segoe UI', system-ui, Arial, sans-serif; fill: #8b93a8; }
+      .box { fill: #191c27; stroke: #2a3045; stroke-width: 1.2; }
+      .boxpartial { fill: #191c27; stroke: #ffc861; stroke-width: 1.2; stroke-dasharray: 6 4; }
+      .bt { font: 600 13.5px 'Segoe UI', system-ui, Arial, sans-serif; fill: #f4f6ff; text-anchor: middle; }
+      .bs { font: 400 11px 'Segoe UI', system-ui, Arial, sans-serif; fill: #a4a9ba; text-anchor: middle; }
+      .svc { font: 600 12px 'Segoe UI', system-ui, Arial, sans-serif; fill: #e6ebf8; text-anchor: middle; }
+      .small { font: 400 12px 'Segoe UI', system-ui, Arial, sans-serif; fill: #8b93a8; }
+      .mono { font: 500 12.5px ui-monospace, Consolas, monospace; fill: #b8c0d4; }
+      .hw { font: 600 12.5px ui-monospace, Consolas, monospace; fill: #d6dcec; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="760" fill="#0e1018"/>
+  <text x="40" y="42" class="eyebrow">CONCEPTUAL DIAGRAM · CURRENT QEMU-VERIFIED PRE-DESKTOP STACK</text>
+  <text x="40" y="78" class="title">NOVA OS architecture today</text>
+  <text x="40" y="103" class="sub">Applications reach hardware only through kernel mechanisms. Solid boxes are QEMU-verified; dashed boxes have partial validation.</text>
+
+  <!-- Applications layer -->
+  <rect x="210" y="128" width="956" height="150" rx="10" class="layer"/>
+  <text x="40" y="153" class="ring">RING 3</text>
+  <text x="40" y="174" class="ringsub">Applications</text>
+
+  <rect x="228" y="156" width="144" height="72" rx="6" class="box"/>
+  <text x="300" y="184" class="bt">Terminal</text>
+  <text x="300" y="203" class="bs">10 commands</text>
+
+  <rect x="386" y="156" width="144" height="72" rx="6" class="box"/>
+  <text x="458" y="184" class="bt">Files</text>
+  <text x="458" y="203" class="bs">root listing + preview</text>
+
+  <rect x="544" y="156" width="144" height="72" rx="6" class="box"/>
+  <text x="616" y="184" class="bt">Settings</text>
+  <text x="616" y="203" class="bs">4 persisted settings</text>
+
+  <rect x="702" y="156" width="144" height="72" rx="6" class="box"/>
+  <text x="774" y="184" class="bt">System Monitor</text>
+  <text x="774" y="203" class="bs">kernel metrics</text>
+
+  <rect x="860" y="156" width="144" height="72" rx="6" class="box"/>
+  <text x="932" y="184" class="bt">Package Manager</text>
+  <text x="932" y="203" class="bs">installed list only</text>
+
+  <rect x="1018" y="156" width="144" height="72" rx="6" class="box"/>
+  <text x="1090" y="184" class="bt">Help</text>
+  <text x="1090" y="203" class="bs">offline shortcuts</text>
+
+  <text x="228" y="260" class="small">Native ring-3 NOVA applications, launched through the service manager. All six were verified in the 19 December 2026 runtime acceptance.</text>
+
+  <!-- Syscall boundary -->
+  <rect x="210" y="288" width="956" height="46" rx="6" fill="#102a2c" stroke="#2b6664" stroke-width="1.2"/>
+  <text x="688" y="316" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="600" fill="#7ff5e4">SYSCALL ABI 0x0410 · generation-tagged handles · bounded IPC · validated user pointers</text>
+
+  <!-- Services layer -->
+  <rect x="210" y="350" width="956" height="156" rx="10" class="layer"/>
+  <text x="40" y="375" class="ring">RING 3</text>
+  <text x="40" y="396" class="ringsub">Trusted services</text>
+
+  <rect x="228" y="368" width="144" height="44" rx="6" class="box"/>
+  <text x="300" y="395" class="svc">Service manager</text>
+
+  <rect x="386" y="368" width="144" height="44" rx="6" class="box"/>
+  <text x="458" y="395" class="svc">Display / compositor</text>
+
+  <rect x="544" y="368" width="144" height="44" rx="6" class="box"/>
+  <text x="616" y="395" class="svc">Storage · FAT32</text>
+
+  <rect x="702" y="368" width="144" height="44" rx="6" class="boxpartial"/>
+  <text x="774" y="395" class="svc">Network · partial</text>
+
+  <rect x="860" y="368" width="144" height="44" rx="6" class="box"/>
+  <text x="932" y="395" class="svc">Audio</text>
+
+  <rect x="1018" y="368" width="144" height="44" rx="6" class="boxpartial"/>
+  <text x="1090" y="395" class="svc">Accounts</text>
+
+  <rect x="228" y="424" width="144" height="44" rx="6" class="box"/>
+  <text x="300" y="451" class="svc">Runtime logging</text>
+
+  <rect x="386" y="424" width="144" height="44" rx="6" class="box"/>
+  <text x="458" y="451" class="svc">Settings service</text>
+
+  <rect x="544" y="424" width="144" height="44" rx="6" class="boxpartial"/>
+  <text x="616" y="451" class="svc">Package · metadata</text>
+
+  <rect x="702" y="424" width="144" height="44" rx="6" class="box"/>
+  <text x="774" y="451" class="svc">Recovery</text>
+
+  <rect x="860" y="424" width="144" height="44" rx="6" class="boxpartial"/>
+  <text x="932" y="451" class="svc">Update · staging</text>
+
+  <rect x="1018" y="424" width="144" height="44" rx="6" class="boxpartial"/>
+  <text x="1090" y="451" class="svc">Setup + installer</text>
+
+  <text x="228" y="492" class="small">Dashed: implemented paths whose full flow is not verified in QEMU yet. No service holds raw hardware access across this boundary.</text>
+
+  <!-- Kernel layer -->
+  <rect x="210" y="524" width="956" height="134" rx="10" class="layer"/>
+  <text x="40" y="549" class="ring">RING 0</text>
+  <text x="40" y="570" class="ringsub">Kernel</text>
+  <text x="230" y="551" font-family="'Segoe UI', system-ui, Arial, sans-serif" font-size="14.5" font-weight="600" fill="#f4f6ff">Rust, no_std + x86-64 assembly · modular monolithic (provisional) · single active CPU</text>
+  <text x="230" y="577" class="mono">preemptive scheduler · private address spaces and W^X · 4 KiB frames · 1 MiB locked bootstrap heap</text>
+  <text x="230" y="601" class="mono">capability handles and bounded IPC · syscall gate · display, input and service-control mechanisms</text>
+  <text x="230" y="625" class="mono">built-in drivers: PS/2 · xHCI HID · ATA PIO · Intel HDA · VirtIO-net · test edu device</text>
+
+  <!-- Hardware -->
+  <rect x="210" y="674" width="956" height="56" rx="10" fill="#12141c" stroke="#1e2235" stroke-width="1.5"/>
+  <text x="688" y="707" class="hw">QEMU / OVMF · UEFI + Limine · 1024 × 768 framebuffer · ACPI/APIC · PCI/ECAM · block · HID · HDA · wired NIC</text>
+
+  <text x="40" y="750" class="small">Only the current QEMU-tested pre-desktop stack is shown. No physical-hardware validation, desktop shell, GPU acceleration, live NovaFS service or third-party compatibility layer exists yet.</text>
+</svg>

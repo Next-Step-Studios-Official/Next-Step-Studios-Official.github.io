@@ -1140,13 +1140,22 @@ Set `status: In development` in the frontmatter. The allowed values are in
 
 The pictures live in `public/images/nova-os/`. The gallery list in the frontmatter names
 the file, alt text, caption, width and height of each one. Keep the captions honest: the
-pictures are QEMU/OVMF captures, not physical hardware photos.
+five screenshots are genuine QEMU/OVMF captures from the NOVA OS repository, not physical
+hardware photos. Copy them without editing, keep their CC BY 4.0 credit to
+Pandagamerteen08, and do not duplicate an image.
+
+The three `.svg` files in the same folder (`nova-architecture.svg`,
+`nova-native-formats.svg` and `nova-account-boundaries.svg`) are original conceptual
+diagrams for this page. Label them as conceptual artwork, never as screenshots, and keep
+them consistent with the status table.
 
 ### When the kernel does more
 
-Update the “What works today”, “What is not built yet” and “Where it runs” sections only
-with verified facts from the NOVA OS repository. “Implemented” and “QEMU-tested” are
-different claims, and the page says so.
+Read the NOVA OS repository's latest dated `PROJECT-STATUS.md`, `CHANGELOG.md`, source
+and runtime acceptance records first. Older README sections can be stale. Update the
+status vocabulary, the major-work table, the detailed sections and the limitations only
+with verified evidence. Distinguish verified, partial validation, in development,
+approved design, planned and deferred. The status vocabulary is explained on the page.
 
 ### Check it
 
@@ -1156,8 +1165,10 @@ different claims, and the page says so.
 
 ### Common mistake
 
-Adding a claim that was not tested. The page says “tested in QEMU/OVMF” on purpose. Do
-not change that sentence until something has actually run on physical hardware.
+Adding a claim that was not tested or turning approved design into an implemented
+feature. The page says “tested in QEMU/OVMF” on purpose; do not claim physical hardware,
+a public download, finished applications, application compatibility or a complete
+installer without repository evidence.
 
 ---
 
@@ -1447,9 +1458,16 @@ gallery, the Markdown body, and the shared closing panel.
 **What you edit here:** the frontmatter (title, status, category, cover, gallery, order and
 updated date) and the Markdown body.
 
-**The pictures:** `public/images/nova-os/`. They are QEMU/OVMF captures, not physical
-hardware photos. The source repository is read-only; copy new images in rather than
-editing them here.
+**The pictures:** `public/images/nova-os/`. The five screenshots are QEMU/OVMF captures,
+not physical hardware photos. The three `nova-*.svg` files are conceptual diagrams created
+for the site and are labelled as such. The source repository is read-only; copy new
+images in rather than editing them here.
+
+**The body:** covers architecture, processes, capabilities and IPC, storage, native
+formats, graphics, hardware, Terminal and the command language, accounts and privacy,
+current and proposed applications, compatibility goals, installer/update/recovery,
+testing, limitations and a dependency-ordered roadmap. Status labels carry an explicit
+vocabulary; see section 14 before changing them.
 
 **The old address:** `/nova` redirects to `/projects/nova-os`, set in `astro.config.mjs`.
 

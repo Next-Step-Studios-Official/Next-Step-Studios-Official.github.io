@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" role="img" aria-labelledby="formats-title formats-desc" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">
+  <title id="formats-title">NOVA OS native formats and trust chain (conceptual diagram)</title>
+  <desc id="formats-desc">Conceptual diagram: nova-devtools packages and signs version 1 containers with a 176-byte header, SHA-256 hashes and Ed25519 signatures. The four formats are .nexe, .nlib, .ndrv and .npkg. Embedded signed .nexe verification and spawns are verified; runtime disk-backed loading and package mutations are not implemented.</desc>
+  <defs>
+    <style>
+      .eyebrow { font: 600 12px ui-monospace, 'Cascadia Mono', Consolas, monospace; letter-spacing: 2px; fill: #66ffe0; }
+      .title { font: 700 30px 'Segoe UI', system-ui, Arial, sans-serif; fill: #f4f6ff; }
+      .sub { font: 400 14px 'Segoe UI', system-ui, Arial, sans-serif; fill: #a4a9ba; }
+      .box { fill: #12141c; stroke: #2a3045; stroke-width: 1.4; }
+      .card { fill: #12141c; stroke: #1e2235; stroke-width: 1.4; }
+      .panel { fill: #101820; stroke: #1e2235; stroke-width: 1.4; }
+      .bt { font: 700 15px 'Segoe UI', system-ui, Arial, sans-serif; fill: #f4f6ff; text-anchor: middle; }
+      .bs { font: 400 12px 'Segoe UI', system-ui, Arial, sans-serif; fill: #a4a9ba; text-anchor: middle; }
+      .fmt { font: 700 19px ui-monospace, Consolas, monospace; fill: #66ffe0; text-anchor: middle; }
+      .ftitle { font: 600 14px 'Segoe UI', system-ui, Arial, sans-serif; fill: #f4f6ff; text-anchor: middle; }
+      .fbody { font: 400 12.5px 'Segoe UI', system-ui, Arial, sans-serif; fill: #a4a9ba; text-anchor: middle; }
+      .pt { font: 700 16px 'Segoe UI', system-ui, Arial, sans-serif; fill: #f4f6ff; }
+      .body { font: 400 13px 'Segoe UI', system-ui, Arial, sans-serif; fill: #b8c0d4; }
+      .small { font: 400 12px 'Segoe UI', system-ui, Arial, sans-serif; fill: #8b93a8; }
+      .arrow { stroke: #66ffe0; stroke-width: 1.8; fill: none; marker-end: url(#arrowhead); }
+    </style>
+    <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#66ffe0"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="760" fill="#0e1018"/>
+  <text x="40" y="42" class="eyebrow">CONCEPTUAL DIAGRAM · NATIVE FORMATS AND SIGNING</text>
+  <text x="40" y="78" class="title">Native formats and trust chain</text>
+  <text x="40" y="103" class="sub">Version 1 containers share a 176-byte header with SHA-256 hashes and an Ed25519 signature. Production builds are signed-only.</text>
+
+  <!-- Flow -->
+  <rect x="40" y="140" width="250" height="92" rx="8" class="box"/>
+  <text x="165" y="176" class="bt">Build output</text>
+  <text x="165" y="198" class="bs">Static ELF64 app · static library</text>
+  <text x="165" y="216" class="bs">driver package · package tree</text>
+  <line x1="290" y1="186" x2="330" y2="186" class="arrow"/>
+
+  <rect x="330" y="140" width="250" height="92" rx="8" class="box"/>
+  <text x="455" y="176" class="bt">nova-devtools</text>
+  <text x="455" y="198" class="bs">Validate fields · build manifest</text>
+  <text x="455" y="216" class="bs">hash · sign with Ed25519</text>
+  <line x1="580" y1="186" x2="620" y2="186" class="arrow"/>
+
+  <rect x="620" y="140" width="250" height="92" rx="8" class="box"/>
+  <text x="745" y="176" class="bt">Version 1 container</text>
+  <text x="745" y="198" class="bs">176-byte header + manifest</text>
+  <text x="745" y="216" class="bs">+ payload with SHA-256 hashes</text>
+  <line x1="870" y1="186" x2="910" y2="186" class="arrow"/>
+
+  <rect x="910" y="140" width="250" height="92" rx="8" class="box"/>
+  <text x="1035" y="176" class="bt">Verification</text>
+  <text x="1035" y="198" class="bs">Key purpose · ABI range · bounds</text>
+  <text x="1035" y="216" class="bs">signature · metadata and payload hashes</text>
+
+  <!-- Formats -->
+  <rect x="40" y="288" width="265" height="184" rx="10" class="card"/>
+  <text x="172" y="322" class="fmt">.nexe</text>
+  <text x="172" y="346" class="ftitle">Native executable</text>
+  <text x="172" y="376" class="fbody">Signed container around a strict</text>
+  <text x="172" y="396" class="fbody">static non-relocating ELF64 image.</text>
+  <text x="172" y="420" class="fbody">Embedded apps are verified at boot.</text>
+  <text x="172" y="444" class="fbody">No disk-backed runtime loader yet.</text>
+
+  <rect x="322" y="288" width="265" height="184" rx="10" class="card"/>
+  <text x="454" y="322" class="fmt">.nlib</text>
+  <text x="454" y="346" class="ftitle">Static library</text>
+  <text x="454" y="376" class="fbody">Signed container for static library</text>
+  <text x="454" y="396" class="fbody">artefacts. Static-only by design;</text>
+  <text x="454" y="420" class="fbody">NOVA has no dynamic shared-library</text>
+  <text x="454" y="444" class="fbody">loader in the kernel today.</text>
+
+  <rect x="604" y="288" width="265" height="184" rx="10" class="card"/>
+  <text x="736" y="322" class="fmt">.ndrv</text>
+  <text x="736" y="346" class="ftitle">Driver package</text>
+  <text x="736" y="376" class="fbody">Signed package format reserved for</text>
+  <text x="736" y="396" class="fbody">the planned trusted device manager.</text>
+  <text x="736" y="420" class="fbody">The general driver model and .ndrv</text>
+  <text x="736" y="444" class="fbody">loading are not implemented.</text>
+
+  <rect x="886" y="288" width="274" height="184" rx="10" class="card"/>
+  <text x="1023" y="322" class="fmt">.npkg</text>
+  <text x="1023" y="346" class="ftitle">Package archive</text>
+  <text x="1023" y="376" class="fbody">Deterministic archive, at most 64 entries</text>
+  <text x="1023" y="396" class="fbody">× 8 MiB with sanitised paths and no</text>
+  <text x="1023" y="420" class="fbody">install scripts. Runtime install, remove,</text>
+  <text x="1023" y="444" class="fbody">update and rollback are not supported yet.</text>
+
+  <!-- Trust state panel -->
+  <rect x="40" y="504" width="1120" height="220" rx="10" class="panel"/>
+  <text x="64" y="534" class="pt">What is enforced today — and what is not</text>
+  <text x="64" y="562" class="body">• Boot verifies embedded signed .nexe containers (Ed25519 signature, key purpose, metadata and payload hash). Verified spawns are recorded for eight built-in executables.</text>
+  <text x="64" y="588" class="body">• setup.nexe and installer.nexe are embedded and signature-validated at build, but their signed runtime spawns and full flows are not verified.</text>
+  <text x="64" y="614" class="body">• A development trust root for development/test payloads lives in assets/trust. The production root is planned to be offline and absent from the repository.</text>
+  <text x="64" y="640" class="body">• Production software is designed to be signed-only, with an explicit developer mode for unsigned builds. No public production ISO or release exists.</text>
+  <text x="64" y="666" class="body">• The packages crate has host-tested staging logic, but the runtime package service currently loads metadata only and rejects payload mutations with STATUS_NOT_SUPPORTED.</text>
+  <text x="64" y="696" class="small">Sources: crates/formats, devtools, assets/trust/README.md, PROJECT-STATUS.md (19 December 2026). This is a conceptual diagram, not a screenshot.</text>
+</svg>

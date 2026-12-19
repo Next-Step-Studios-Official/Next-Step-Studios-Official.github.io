@@ -13,6 +13,23 @@ export type ChangelogEntry = {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: '2026-12-19',
+    version: '3.19',
+    title: 'The NOVA OS audit edition',
+    summary:
+      'The NOVA OS page is rebuilt against the 19 December 2026 NOVA repository record, with honest status labels, current screenshots, architecture diagrams, account policy, the proposed application suite, compatibility goals, language clarity and a dependency roadmap.',
+    changes: [
+      'The NOVA OS project page is rewritten from verified repository evidence, using six status labels and separating QEMU-verified work, partial validation, approved design, planned work and deferrals.',
+      'The page now covers kernel and user-space architecture, memory and processes, capabilities and IPC, storage, native formats and signing, graphics, hardware, Terminal and its command language, security and privacy, installers, updates, recovery, testing and limitations.',
+      'The gallery now includes all five genuine QEMU/OVMF captures from the NOVA repository: the neutral pre-desktop session is added, and the outdated early boot image is replaced with the current completed startup overlay.',
+      'Three original conceptual diagrams are added for the current architecture, native formats and trust chain, and account and privacy boundaries. Each is labelled conceptual artwork, not a screenshot.',
+      'The page adds the proposed official NOVA application suite (19 proposed names and concepts, clearly marked as not existing apps) and long-term compatibility goals for Discord, Spotify, Minecraft Java and Bedrock, CurseForge, Steam, VS Code and RS Code without claiming support or partnerships.',
+      'The account policy is stated clearly: no online account is required to use the computer, local accounts are supported, and optional app accounts, third-party services and sync are separate. Individual future apps may still need their own connection.',
+      'The custom-language section distinguishes the Terminal command language from a general-purpose programming language and documents the real .gitattributes/Linguist rules without inventing a NOVA extension or statistics.',
+      'The roadmap entry, Now page (19 December 2026), About, Press, homepage lede, assistant facts and page starters are updated. No public download, release or hardware-support claim is added.',
+    ],
+  },
+  {
     date: '2026-12-17',
     version: '3.18',
     title: 'The NOVA OS edition',

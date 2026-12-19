@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 740" width="1200" height="740" role="img" aria-labelledby="privacy-title privacy-desc" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">
+  <title id="privacy-title">NOVA OS accounts and privacy boundaries (conceptual diagram)</title>
+  <desc id="privacy-desc">Conceptual policy diagram: local operating-system accounts and local data live on the computer. Optional application accounts, third-party services and optional sync sit beyond a dashed network boundary and are not required to use the computer or provided by NOVA OS today.</desc>
+  <defs>
+    <style>
+      .eyebrow { font: 600 12px ui-monospace, 'Cascadia Mono', Consolas, monospace; letter-spacing: 2px; fill: #66ffe0; }
+      .title { font: 700 30px 'Segoe UI', system-ui, Arial, sans-serif; fill: #f4f6ff; }
+      .sub { font: 400 14px 'Segoe UI', system-ui, Arial, sans-serif; fill: #a4a9ba; }
+      .panel { fill: #12141c; stroke: #1e2235; stroke-width: 1.5; }
+      .card { fill: #191c27; stroke: #2a3045; stroke-width: 1.2; }
+      .optional { fill: #161b24; stroke: #8b93a8; stroke-width: 1.3; stroke-dasharray: 7 5; }
+      .good { fill: #102a2c; stroke: #2b6664; stroke-width: 1.2; }
+      .pt { font: 700 19px 'Segoe UI', system-ui, Arial, sans-serif; fill: #f4f6ff; }
+      .ct { font: 600 15.5px 'Segoe UI', system-ui, Arial, sans-serif; fill: #f4f6ff; }
+      .ctm { font: 600 14px 'Segoe UI', system-ui, Arial, sans-serif; fill: #c9d0e2; }
+      .body { font: 400 13.5px 'Segoe UI', system-ui, Arial, sans-serif; fill: #a4a9ba; }
+      .small { font: 400 12.5px 'Segoe UI', system-ui, Arial, sans-serif; fill: #8b93a8; }
+      .tag { font: 700 11.5px ui-monospace, Consolas, monospace; letter-spacing: 1.5px; fill: #8b93a8; }
+      .accent { fill: #66ffe0; }
+      .strike { font: 600 17px 'Segoe UI', system-ui, Arial, sans-serif; fill: #d9fff8; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="740" fill="#0e1018"/>
+  <text x="40" y="42" class="eyebrow">CONCEPTUAL DIAGRAM · APPROVED PRIVACY DIRECTION</text>
+  <text x="40" y="78" class="title">Accounts, connectivity and privacy</text>
+  <text x="40" y="103" class="sub">The computer is usable without an online account. Some future applications may still need their own network connection or account.</text>
+
+  <!-- Local computer panel -->
+  <rect x="40" y="132" width="620" height="520" rx="12" class="panel"/>
+  <text x="64" y="168" class="pt">This computer · local by default</text>
+
+  <rect x="64" y="194" width="572" height="112" rx="8" class="card"/>
+  <text x="84" y="222" class="ct">Local operating-system accounts</text>
+  <text x="84" y="246" class="body">Owner · Admin · Standard · Guest roles. Argon2id password/PIN hashes, lockout and explicit elevation.</text>
+  <text x="84" y="268" class="body">Local recovery key. No online identity provider is integrated or required.</text>
+  <text x="84" y="291" class="small">Accounts crate and service exist. Signed-path first-run account creation is not yet re-verified.</text>
+
+  <rect x="64" y="322" width="572" height="100" rx="8" class="card"/>
+  <text x="84" y="350" class="ct">Local data and applications</text>
+  <text x="84" y="374" class="body">Files, settings, packages and runtime logs stay on local storage unless a user chooses otherwise.</text>
+  <text x="84" y="397" class="body">Per-app permissions, network-deny-by-default and a permission UI are approved design, not fully enforced.</text>
+
+  <rect x="64" y="438" width="572" height="96" rx="8" class="card"/>
+  <text x="84" y="466" class="ct">Local diagnostics and telemetry policy</text>
+  <text x="84" y="490" class="body">Telemetry off by default · local diagnostics off by default · no automatic upload.</text>
+  <text x="84" y="513" class="body">Local crash capture and explicit, redacted export are the approved direction.</text>
+
+  <rect x="64" y="550" width="572" height="76" rx="8" class="good"/>
+  <text x="350" y="583" text-anchor="middle" class="strike">No Microsoft, Google, Discord or other external account is needed to use the computer.</text>
+  <text x="350" y="607" text-anchor="middle" class="small">Local accounts are the baseline. Online identity is not part of OS sign-in.</text>
+
+  <!-- Boundary -->
+  <line x1="678" y1="132" x2="678" y2="652" stroke="#4a5470" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <text x="694" y="134" class="tag">OPTIONAL NETWORK BOUNDARY</text>
+
+  <!-- Optional right side -->
+  <rect x="700" y="152" width="460" height="138" rx="10" class="optional"/>
+  <text x="720" y="181" class="ct">Application accounts · optional, per app</text>
+  <text x="720" y="207" class="body">Chosen only if an individual application needs one.</text>
+  <text x="720" y="230" class="body">Owned by that app or service, not provided or required by NOVA OS.</text>
+  <text x="720" y="253" class="body">A local account remains sufficient to reach the desktop and files.</text>
+  <text x="720" y="275" class="small">No provider integration exists today.</text>
+
+  <rect x="700" y="306" width="460" height="126" rx="10" class="optional"/>
+  <text x="720" y="335" class="ct">Third-party services · future compatibility</text>
+  <text x="720" y="361" class="body">Discord, Spotify, Steam and similar services are long-term</text>
+  <text x="720" y="383" class="body">compatibility goals, not current features.</text>
+  <text x="720" y="406" class="small">No support, partnership, permission or integration is claimed.</text>
+
+  <rect x="700" y="448" width="460" height="112" rx="10" class="optional"/>
+  <text x="720" y="477" class="ct">Optional sync · future concept only</text>
+  <text x="720" y="503" class="body">No automatic cloud sync, hidden upload or sync service exists.</text>
+  <text x="720" y="526" class="body">Any future sync would be an explicit, separate choice.</text>
+  <text x="720" y="546" class="small">Not implemented.</text>
+
+  <text x="700" y="590" class="small">NOVA OS does not claim that every future application will work offline.</text>
+  <text x="700" y="611" class="small">Apps that need a network or an account must say so before the user relies on them.</text>
+
+  <text x="40" y="688" class="small">Policy sources: NOVA OS project decisions D-030–D-037, D-102 and the owner decisions J-01 / J-02 recorded in PRE-DESKTOP-MILESTONE-PLAN.md.</text>
+  <text x="40" y="712" class="small">This diagram shows the approved privacy model and current boundaries; it is not a screenshot and does not imply that every enforcement mechanism is built.</text>
+</svg>

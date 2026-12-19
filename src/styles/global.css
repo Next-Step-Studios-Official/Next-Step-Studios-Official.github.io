@@ -709,6 +709,107 @@ hr {
 }
 .prose hr { border: 0; border-top: 1px solid var(--color-line-soft); margin: 2.2em 0; }
 
+/* Long-form project figures, status labels and expandable technical notes */
+.nova-figure {
+  margin: 1.9em 0;
+}
+.nova-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-small);
+  background: var(--color-surface);
+}
+.nova-figure--diagram { width: 100%; }
+.nova-diagram-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-small);
+  background: var(--color-surface);
+  -webkit-overflow-scrolling: touch;
+}
+.nova-diagram-scroll:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.nova-diagram-scroll img {
+  width: 100%;
+  min-width: 760px;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+@media (min-width: 1000px) {
+  .nova-figure--diagram {
+    width: min(1040px, calc(100vw - 4rem));
+  }
+}
+.nova-figure figcaption {
+  margin-top: 0.65rem;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+.nova-figure .figure-label {
+  display: inline-block;
+  margin-right: 0.45rem;
+  color: var(--color-accent-soft);
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.prose .nova-status {
+  display: inline-block;
+  padding: 0.08rem 0.4rem;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.05em;
+  line-height: 1.5;
+  white-space: normal;
+}
+.nova-status--verified { color: #66ffe0; background: rgba(0, 255, 204, 0.08); border-color: rgba(102, 255, 224, 0.32); }
+.nova-status--partial { color: #ffc861; background: rgba(255, 200, 97, 0.07); border-color: rgba(255, 200, 97, 0.34); }
+.nova-status--active { color: #b9a6ff; background: rgba(157, 78, 221, 0.08); border-color: rgba(157, 78, 221, 0.32); }
+.nova-status--approved { color: #9aa6ba; background: rgba(154, 166, 186, 0.07); border-color: rgba(154, 166, 186, 0.28); }
+.nova-status--planned { color: #8b93a8; background: rgba(154, 166, 186, 0.04); border-color: rgba(139, 147, 168, 0.26); }
+.nova-status--deferred { color: #ffb27a; background: rgba(255, 178, 122, 0.07); border-color: rgba(255, 178, 122, 0.3); }
+.nova-details {
+  margin: 1.4em 0;
+  padding: 0.55rem 0.95rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-small);
+  background: var(--color-surface);
+}
+.nova-details summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.04em;
+}
+.nova-details[open] summary { margin-bottom: 0.45rem; }
+.nova-details p {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+.nova-details code { overflow-wrap: anywhere; }
+.nova-details ul {
+  margin-top: 0.5rem;
+  padding-left: 1.1rem;
+  list-style: square;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+.nova-details li + li { margin-top: 0.35rem; }
+
 /* Table of contents */
 .toc {
   position: sticky;

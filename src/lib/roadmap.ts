@@ -33,12 +33,12 @@ export const ROADMAP: RoadmapItem[] = [
     title: 'NOVA OS',
     status: 'In development',
     summary:
-      'An experimental x86-64 operating system written from scratch in Rust (Rust, no_std) with x86-64 assembly. It boots through UEFI and Limine and is tested in QEMU with OVMF; physical hardware is the next validation target.',
+      'An independent x86-64 operating system built from scratch in Rust (no_std) and x86-64 assembly. It boots through UEFI and Limine, runs ring-3 services, a software compositor, windows, signed apps and a native Terminal, and is tested only in QEMU with OVMF.',
     points: [
-      'The kernel owns its page tables, has a 4 KiB frame allocator, a locked bootstrap heap and a preemptive single-core scheduler with ring-3 processes.',
-      'Syscall ABI 0x0410 adds capability handles, bounded IPC, a trusted ring-3 read-only storage service and a native Terminal with ten commands.',
-      'The read-only storage path covers GPT and FAT12/FAT16/FAT32. Writable storage, networking, audio, GPU, a desktop, an installer and physical-hardware validation are not built yet.',
-      'No public ISO, installer or release exists. The source is public on GitHub.',
+      'The kernel owns its page tables, has a 4 KiB frame allocator, a locked bootstrap heap, capability handles, bounded IPC and a preemptive single-core scheduler with ring-3 processes.',
+      'A trusted ring-3 storage service uses writable FAT32 in QEMU; a software compositor runs up to four windows, and six native utilities launch in the neutral pre-desktop session. ABI 0x0410 defines 48 calls.',
+      'Partial: network UDP/TCP checks time out, and setup, installer, update and recovery paths are not verified end to end. Native NovaFS is not the live filesystem yet.',
+      'Not built yet: a desktop shell, GPU acceleration, a general driver model, third-party app compatibility and physical-hardware validation. No public ISO, installer or release exists.',
     ],
     link: { href: '/projects/nova-os', label: 'The operating system project' },
   },

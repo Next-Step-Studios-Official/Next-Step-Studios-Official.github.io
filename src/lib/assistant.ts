@@ -604,6 +604,10 @@ const PAGE_STARTERS: Array<{ prefix: string; questions: string[] }> = [
     questions: ['What modules does the bot have?', 'Which modules are tested?', 'What commands does the bot have?'],
   },
   {
+    prefix: '/projects/nova-os',
+    questions: ['Does NOVA OS need an online account?', 'What is NOVA OS built with?', 'What is the status of NOVA OS?'],
+  },
+  {
     prefix: '/projects',
     questions: ['What projects exist?', 'What is Next Step Bot?', 'What is NOVA OS?'],
   },
