@@ -13,6 +13,21 @@ export type ChangelogEntry = {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: '2026-12-22',
+    version: '3.20',
+    title: 'The Lumel 2.0.0 edition',
+    summary:
+      'The Lumel page is rebuilt for Lumel 2.0.0 and LUMEL Learn 2.0.0, with nine download targets, 27 standard modules, the new compiler and setup terms, and the 2.0.0 editor extension.',
+    changes: [
+      'The Lumel page now describes LUMEL Learn 2.0.0: an offline course with 240 lessons, 24 projects, 97 slide lessons, 240 narration MP3 files, Music Studio and Word Lab, with most of the app written in Lumel.',
+      'Every download target is listed with its exact setup and portable file name: Windows x86, x64 and ARM64; Linux x86, x64, ARM32 and ARM64; macOS Intel x64 and Apple Silicon arm64. Android is not included.',
+      'The language section covers the official C compiler core, 27 standard modules including the new zip, sqlite and memory modules and the full JSON decoder, automatic memory collection, package management, Windows chip choice with --target, and real desktop GUI builds with --gui.',
+      'The page now explains one folder named LUMEL, unsigned install steps for Windows, Linux and macOS, one shared copy of assets and docs in the source repository, and the editor extension link at lumel-2.0.0.vsix.',
+      'The Terms of Service and Terms of Use on the page are updated to the 22 December 2026 2.0.0 terms for all systems, matching TERMS_OF_SERVICE.md in the repository.',
+      'The search index entry and command palette label for the Lumel page are updated to match 2.0.0.',
+    ],
+  },
+  {
     date: '2026-12-19',
     version: '3.19',
     title: 'The NOVA OS audit edition',

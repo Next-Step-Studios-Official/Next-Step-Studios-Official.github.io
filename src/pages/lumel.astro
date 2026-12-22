@@ -1,131 +1,115 @@
 ---
 import Base from '../layouts/Base.astro';
 
-const modules = [
+const downloads = [
   {
-    name: 'math',
-    file: 'math.lml',
-    summary: 'Clamping, totals, averages, greatest common divisor, least common multiple, primes, factorials, Fibonacci numbers, powers and angles.',
-    tasks: ['clamp(x, lo, hi)', 'sum(xs)', 'average(xs)', 'gcd(a, b)', 'lcm(a, b)', 'is_prime(n)', 'factorial(n)', 'fibonacci(n)', 'sign(n)', 'square(x)', 'cube(x)', 'hypotenuse(a, b)', 'deg_to_rad(d)', 'rad_to_deg(r)'],
+    system: 'Windows x86 (32-bit)',
+    setup: 'LUMEL-Learn-2.0.0-windows-x86-Setup.exe',
+    portable: 'LUMEL-Learn-2.0.0-windows-x86-portable.zip',
   },
   {
-    name: 'list',
-    file: 'list.lml',
-    summary: 'Totals, smallest and largest items, ranges, unique items, flattening, takes, drops, rotation and chunks.',
-    tasks: ['sum_list(xs)', 'min_list(xs)', 'max_list(xs)', 'range_list(n)', 'unique_list(xs)', 'flatten_list(xs)', 'take_list(xs, n)', 'drop_list(xs, n)', 'rotate_list(xs, n)', 'chunk_list(xs, size)'],
+    system: 'Windows x64',
+    setup: 'LUMEL-Learn-2.0.0-windows-x64-Setup.exe',
+    portable: 'LUMEL-Learn-2.0.0-windows-x64-portable.zip',
   },
   {
-    name: 'text',
-    file: 'text.lml',
-    summary: 'Repeating text, counting characters, splitting words and lines, joining, padding, titles and character checks.',
-    tasks: ['repeat_text(s, n)', 'count_char(s, ch)', 'words(s)', 'text_lines(s)', 'unwords(xs)', 'pad_left(s, n, ch)', 'pad_right(s, n, ch)', 'capitalize(s)', 'title_case(s)', 'is_digits(s)', 'is_alpha(s)'],
+    system: 'Windows ARM64',
+    setup: 'LUMEL-Learn-2.0.0-windows-arm64-Setup.exe',
+    portable: 'LUMEL-Learn-2.0.0-windows-arm64-portable.zip',
   },
   {
-    name: 'record',
-    file: 'record.lml',
-    summary: 'Combining, picking, omitting, listing and checking records.',
-    tasks: ['merge_records(a, b)', 'pick_record(r, wanted)', 'omit_record(r, unwanted)', 'record_pairs(r)', 'has_all(r, wanted)'],
+    system: 'Linux x86 (32-bit)',
+    setup: 'LUMEL-Learn-2.0.0-linux-x86.AppImage',
+    portable: 'LUMEL-Learn-2.0.0-linux-x86-portable.tar.gz',
   },
   {
-    name: 'stats',
-    file: 'stats.lml',
-    summary: 'Mean, median, spread, variance and standard deviation. This module imports math and list itself.',
-    tasks: ['mean(xs)', 'median(xs)', 'spread(xs)', 'variance(xs)', 'std_dev(xs)'],
+    system: 'Linux x64',
+    setup: 'LUMEL-Learn-2.0.0-linux-x64.AppImage',
+    portable: 'LUMEL-Learn-2.0.0-linux-x64-portable.tar.gz',
   },
   {
-    name: 'sorting',
-    file: 'sorting.lml',
-    summary: 'Insertion sort, merge sort, binary search and a sorted-list check.',
-    tasks: ['insertion_sort(xs)', 'merge_sort(xs)', 'merge_lists(a, b)', 'binary_search(xs, target)', 'is_sorted(xs)'],
+    system: 'Linux ARM32 (ARMv7)',
+    setup: 'LUMEL-Learn-2.0.0-linux-arm32.AppImage',
+    portable: 'LUMEL-Learn-2.0.0-linux-arm32-portable.tar.gz',
   },
   {
-    name: 'set',
-    file: 'set.lml',
-    summary: 'Set operations over lists: add, union, intersection, difference and subset checks.',
-    tasks: ['set_add(xs, x)', 'set_union(a, b)', 'set_intersection(a, b)', 'set_difference(a, b)', 'set_is_subset(a, b)'],
+    system: 'Linux ARM64',
+    setup: 'LUMEL-Learn-2.0.0-linux-arm64.AppImage',
+    portable: 'LUMEL-Learn-2.0.0-linux-arm64-portable.tar.gz',
   },
   {
-    name: 'matrix',
-    file: 'matrix.lml',
-    summary: 'Making, adding, transposing and multiplying matrices.',
-    tasks: ['make_matrix(rows, cols, value)', 'matrix_add(a, b)', 'matrix_transpose(m)', 'matrix_multiply(a, b)'],
+    system: 'macOS Intel (x64)',
+    setup: 'LUMEL-Learn-2.0.0-macOS-x64.dmg',
+    portable: 'LUMEL-Learn-2.0.0-macOS-x64.zip',
   },
   {
-    name: 'datetime',
-    file: 'datetime.lml',
-    summary: 'Leap years, month lengths, day of year and days in a year.',
-    tasks: ['leap_year(y)', 'days_in_month(y, m)', 'day_of_year(y, m, d)', 'days_in_year(y)'],
-  },
-  {
-    name: 'geometry',
-    file: 'geometry.lml',
-    summary: 'Circle, rectangle and triangle areas, circumference and distance.',
-    tasks: ['circle_area(r)', 'circle_circumference(r)', 'rectangle_area(w, h)', 'triangle_area(base, height)', 'distance(x1, y1, x2, y2)'],
-  },
-  {
-    name: 'paths',
-    file: 'paths.lml',
-    summary: 'Reading extensions, stems and absolute paths from path text.',
-    tasks: ['path_extension(p)', 'path_stem(p)', 'path_without_ext(p)', 'path_is_absolute(p)'],
-  },
-  {
-    name: 'json',
-    file: 'json.lml',
-    summary: 'Turning text, numbers, lists and records into JSON text.',
-    tasks: ['json_text(s)', 'json_encode(v)'],
-  },
-  {
-    name: 'file',
-    file: 'file.lml',
-    summary: 'Appending lines, making folders and reading or writing text files.',
-    tasks: ['append_line(path, line)', 'ensure_dir(path)', 'write_text(path, text_value)', 'read_text(path)', 'has_ext(path, ext)'],
-  },
-  {
-    name: 'time',
-    file: 'time.lml',
-    summary: 'Reading the millisecond clock, waiting and finding elapsed time.',
-    tasks: ['now_ms()', 'wait_ms(ms)', 'ms_to_seconds(ms)', 'elapsed_ms(start)'],
-  },
-  {
-    name: 'random',
-    file: 'random.lml',
-    summary: 'Whole-number random values, random booleans and random choices.',
-    tasks: ['random_int(lo, hi)', 'random_bool()', 'choice(xs)'],
+    system: 'macOS Apple Silicon (arm64)',
+    setup: 'LUMEL-Learn-2.0.0-macOS-arm64.dmg',
+    portable: 'LUMEL-Learn-2.0.0-macOS-arm64.zip',
   },
 ];
 
+const modules = [
+  { name: 'math', summary: 'Clamping, totals, averages, GCD and LCM, primes, factorials, Fibonacci numbers, powers and angles.', tasks: 'clamp(x, lo, hi), sum(xs), average(xs), gcd(a, b), is_prime(n), fibonacci(n)' },
+  { name: 'list', summary: 'Totals, smallest and largest items, ranges, unique items, flattening, takes, drops, rotation and chunks.', tasks: 'sum_list(xs), unique_list(xs), flatten_list(xs), chunk_list(xs, size)' },
+  { name: 'text', summary: 'Repeating text, counting characters, splitting words and lines, joining, padding, titles and character checks.', tasks: 'words(s), unwords(xs), pad_left(s, n, ch), title_case(s), is_digits(s)' },
+  { name: 'record', summary: 'Combining, picking, omitting, listing and checking records.', tasks: 'merge_records(a, b), pick_record(r, wanted), record_pairs(r), has_all(r, wanted)' },
+  { name: 'file', summary: 'Appending lines, making folders and reading or writing text files.', tasks: 'append_line(path, line), ensure_dir(path), read_text(path), write_text(path, text_value)' },
+  { name: 'time', summary: 'Reading the millisecond clock, waiting and finding elapsed time.', tasks: 'now_ms(), wait_ms(ms), elapsed_ms(start)' },
+  { name: 'random', summary: 'Whole-number random values, random booleans and random choices.', tasks: 'random_int(lo, hi), random_bool(), choice(xs)' },
+  { name: 'json', summary: 'Writing JSON text and reading it back with the new full decoder.', tasks: 'json_encode(v), json_decode(text), json_try_decode(text)' },
+  { name: 'stats', summary: 'Mean, median, spread, variance and standard deviation.', tasks: 'mean(xs), median(xs), variance(xs), std_dev(xs)' },
+  { name: 'sorting', summary: 'Insertion sort, merge sort, binary search and a sorted-list check.', tasks: 'insertion_sort(xs), merge_sort(xs), binary_search(xs, target)' },
+  { name: 'set', summary: 'Set operations over lists: add, union, intersection, difference and subset checks.', tasks: 'set_add(xs, x), set_union(a, b), set_intersection(a, b), set_difference(a, b)' },
+  { name: 'matrix', summary: 'Making, adding, transposing and multiplying matrices.', tasks: 'make_matrix(rows, cols, value), matrix_add(a, b), matrix_multiply(a, b)' },
+  { name: 'datetime', summary: 'Leap years, month lengths, day of year and days in a year.', tasks: 'leap_year(y), days_in_month(y, m), day_of_year(y, m, d)' },
+  { name: 'geometry', summary: 'Circle, rectangle and triangle areas, circumference and distance.', tasks: 'circle_area(r), rectangle_area(w, h), triangle_area(base, height), distance(x1, y1, x2, y2)' },
+  { name: 'paths', summary: 'Reading extensions, stems and absolute paths from path text.', tasks: 'path_extension(p), path_stem(p), path_is_absolute(p)' },
+  { name: 'csv', summary: 'Reading and writing comma-separated rows, cells and columns.', tasks: 'csv_line(cells), csv_text(rows), csv_parse(text), csv_column(rows, index)' },
+  { name: 'music', summary: 'Note names, semitones, frequencies, scales, steps, hits and rests.', tasks: 'music_frequency(note), music_scale(root, kind), music_steps(pattern)' },
+  { name: 'words', summary: 'Word splitting, syllables, rhymes, anagrams, acrostics and word counts.', tasks: 'words_split(text), words_syllables(word), words_find_rhymes(word), words_acrostic(word)' },
+  { name: 'web', summary: 'Simple web requests, URL encoding, query text, HTML tag stripping and URL checks.', tasks: 'web_get(url), web_encode(text), web_strip_tags(html), web_is_url(text)' },
+  { name: 'test', summary: 'Small test helpers for equality, truth, closeness and text checks.', tasks: 'test_equal(got, want), test_true(flag), test_close(a, b), test_contains(text, part)' },
+  { name: 'package', summary: 'Package details, version parts and comparison, banners and changelog lines.', tasks: 'version_parts(text), version_compare(a, b), package_info()' },
+  { name: 'regex', summary: 'Regular expression matches, searches, find all, replace and character-class helpers.', tasks: 'regex_test(pattern, text), regex_find(pattern, text), regex_replace(pattern, text, with)' },
+  { name: 'hash', summary: 'DJB2, SDBM and combined hashes, hex text hashes and file hashes.', tasks: 'hash_text(text), hash_hex(text), hash_file(path), hash_combine(a, b)' },
+  { name: 'ids', summary: 'Making IDs from text, random IDs, prefixed IDs and URL slugs.', tasks: 'id_from_text(text), id_random(length), id_prefixed(prefix), id_slug(text)' },
+  { name: 'zip', summary: 'New in 2.0.0. Create real ZIP archives, list them, read entries and extract files.', tasks: 'create(zip_path, files), list(zip_path), read_entry_text(zip_path, name), extract(zip_path, dest)' },
+  { name: 'sqlite', summary: 'New in 2.0.0. Run SQL and parameter queries against real SQLite databases with bundled SQLite.', tasks: 'exec(db_path, sql), exec_params(db_path, sql, params), query(db_path, sql), query_params(db_path, sql, params)' },
+  { name: 'memory', summary: 'New in 2.0.0. Read live and peak memory, allocation counts, collections and a short report.', tasks: 'used(), peak(), allocations(), collections(), collect(), os_peak_kb(), report()' },
+];
+
 const builtins = [
-  { group: 'Core', calls: 'say, err, exit, text, sha256, number, type, count, text_at, text_find, text_part, args, exe_path, env, run_tool, input' },
-  { group: 'Math', calls: 'abs, sqrt, power, ceil, floor, round, min, max, sin, cos, tan, log, exp, random' },
-  { group: 'Text', calls: 'split, join, trim, lower, upper, starts_with, ends_with, contains, replace, reverse, slice, find' },
-  { group: 'List', calls: 'append, remove, find, sort, reverse, slice, join, count, index' },
-  { group: 'Record', calls: 'put, get, has, drop, keys, count' },
-  { group: 'File and path', calls: 'read_path, write_path, file_exists, remove_file, make_dir, list_dir, path_join, file_name, dir_name, temp_dir, temp_path, copy_file, file_size, read_lines, write_lines' },
-  { group: 'Time and system', calls: 'clock_ms, sleep_ms, env, run_tool, c_compile' },
+  { group: 'Core', calls: 'say, err, exit, text, sha256, number, type, count, args, input, env, run_tool, exe_path' },
+  { group: 'Memory', calls: 'memory_used, memory_peak, memory_collect' },
+  { group: 'Math and text', calls: 'abs, sqrt, power, round, min, max, split, join, trim, lower, upper, replace, starts_with, ends_with, contains' },
+  { group: 'Lists and records', calls: 'append, remove, find, sort, reverse, slice, put, get, has, keys, file_exists, read_path, write_path, path_join' },
+  { group: 'Windows for apps', calls: 'window_title, window_show' },
 ];
 ---
 
 <Base
-  title="Lumel"
-  description="Lumel is the Next Step Studios scripting and programming language: one lumel.exe file with a setup wizard, compiler, runtime, 15 modules and a Unicode 16 database inside."
+  title="Lumel 2.0.0"
+  description="Lumel 2.0.0 is a calm programming language and LUMEL Learn, an offline course with 240 lessons, 24 projects, a compiler, 27 standard modules, and builds for nine targets across Windows, Linux, and macOS."
   path="/lumel"
 >
   <section class="page-head">
     <div class="container">
       <div class="page-head-stack">
         <p class="eyebrow">Studio · Lumel</p>
-        <h1 class="display display--page">A small language with its own library inside.</h1>
+        <h1 class="display display--page">A calm language, a full course, and one folder for everything.</h1>
         <p class="lede">
-          lumel is a scripting and programming language compiled to native Windows programs.
-          Everything needed to install and use it ships as one lowercase file: <code>lumel.exe</code>.
-          The setup wizard, compiler, runtime, 15 library modules and a Unicode 16 database are
-          all inside that one file.
+          <strong>Lumel 2.0.0</strong> is the Lumel programming language and <strong>LUMEL Learn 2.0.0</strong>,
+          a calm offline course for it. One download has the app, the 2.0.0 compiler, 27 standard modules,
+          examples, documentation, and the editor extension. Each chip gets one combined setup and one
+          portable package across Windows, Linux, and macOS.
         </p>
         <div class="meta-bar">
-          <span>One file: <code>lumel.exe</code></span>
-          <span>Setup wizard included</span>
-          <span>15 modules and Unicode 16</span>
-          <span>Lumel icon and Windows file details</span>
+          <span>Version 2.0.0</span>
+          <span>27 standard modules</span>
+          <span>9 targets</span>
+          <span>240 lessons · 24 projects</span>
+          <span>Unsigned builds</span>
         </div>
       </div>
     </div>
@@ -134,81 +118,119 @@ const builtins = [
   <section class="section section--flush">
     <div class="container">
       <div class="prose">
-        <h2>One file and a setup wizard</h2>
+        <h2>What you get</h2>
         <p>
-          The <code>bin</code> folder holds only <code>lumel.exe</code>. There is no separate installer
-          file, no payload folder and no loose library folder. Running <code>lumel.exe</code> with no
-          arguments, or running <code>lumel.exe install</code>, opens the setup wizard. It works like
-          the Rust setup tool: it shows the terms, asks for options, shows a review and then installs.
-        </p>
-        <pre><code>{`lumel.exe
-lumel.exe build hello.lml -o hello.exe
-hello.exe`}</code></pre>
-        <p>
-          The wizard shows the Terms of Service and Terms of Use and asks you to type <code>yes</code>
-          to accept them. Then it asks for the install folder, whether to add the folder to your user
-          PATH and whether to set the <code>.lml</code> file link. The default install folder is
-          <code>%USERPROFILE%\.lumel</code>.
+          <strong>LUMEL Learn</strong> is a real desktop window app that works fully offline. It has 240 lessons
+          in 24 units, 24 mini projects, 97 slide lessons, 240 saved narration MP3 files, Music Studio, Word Lab,
+          four themes, high contrast, progress, and a certificate. There are no accounts, ads, or tracking calls.
+          Progress stays on your computer.
         </p>
         <p>
-          The wizard uses a layout like the Rust setup tool. It creates
-          <code>%USERPROFILE%\.lumel\settings.toml</code>, <code>bin\lumel.exe</code>,
-          <code>toolchains\1.3.0-x86_64-pc-windows-msvc\bin\lumel.exe</code>, and the
-          <code>cache</code>, <code>downloads</code> and <code>tmp</code> folders. It verifies the
-          files, adds the PATH entry and sets the file link. <code>lumel.exe install --dry-run</code>
-          shows what it would do without changing anything. <code>lumel.exe install --yes</code> prints
-          the terms, accepts them and uses the defaults without questions. <code>--no-path</code> and
-          <code>--no-link</code> skip the PATH and file link changes. <code>--dir path</code> sets a
-          different install folder. <code>lumel.exe terms</code> prints the full terms.
-          <code>lumel.exe uninstall</code> removes the install.
+          <strong>Lumel 2.0.0</strong> is the language and compiler in the same package. The compiler is written
+          in C, the runtime is shared, and the standard library has 27 modules. Most of LUMEL Learn itself is
+          written in Lumel: the engine, lessons, projects, Music Studio, Word Lab, setup windows, and tests. Only
+          the small window host and the C compiler core are native code.
         </p>
         <p>
-          <code>lumel.exe</code> is over 16 MB because it carries real content inside it: the
-          compiler, the runtime, 15 standard library modules, the full terms and a Unicode 16
-          database with 294,579 character records. There is no padding. Programs that you compile
-          do not carry the Unicode database, so they stay small. The exe has the Lumel icon and
-          Windows file properties: product name Lumel, version 1.3.0.0 and Next Step Studios.
-        </p>
-        <p>
-          You can see and check the contents yourself. <code>lumel.exe contents</code> lists all 18
-          embedded parts with their live sizes, line or record counts and SHA-256 hashes.
-          <code>lumel.exe verify</code> recomputes each hash and compares it with the build-time
-          manifest inside the exe. This checks consistency inside the file, not who built it:
-          rebuild from source or compare the exe SHA-256 with a trusted copy to check provenance.
-          The embedded audit found no unused library modules, runtime functions, compiler tasks
-          or globals.
+          Everything installs into one folder named <code>LUMEL</code>. It holds the app, the hidden engine, the
+          narration audio, the compiler in <code>bin</code>, the editor extension in <code>editors</code>,
+          examples, and docs. The old 1.1.0 / 1.4.0 release and its files stay untouched. Android is not included.
         </p>
 
-        <h2>Using the library</h2>
-        <p>
-          Built-in calls work in every program. Module tasks need one import line at the top of
-          the file. The module files are carried inside <code>lumel.exe</code>.
-        </p>
-        <pre><code>{`import "math"
-import "sorting"
-import "json"
-
-say(is_prime(29))
-say(join(merge_sort([5, 1, 4, 2, 3]), ","))
-say(json_encode({ name: "Ada", nums: [1, 2] }))`}</code></pre>
-        <p>
-          <code>lumel.exe modules</code> lists every built-in module. Repeated imports are loaded
-          once, and modules may import other modules.
-        </p>
-
-        <h2>Language shape</h2>
+        <h2>What is new in 2.0.0</h2>
         <ul>
-          <li>Values: numbers, text, true/false, nothing, lists and records.</li>
-          <li>Statements: <code>make</code>, <code>set</code>, <code>if</code>/<code>else</code>, <code>while</code>, <code>for each</code>, <code>task</code> and <code>return</code>.</li>
-          <li>Expressions: arithmetic, comparisons, <code>and</code>, <code>or</code>, <code>not</code>, list and record literals, field access and indexing.</li>
-          <li>Modules: <code>import "name"</code> loads a built-in module from inside <code>lumel.exe</code>. If no built-in module has that name, it loads <code>name.lml</code> beside the source file.</li>
-          <li>Commands: <code>build</code>, <code>check</code>, <code>modules</code>, <code>install</code>, <code>uninstall</code>, <code>terms</code>, <code>settings</code>, <code>contents</code>, <code>verify</code>, <code>unicode info</code>, <code>unicode search</code>, <code>version</code> and <code>help</code>.</li>
-          <li>Setup wizard: terms review, install folder, PATH choice, file link choice, review step, progress and verification. It supports <code>--dry-run</code> and <code>--yes</code>.</li>
-          <li>Built-in Unicode lookup: <code>lumel.exe unicode info U+1F600</code> and <code>lumel.exe unicode search snowflake</code> use Unicode 16 data stored inside the file.</li>
-          <li>Contents proof: <code>lumel.exe contents</code> shows every embedded part with size and SHA-256; <code>lumel.exe verify</code> checks all 18 parts against the manifest.</li>
+          <li><strong>One 2.0.0 line:</strong> compiler, runtime, standard library, LUMEL Learn, setup files, release names, and the editor extension all use version 2.0.0.</li>
+          <li><strong>Nine targets, one release set:</strong> Windows x86, x64, and ARM64; Linux x86, x64, ARM32 (ARMv7), and ARM64; macOS Intel x64 and Apple Silicon arm64. Each target has one combined setup and one portable package.</li>
+          <li><strong>Official C compiler core:</strong> keeps all Lumel 1.4 syntax and programs working. Commands include <code>version</code>, <code>help</code>, <code>check</code>, <code>build</code>, <code>fmt</code>, <code>lint</code>, <code>new</code>, <code>repl</code>, <code>verify</code>, <code>modules</code>, <code>contents</code>, and <code>pkg</code>.</li>
+          <li><strong>Windows chip choice:</strong> <code>lumel build file.lml -o app.exe --target x86</code>, <code>--target x64</code>, or <code>--target arm64</code> picks the Windows chip. On Linux and macOS, set <code>LUMEL_CC</code> to a compiler for that system.</li>
+          <li><strong>Automatic memory:</strong> a documented tracing mark-sweep collector reclaims garbage and reference cycles. Programs can read <code>memory_used</code>, <code>memory_peak</code>, and the new <code>memory</code> module.</li>
+          <li><strong>More language:</strong> optional type notes and generics, structs, enums, <code>match</code>, tasks and closures, <code>error</code>/<code>ok</code>, <code>try</code>/<code>catch</code>/<code>throw</code> and <code>?</code>, <code>defer</code>, <code>for</code> ranges, destructuring, text interpolation, multiline and raw text, bytes, sets, tuples, exact decimals, bigints, datetimes, <code>spawn</code>/<code>await</code>, and channels.</li>
+          <li><strong>Standard library:</strong> 27 modules. New in 2.0.0 are <code>zip</code> (real ZIP archives), <code>sqlite</code> (real SQLite databases with bundled SQLite), and <code>memory</code>. The <code>json</code> module now has a full decoder.</li>
+          <li><strong>Package manager:</strong> <code>lumel pkg</code> commands use a <code>lumel.json</code> project file and a local <code>lumel_packages</code> folder.</li>
+          <li><strong>Real desktop GUI builds:</strong> <code>lumel build app.lml -o app.exe --gui</code> builds a window app that uses the system web view. Console builds keep working without <code>--gui</code>.</li>
+          <li><strong>Editor extension 2.0.0:</strong> updated colors, snippets, error checks, and cross-platform compiler detection in <code>lumel-2.0.0.vsix</code>.</li>
         </ul>
+      </div>
 
+      <div class="prose">
+        <h2 id="downloads">Download Lumel 2.0.0</h2>
+        <p>
+          The 2.0.0 release files are not published yet as of 22 December 2026. When the 2.0.0 release is
+          published, get the files from the <a class="text-link" href="https://github.com/Next-Step-Studios-Official/Lumel/releases">Lumel GitHub releases page</a>.
+          Every target has one combined setup that installs the app, compiler, and extension, and one portable
+          package with the same folder. There is no separate compiler-only download. Checksums are in
+          <code>SHA256SUMS-2.0.0.txt</code> on the release page.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>System and chip</th>
+              <th>Setup (app + compiler + extension)</th>
+              <th>Portable</th>
+            </tr>
+          </thead>
+          <tbody>
+            {downloads.map((row) => (
+              <tr>
+                <td>{row.system}</td>
+                <td><code>{row.setup}</code></td>
+                <td><code>{row.portable}</code></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p>
+          All builds are <strong>unsigned</strong>. Only run files that you trust. Full steps for every system and
+          file type are in <a class="text-link" href="https://github.com/Next-Step-Studios-Official/Lumel/blob/main/INSTALL.txt">INSTALL.txt</a>.
+        </p>
+      </div>
+
+      <div class="prose">
+        <h2>Install and open unsigned builds</h2>
+        <ul>
+          <li><strong>Windows Setup.exe:</strong> open the file for your chip (x86, x64, or ARM64). If SmartScreen says Windows protected your PC, choose <strong>More info</strong>, then <strong>Run anyway</strong>. Setup is per-user and needs no admin rights. It shows the Terms of Service, then lets you pick the folder and options. Keep <strong>Add lumel to PATH</strong> checked if you want to type <code>lumel</code> in a new terminal. The default folder is <code>%LOCALAPPDATA%\Programs\LUMEL</code>.</li>
+          <li><strong>Windows portable zip:</strong> right-click the zip, choose <strong>Extract All</strong>, open the <code>LUMEL</code> folder, and run <code>LumelLearn.exe</code>. If the zip is blocked, tick <strong>Unblock</strong> in the zip file's Properties first.</li>
+          <li><strong>Linux AppImage setup:</strong> allow executing the file with <code>chmod +x</code>, then run it. It needs WebKitGTK (<code>libwebkit2gtk-4.1-0</code> on Debian or Ubuntu, or <code>webkit2gtk4.1</code> on Fedora). It installs into <code>~/.local/share/LUMEL</code>.</li>
+          <li><strong>Linux portable tar.gz:</strong> unpack it with <code>tar -xzf</code>, then run <code>./LumelLearn</code> inside the <code>LUMEL</code> folder. It also needs WebKitGTK.</li>
+          <li><strong>macOS setup .dmg:</strong> open the disk image, right-click <strong>LUMEL Learn Setup</strong>, choose <strong>Open</strong>, then confirm. If needed, allow it in <strong>System Settings &gt; Privacy &amp; Security &gt; Open Anyway</strong>. The app installs in <code>~/Applications/LUMEL Learn.app</code>.</li>
+          <li><strong>macOS portable zip:</strong> unzip it, then right-click <strong>LUMEL Learn.app</strong> and choose <strong>Open</strong>. You can move the app anywhere.</li>
+        </ul>
+        <p>
+          Start the app with <code>LumelLearn.exe</code>, <code>./LumelLearn</code>, or the app icon. Do not start
+          the engine in <code>runtime</code> directly; it has no window. Setup removes old LumelLearn, Lumel, and
+          <code>.lumel</code> folders and old shortcuts. Your progress and songs stay in your user data folder:
+          <code>%APPDATA%\LumelLearn</code>, <code>~/.local/share/LumelLearn</code>, or
+          <code>~/Library/Application Support/LumelLearn</code>.
+        </p>
+        <p>
+          Setup can add <code>lumel</code> to your PATH, add shortcuts, and make <code>.lml</code> files open in
+          LUMEL Learn. Uninstall from Windows Installed apps or <code>uninstall.exe</code>, or remove the app folder,
+          menu entry, shortcut, and PATH line on Linux and macOS. No data is collected.
+        </p>
+      </div>
+
+      <div class="prose">
+        <h2>Try it</h2>
+        <pre><code>{`lumel version
+lumel new hello my-first-app
+cd my-first-app
+lumel build main.lml -o hello
+
+# Pick a Windows chip (Windows only)
+lumel build main.lml -o hello.exe --target x64
+
+# Build a real desktop window app
+lumel build main.lml -o app.exe --gui`}</code></pre>
+        <p>
+          Building a program needs a C compiler: MSVC on Windows, or <code>cc</code> on Linux and macOS. Building a
+          <code>--gui</code> program also needs the native window host build tools for that system (MSVC on
+          Windows, GTK and WebKitGTK development files on Linux, and Xcode Command Line Tools on macOS).
+        </p>
+      </div>
+
+      <div class="prose">
         <h2>Built-in calls</h2>
+        <p>These work in every program. Modules need one <code>import</code> line at the top of the file.</p>
       </div>
 
       <div class="stack-grid">
@@ -222,7 +244,22 @@ say(json_encode({ name: "Ada", nums: [1, 2] }))`}</code></pre>
 
       <div class="prose">
         <h2>Modules</h2>
-        <p>Each module is a lumel file stored inside the executable. Import it by its name without the <code>.lml</code> ending.</p>
+        <p>
+          There are 27 standard modules. Each module is written in Lumel and carried inside the compiler. Import it by
+          its name without the <code>.lml</code> ending. Run <code>lumel modules</code> to list them and
+          <code>lumel verify</code> to check all embedded parts.
+        </p>
+        <pre><code>{`import "math"
+import "sorting"
+import "zip"
+
+say(is_prime(29))
+say(join(merge_sort([5, 1, 4, 2, 3]), ","))
+say(zip_list("notes.zip"))`}</code></pre>
+        <p>
+          New in 2.0.0: <code>zip</code>, <code>sqlite</code>, and <code>memory</code>. The <code>json</code> module
+          now reads and writes JSON text.
+        </p>
       </div>
 
       <div class="stack-grid">
@@ -230,11 +267,7 @@ say(json_encode({ name: "Ada", nums: [1, 2] }))`}</code></pre>
           <div class="panel panel--pad">
             <p class="label">{mod.name}</p>
             <p>{mod.summary}</p>
-            <ul>
-              {mod.tasks.map((task) => (
-                <li><code>{task}</code></li>
-              ))}
-            </ul>
+            <p><code>{mod.tasks}</code></p>
           </div>
         ))}
       </div>
@@ -242,59 +275,85 @@ say(json_encode({ name: "Ada", nums: [1, 2] }))`}</code></pre>
       <div class="prose">
         <h2>Use in VS Code and RS Code</h2>
         <p>
-          The Lumel extension adds colors, the Lumel file icon, snippets, error checks and a
+          The Lumel 2.0.0 extension adds colors, the Lumel file icon, snippets, error checks, and a
           <strong>Build and Run File</strong> button to any <code>.lml</code> file. It works in VS Code,
-          RS Code, Cursor and other editors that use VS Code extensions.
+          RS Code, Cursor, and other editors that use VS Code extensions.
         </p>
         <ol>
-          <li>Download <a class="text-link" href="https://github.com/Next-Step-Studios-Official/lumel/raw/main/editors/vscode/lumel-1.3.0.vsix">lumel-1.3.0.vsix</a>.</li>
+          <li>Download <a class="text-link" href="https://github.com/Next-Step-Studios-Official/Lumel/raw/main/editors/vscode/lumel-2.0.0.vsix">lumel-2.0.0.vsix</a>, or use <code>editors/lumel-2.0.0.vsix</code> from your LUMEL folder.</li>
           <li>Open the Extensions view with <code>Ctrl+Shift+X</code>.</li>
           <li>Select the <code>...</code> menu and select <strong>Install from VSIX...</strong>, then choose the file.</li>
           <li>Open a <code>.lml</code> file. Click the play button on the tab bar, or right-click and choose <strong>Lumel: Build and Run File</strong>.</li>
         </ol>
         <p>
-          From a terminal, install it with <code>code --install-extension lumel-1.3.0.vsix</code>. For RS Code,
-          use <code>"%LOCALAPPDATA%\Programs\RSCode\bin\rscode.cmd" --install-extension lumel-1.3.0.vsix</code>.
-          Set <code>lumel.compilerPath</code> to the full path of <code>lumel.exe</code>, or run
-          <strong>Lumel: Choose lumel.exe</strong>. If the setting is empty, the extension looks for
-          <code>bin\lumel.exe</code> in the open folder, <code>%USERPROFILE%\.lumel\bin\lumel.exe</code> and
-          <code>lumel.exe</code> on PATH. The extension has no npm dependencies. The
-          <a class="text-link" href="https://github.com/Next-Step-Studios-Official/lumel/blob/main/editors/vscode/README.md">extension guide</a>
+          From a terminal, install it with <code>code --install-extension lumel-2.0.0.vsix</code>. Set
+          <code>lumel.compilerPath</code> to the full path of the 2.0.0 <code>lumel.exe</code> or <code>lumel</code>,
+          or run <strong>Lumel: Choose Lumel Compiler</strong>. If the setting is empty, the extension looks for
+          <code>LUMEL_EXE</code>, the compiler in the open workspace (<code>build/v2/lumel2.exe</code> or
+          <code>bin/lumel.exe</code>), <code>%LOCALAPPDATA%\Programs\LUMEL\bin\lumel.exe</code>, old
+          <code>~/.lumel/bin</code>, <code>~/.local/bin/lumel</code>, and <code>lumel</code> on PATH. The
+          <a class="text-link" href="https://github.com/Next-Step-Studios-Official/Lumel/blob/main/editors/vscode/README.md">extension guide</a>
           has the full steps and other editor notes.
         </p>
 
-        <h2>Install and build</h2>
+        <h2>Build from source</h2>
         <p>
-          The compiler is self-hosted. A plain-C seed builds the first stage, and the language
-          then builds itself. The runtime and library are embedded during the build, so the
-          result is one <code>lumel.exe</code> file.
+          The shared icons, 240 narration MP3 files, narration scripts, examples, and docs live once at the
+          repository root. <code>learn/</code> holds only the app source, projects, packaging, tools, and release
+          output. Every package copies the shared docs into its own <code>docs/</code> folder.
         </p>
-        <pre><code>{`lumel.exe build hello.lml -o hello.exe
-hello.exe`}</code></pre>
+        <pre><code>{`# Build the 2.0.0 compiler
+sh tools/build_v2.sh
+tools\\build_v2.bat x64
+
+# Build the Learn app and two release files for one chip (from learn/)
+LUMEL_ROOT="$(cd .. && pwd)" LUMEL_BIN="$(cd .. && pwd)/build/v2/lumel2" ARCH_LABEL=x64 sh tools/build_linux.sh
+LUMEL_ROOT="$(cd .. && pwd)" LUMEL_BIN="$(cd .. && pwd)/build/v2/lumel2" ARCH_LABEL=arm64 sh tools/build_macos.sh
+
+# Windows PowerShell
+.\\learn\\tools\\build_windows.ps1 -Root "$PWD\\learn" -LumelRoot "$PWD" -Arch x64`}</code></pre>
         <p>
-          <code>lumel build</code> needs MSVC on the machine. Set <code>LUMEL_VCVARS</code> to the
-          full path of <code>vcvars64.bat</code> if Visual Studio is in a different place.
-          <code>lumel version</code>, <code>lumel modules</code>, <code>lumel check</code>,
-          <code>lumel terms</code> and <code>lumel unicode</code> work without MSVC.
+          <code>tools/build_v2.bat</code> accepts <code>x64</code>, <code>x86</code>, or <code>arm64</code>.
+          <code>tools/build_v2.sh</code> builds for the current system; set <code>CC</code> and <code>OUT</code> for
+          another chip. On Linux and macOS set <code>LUMEL_CC</code> to a compiler for that system when building
+          Lumel programs. The repository's GitHub Actions workflow builds and tests all nine targets in
+          <code>.github/workflows/build.yml</code>.
         </p>
         <p>
-          lumel is still growing. It does not yet match every feature of larger languages, and
-          its library is built from real, tested tasks rather than padded data.
+          The <a class="text-link" href="https://github.com/Next-Step-Studios-Official/Lumel/blob/main/README.md">repository README</a>
+          has the full layout, build commands, checks, and release notes. The
+          <a class="text-link" href="https://github.com/Next-Step-Studios-Official/Lumel/blob/main/RELEASE_NOTES.md">2.0.0 release notes</a>
+          list every change.
         </p>
 
+        <h2>Honest notes</h2>
+        <ul>
+          <li>Builds are unsigned. Windows SmartScreen and macOS Gatekeeper may show a warning; read the steps above before you run a file.</li>
+          <li>Android is not a target. The nine targets are Windows x86, x64, and ARM64; Linux x86, x64, ARM32, and ARM64; macOS x64 and arm64.</li>
+          <li>Building programs needs a C compiler. The app and compiler alone work without one.</li>
+          <li>The GitHub Linguist kit is complete and its local checks pass, but no pull request is open yet. Lumel is still below Linguist's usage rule. See the <a class="text-link" href="https://github.com/Next-Step-Studios-Official/Lumel/blob/main/docs/LINGUIST.md">Linguist guide</a>.</li>
+          <li>The old v1.1.0 / 1.4.0 release and its files keep their old names and stay unchanged.</li>
+        </ul>
+
         <h2 id="terms">Terms of Service and Terms of Use</h2>
-        <p><strong>Effective date:</strong> 18 December 2026. lumel is provided by Next Step Studios. By installing or using lumel, you agree to these terms. If you do not agree, do not install or use lumel.</p>
-        <p><strong>1. What lumel is.</strong> lumel is a scripting and programming language. The <code>lumel.exe</code> file contains the compiler, runtime, standard library, Unicode database and setup wizard. Programs and source files that you write with lumel belong to you.</p>
-        <p><strong>2. Your licence to use lumel.</strong> We give you a personal, worldwide, royalty-free, non-exclusive licence to download, install and use lumel for personal, educational and commercial work. You may share the original <code>lumel.exe</code> file without changes. You may not sell lumel by itself as your own product or claim that you wrote it.</p>
-        <p><strong>3. What the installer changes.</strong> The setup wizard creates the install folder that you choose (default <code>%USERPROFILE%\.lumel</code>), copies <code>lumel.exe</code> to <code>bin</code> and to a versioned <code>toolchains</code> folder, writes <code>settings.toml</code>, creates <code>cache</code>, <code>downloads</code> and <code>tmp</code> folders, adds the <code>bin</code> folder to your user PATH, and creates a user file link for <code>.lml</code> files. It removes those changes when you run <code>lumel uninstall</code>. It does not collect personal data and does not send telemetry.</p>
-        <p><strong>4. Acceptable use.</strong> You agree not to use lumel to break the law, harm other people or computers, spread malware, or attack systems without permission. You are responsible for the programs you write and how you use them.</p>
-        <p><strong>5. Other software.</strong> lumel can call tools on your computer, such as PowerShell and the Microsoft C compiler. Those tools have their own terms. You need MSVC build tools to compile programs with <code>lumel build</code>.</p>
-        <p><strong>6. No warranty.</strong> lumel is provided "as is" and "as available". We do not promise that it will be free of errors, always available, or fit for a particular purpose. To the fullest extent allowed by law, we give no warranties, express or implied.</p>
-        <p><strong>7. Limit of liability.</strong> To the fullest extent allowed by law, Next Step Studios is not liable for indirect, incidental, special or consequential damages, or for lost data, lost profits or lost work, that come from using or not being able to use lumel.</p>
-        <p><strong>8. Changes.</strong> We may update lumel and these terms. A new version of the terms will show a new effective date. If you continue to use lumel after a change, the new terms apply. If you do not agree, stop using lumel and run <code>lumel uninstall</code>.</p>
-        <p><strong>9. Ending use.</strong> You may stop using lumel at any time. Run <code>lumel uninstall</code> or delete the install folder and remove the PATH entry and <code>.lml</code> link yourself.</p>
-        <p><strong>10. Contact.</strong> Questions can go through the <a class="text-link" href="/contact">contact page</a>. The full terms are stored inside <code>lumel.exe</code> and can be printed with <code>lumel terms</code>.</p>
+        <p><strong>Effective date:</strong> 22 December 2026. These terms apply to the lumel programming language, the Lumel compiler and standard library, LUMEL Learn, its setup files and portable packages, and the Lumel editor extension. They are provided by Next Step Studios. By installing or using lumel or LUMEL Learn, you agree to these terms. If you do not agree, do not install or use them.</p>
+        <p><strong>1. What lumel is.</strong> lumel is a programming language. LUMEL Learn is an offline course for it. The setup packages contain the Lumel 2.0.0 compiler, runtime, standard library, the LUMEL Learn app, examples, documentation, and the editor extension. Programs and source files that you write with lumel belong to you. We do not claim ownership of source files or programs that you create.</p>
+        <p><strong>2. Your licence to use lumel.</strong> We give you a personal, worldwide, royalty-free, non-exclusive licence to download, install, and use lumel and LUMEL Learn for personal, educational, and commercial work. You may share the original unmodified setup or portable files. You may not sell lumel or LUMEL Learn by itself as your own product or claim that you wrote it.</p>
+        <p><strong>3. What setup changes.</strong> Setup runs for your user account and creates the install folder named LUMEL (<code>%LOCALAPPDATA%\Programs\LUMEL</code> on Windows, <code>~/.local/share/LUMEL</code> on Linux, or <code>~/Applications/LUMEL Learn.app</code> on macOS). It copies the app, hidden engine, narration audio, examples, documentation, the compiler in <code>bin</code>, and the editor extension in <code>editors</code>. With the PATH option it adds the compiler folder to your user PATH; on Linux it also copies <code>lumel</code> to <code>~/.local/bin</code> and adds PATH lines to <code>~/.profile</code>, <code>~/.bashrc</code>, and <code>~/.zshrc</code>; on macOS it adds the app bundle <code>bin</code> folder to <code>~/.zshrc</code>, <code>~/.bash_profile</code>, and <code>~/.profile</code>. With the other options it creates shortcuts, makes <code>.lml</code> files open with LUMEL Learn, and installs the editor extension if a compatible editor is found. It removes old LumelLearn, Lumel, and <code>.lumel</code> install folders and old shortcuts. Progress, settings, and songs stay in the user data folder. You can remove the changes yourself by uninstalling on Windows or deleting the app folder, menu entry, MIME entry, <code>~/.local/bin/lumel</code>, shortcut, and PATH lines on Linux and macOS. The installer does not collect personal data and does not send telemetry.</p>
+        <p><strong>4. Acceptable use.</strong> You agree not to use lumel to break the law, harm other people or computers, spread malware, or attack systems without permission. You are responsible for the programs you write and for how you use them.</p>
+        <p><strong>5. Other software and services.</strong> lumel can call tools already on your computer. Building a program needs a C compiler: Microsoft Visual Studio or MSVC Build Tools on Windows, or <code>cc</code> on Linux and macOS. Building a <code>--gui</code> program also needs the window host build tools for that system. The app needs the system web view: WebView2 on Windows, WKWebView on macOS, and WebKitGTK on Linux. Those tools and libraries have their own terms. lumel is not made or supported by Microsoft, Apple, the GTK project, or the WebKit project.</p>
+        <p><strong>6. No warranty.</strong> lumel and LUMEL Learn are provided "as is" and "as available". We do not promise that they will be free of errors, always available, or fit for a particular purpose. To the fullest extent allowed by law, we give no warranties, express or implied, including warranties of merchantability, fitness for a particular purpose, and non-infringement.</p>
+        <p><strong>7. Limit of liability.</strong> To the fullest extent allowed by law, Next Step Studios is not liable for indirect, incidental, special, or consequential damages, or for lost data, lost profits, or lost work, that come from using or not being able to use lumel or LUMEL Learn. Where the law does not allow a full exclusion, our total liability is limited to the amount that you paid us for lumel, which is zero.</p>
+        <p><strong>8. Changes.</strong> We may update lumel and these terms. A new version of the terms will show a new effective date. If you continue to use lumel after a change, the new terms apply. If you do not agree to a change, stop using lumel and remove the app as described in section 3.</p>
+        <p><strong>9. Ending use.</strong> You may stop using lumel at any time. Remove it as described in section 3, or by deleting the install folder and removing the PATH entry and <code>.lml</code> association yourself.</p>
+        <p><strong>10. Contact.</strong> Questions about these terms can go through the <a class="text-link" href="/contact">contact page</a>. The full terms are in the repository at <a class="text-link" href="https://github.com/Next-Step-Studios-Official/Lumel/blob/main/TERMS_OF_SERVICE.md">TERMS_OF_SERVICE.md</a> and in <code>docs/TERMS_OF_SERVICE.md</code> inside each download.</p>
       </div>
     </div>
   </section>
 </Base>
+
+<style>
+  .prose :not(pre):not(td):not(th) > code {
+    overflow-wrap: anywhere;
+  }
+</style>

@@ -61,7 +61,7 @@ export async function getPaletteItems(): Promise<PaletteItem[]> {
     { title: 'Changelog', href: '/changelog', kind: 'Page', meta: 'Release record' },
     { title: 'Status', href: '/status', kind: 'Page', meta: 'Current state' },
     { title: 'Stack', href: '/stack', kind: 'Page', meta: 'What it runs on' },
-    { title: 'Lumel', href: '/lumel', kind: 'Page', meta: 'Language and library' },
+    { title: 'Lumel 2.0.0', href: '/lumel', kind: 'Page', meta: 'Language, Learn app and downloads' },
     { title: 'FAQ', href: '/faq', kind: 'Page', meta: 'Straight answers' },
     { title: 'Bot guide', href: '/bot', kind: 'Page', meta: 'One page per system' },
     { title: 'Moderation', href: '/moderation', kind: 'Page', meta: 'Actions and strike points' },
